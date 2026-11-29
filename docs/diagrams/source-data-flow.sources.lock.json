@@ -1,7 +1,7 @@
 {
-  "revision": "6ec18aa1d50dba7ecae944c97702349c2e515819",
+  "revision": "f68ea8ffb38be53fa4a0b1c12b4d1ece2fb992a1",
   "files": {
-    "agent/Cronsole.Agent/AgentService.cs": "33e1dd07bae9175ad1a020e51242533649b8c020",
+    "agent/Cronsole.Agent/AgentService.cs": "0df7013665718faf3a673bede9d761da2dacb734",
     "backend/prisma/schema.prisma": "1bb06f5acab2721edaec191d452b5115637266a0",
     "backend/src/connectors/ClaudeConnector.ts": "426daafc860e0de29e67351b4cbe9194cd3f0c2e",
     "backend/src/connectors/GeminiTriggersConnector.ts": "b8b8af9ee4fb27f67631c0251827f7f3518ace78",
@@ -11,7 +11,7 @@
     "backend/src/routes/tasks.ts": "89ae81ea3e3e318132847ec76a62ee2f23121c6c",
     "backend/src/services/AutoSync.ts": "675d3ea3aa415d16a232e5a0d8e36d978aacba9f",
     "backend/src/services/NativeScheduler.ts": "caafab551f4ccb5522edec1c22cb958e24e740bb",
-    "backend/src/services/NativeTaskExecutor.ts": "e5ae3181f3648a66e047075e6198523ae5cea1c6",
+    "backend/src/services/NativeTaskExecutor.ts": "a886e0bf3786ea5ce6eb04324c51a8cd13a35c95",
     "backend/src/services/TaskService.ts": "b9d0bbd9f7597a1ec3dc062264dfc9afc73c2927",
     "backend/src/services/syncConnection.ts": "7ab7198241cfda2fbe202867d53da0e366188a34",
     "frontend/src/hooks/useLiveTaskUpdates.ts": "7274d1ad9ee1f3212b2b68492821733efe99201a"

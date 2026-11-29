@@ -8,7 +8,7 @@
     "output": "source-data-flow.html",
     "repository": {
       "url": "https://github.com/ai-automation-tools/cronsole.git",
-      "revision": "6ec18aa1d50dba7ecae944c97702349c2e515819"
+      "revision": "f68ea8ffb38be53fa4a0b1c12b4d1ece2fb992a1"
     }
   },
   "stages": [
@@ -39,13 +39,13 @@
       "sources": [
         {
           "path": "agent/Cronsole.Agent/AgentService.cs",
-          "line": 256,
-          "end_line": 292
+          "line": 285,
+          "end_line": 321
         },
         {
           "path": "agent/Cronsole.Agent/AgentService.cs",
-          "line": 560,
-          "end_line": 584
+          "line": 589,
+          "end_line": 613
         }
       ]
     },

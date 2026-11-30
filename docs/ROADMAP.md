@@ -2162,10 +2162,10 @@ no-shell execution held up; the gaps are in defaults and deployment.
       signature. The backend reads the agent's version from the handshake and refuses to sign
       for any other, naming the rebuild; reads keep working. Every agent must be rebuilt with
       the backend ([#108](troubleshooting/README.md#108-every-windows-write-is-refused-with-a-sentence-about-the-wire-protocol)).
-- [ ] `small` **Authenticate before the large-body parser on import and restore** *(security
+- [x] `small` **Authenticate before the large-body parser on import and restore** *(security
       sweep 2026-11-10)*. `backend/src/app.ts` mounts the 8 MB `express.json` for
       `/api/templates/import` and `/api/tools/restore` ahead of `authenticateToken`. **Done when** a
-      test posts an unauthenticated large body to each route and gets 401 without it being parsed.
+      test posts an unauthenticated large body to each route and gets 401 without it being parsed. — done 2026-11-17: PR #479 moved `authenticateToken` ahead of the large-body parser in `backend/src/app.ts`, with a test in `backend/tests/integration/auth.integration.test.ts`.
 - [ ] 🔒 Needs owner — **The dev JWT in pre-public history** *(security sweep, carried)*. Confirm
       `JWT_SECRET` has changed since June, delete the three local branches that still hold it
       (`chore/auto-publish-registry`, `roadmap/auto-2026-08-18`, `roadmap/auto-2026-08-21`), and

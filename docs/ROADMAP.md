@@ -2194,6 +2194,27 @@ see [Part II](#completed--p1-correctness--honesty).
       guide. **Done when**: a `minutesInterval: 15` fixture yields the chosen behaviour with a test
       pinning it, and the guide states which n8n versions it is exact for.
 
+- [ ] **Teach the Vercel connector about Vercel Schedules, the successor to Cron Jobs** *(logged 2026-12-03 by
+      the upstream check)*. Vercel Schedules entered public beta on all plans 2026-11-05; Vercel's docs say
+      Schedules "replace Cron Jobs" and add timezones, private function targets, one-time runs, execution
+      history and a way to enable, disable or run a schedule without redeploying. Existing Cron Jobs keep
+      working and a migration guide exists (sources: vercel.com/changelog/vercel-schedules-is-now-in-public-beta,
+      vercel.com/docs/schedules). `VercelCronConnector` reads only `crons.definitions[]` from a project, so a
+      project that migrates to `vercel.json` `schedules` (or creates schedules at runtime) shows no tasks, and
+      the sync reports success over nothing. It also invalidates three claims in §9 and the Vercel descriptor:
+      "no run history", "no per-cron switch" and `run` refused. **What**: first read the Schedules REST API
+      reference and decide (a) how a Schedule is read into a task (cron plus timezone, one-time, queue-topic
+      targets), (b) whether `setStatus`, `run` and a run-history read are now real verbs, which is a
+      `unsupportedVerbs` and `reportsRunResult` change per the "verb is judged by what it does" rule, and
+      (c) the naming ("Cron Jobs" to "Schedules (formerly Cron Jobs)") in UI, docs and the source guide,
+      headings and file names included with their deep links. A schedule may name a zone, so it goes through
+      `shiftCronToUtc` or a refusal with a reason. **Where**: `backend/src/services/vercelApi.ts`,
+      `vercelProjects.ts`, `backend/src/connectors/VercelCronConnector.ts`, its tests, the Vercel source guide,
+      §9 and the `cronsole` skill. **Done when**: a project with only `schedules` imports its tasks, a fixture
+      of the documented response shape is pinned by a test, and the capability matrix states which verbs are
+      real, each backed by a read of the API reference rather than inferred. Do not call the API to find out;
+      fixtures from the documented shapes only.
+
 - [x] **Move the Dockerfiles off Node 20, which reached end of life 2026-04-30** *(logged 2026-10-08
       by the upstream check)*. `backend/Dockerfile` and `frontend/Dockerfile` both start
       `FROM node:20-alpine`, so the shipped backend runs on a runtime that no longer gets security

@@ -16,6 +16,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four Windows templates** (2026-12-03): `mon-memory-free-snapshot`, `mon-failed-logons`, `mon-public-ip-log` (Monitoring pack) and `bkp-driver-export` (Backup & Cleanup pack), all extended tier.
 - **Four monitoring templates** (2026-11-26): `mon-bitlocker-status`, `mon-startup-items-snapshot`, `mon-hosts-file-hash` (Windows) and `mon-macos-disk-free` (macOS), all extended tier, in the Monitoring pack. The catalog is now 144 templates.
 - **The two job-design skills live here** (2026-11-27). `cronsole-windows-jobs` and `cronsole-claude-routines` move from `agent-skills/skills/projects/cronsole/` into `skills/`, unchanged, and this repo becomes their source (org skills landscape audit, decision D2: a skill for using a tool lives in the tool's repo). `setup-skill-links.ps1` links them like the other two. The tests for the helper scripts `cronsole-windows-jobs` ships moved too: `scripts/test-skill-scripts.ps1`, run by the new `skill-scripts` CI job on ubuntu and windows.
 - **The template gallery lists the AI Security Command Center catalog** (2026-11-23). Its four templates (audit log check, hook posture check, agent inventory, unregistered agent discovery) and its pack are published at `https://ai-security-command-center.ai-automation-tools.dev/registry/`, which *Front door drift* found unlisted on 2026-11-22 (issue #488). It is now a fourth `EXTERNAL_SOURCES` entry, import-only like the others.

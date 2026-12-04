@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { embedParent, shellTheme, tellShell } from '../utils/embed';
+import { embedParent, shellKey, shellTheme, tellShell } from '../utils/embed';
 import { parseFrameAncestors } from '../utils/frameAncestors';
 
 const HUB = 'http://localhost:4273';
@@ -29,9 +29,22 @@ describe('suite embed contract', () => {
   it('posts versioned messages to each listed origin and nowhere without a list', () => {
     const parent = fakeParent();
     tellShell(parent, { type: 'ready', app: 'cronsole' }, [HUB]);
-    expect(parent.postMessage).toHaveBeenCalledWith({ suite: 1, contract: 1, type: 'ready', app: 'cronsole' }, HUB);
+    expect(parent.postMessage).toHaveBeenCalledWith({ suite: 1, contract: 2, type: 'ready', app: 'cronsole' }, HUB);
     tellShell(parent, { type: 'route', path: '/' }, []);
     expect(parent.postMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it("hands the shell its shortcuts and nothing else", () => {
+    const k = (code: string, mods: Partial<Record<'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey', boolean>> = { altKey: true }) =>
+      shellKey({ altKey: false, ctrlKey: false, metaKey: false, shiftKey: false, code, ...mods });
+    expect(k('KeyS')).toBe('s');
+    expect(k('Digit0')).toBe('0');
+    expect(k('Digit5')).toBe('5');
+    expect(k('KeyS', {})).toBeNull();
+    expect(k('Digit1', { altKey: true, ctrlKey: true })).toBeNull();
+    expect(k('Digit1', { altKey: true, shiftKey: true })).toBeNull();
+    expect(k('ArrowUp')).toBeNull();
+    expect(k('Numpad1')).toBeNull();
   });
 
   it('takes a theme only from the parent, at a listed origin', () => {

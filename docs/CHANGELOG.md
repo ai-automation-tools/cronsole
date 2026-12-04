@@ -16,6 +16,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
+
 - **Failing tasks show on Cronsole's button in the suite** (2026-12-03). Embedded, the dashboard sends the shell `{suite: 1, contract: 2, type: 'badge', count, label: 'failing tasks'}`: the count the *Failures* view would show, once the health scan has answered and again whenever it changes, so a failure is visible from any app in the shell.
 
 - **The suite's shortcuts work inside Cronsole** (2026-12-03). Embedded (`?embed=1`), Alt+S and Alt+0…9 go to the shell as `{suite: 1, contract: 2, type: 'key', key: 's' | '0'…'9'}` instead of doing nothing, so the switcher's shortcuts work wherever the focus is. Every message now carries `contract: 2`. Sent only to the `VITE_FRAME_ANCESTORS` origins, like the rest.
@@ -57,6 +59,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - **The sidebar is redesigned** (2026-11-13). **Two sliders sit under the filter box** — *All sources · Favorites*, which show those tasks straight away, then *Collections · Pinned*, which open underneath — and **Sources sit on their own below them**, always visible, instead of three stacked sections that folded separately. Everything is about a quarter shorter than before. The sidebar remembers which list you left open (synced to your account, replacing the three fold settings), and every segment keeps its count on screen. Sources are cards with their health in words, opening to the same folder rows as before; collections and pins are compact tiles, two to a row — a collection's with link and rename, a pin's with link and unpin. While you filter, the list badges become match counts and the list slider opens the list that has matches, without forgetting the one you chose. The filter box, drag-to-reorder (and Alt+↑/↓), the ten-row caps and collapse-to-icons all stay; collapsed, the sidebar shows the two scopes and your sources.
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **Top-bar sections are centred** (2026-11-13). Dashboard, Templates, Sources, Quick Links, Tools and Settings sit in the middle of the top bar, same size and spacing; on a narrow window they shift left just enough to stay clear of the account controls. The section you're on is tinted and has a brighter, glowing underline, so it's obvious where you are.
 - **The Cronsole logo goes home** (2026-11-13). Clicking the logo or name in the top-left reloads the dashboard on **Mine** with every filter, the search and any selection cleared.
@@ -109,6 +113,8 @@ Upgrade with `cronsole update`, or see [Upgrading](setup/README.md#-upgrading).
 
 ### Added
 
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
+
 - **A read-only switch for the MCP server, and a plain statement of what it grants** (2026-11-11). By default an assistant connected to the MCP server can create, change and run tasks, which means running programs on your machine; only the two delete tools were behind a switch, and the docs did not say so. They do now (`mcp-server/README.md`, the MCP guide, `SECURITY.md`). Set `CRONSOLE_MCP_READONLY=true` to give the assistant only the tools that read. It hides tools; the API token can still do everything.
 - **`cronsole mode built`: run the built app instead of the dev servers** (2026-11-11). Until now the stack always ran `tsx watch` and the Vite dev server, so any change to the clone, a `git pull` included, restarted the backend under whatever native job was running. `cronsole mode built` builds the backend and the dashboard and records the choice for this machine; from the next restart `up` runs `node dist/index.js` and serves the built dashboard with `vite preview`, on the same ports. `cronsole update` rebuilds before it restarts, and `cronsole status` names the mode and says when the source is newer than the build. `cronsole mode dev` goes back. The default is unchanged, so an existing install keeps the dev servers until you switch. The Windows install guide now switches a new install to the built app.
 
@@ -135,6 +141,8 @@ Upgrade with `cronsole update`, or see [Upgrading](setup/README.md#-upgrading).
 - **A new name for the dashboard's address?** Add it to `ALLOWED_HOSTS` in `backend/.env`.
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **CI runs browser tests** (2026-11-11). A new `e2e` job starts Postgres, the backend and the dashboard on a fresh database and runs the Playwright smoke and native-job specs in Chromium. Its first run found two specs that had gone stale: one clicked a "Favorites" button that now matches two controls, the other waited for a task list an empty install does not have. The layout and mock-agent specs are still run by hand.
 - **`cronsole update`** (2026-11-11). One command for an upgrade: `git pull --ff-only`, `npm install` in the backend, frontend and MCP server, the MCP build, a restart (which applies database migrations), the proxied dashboard where remote access is on, and the agent when its source is newer than the published one. A failed step stops before the restart and leaves the running stack alone. `-NoRestart` installs and builds only, because a restart ends a running native job. Rebuilding the agent needs an Administrator prompt; from an ordinary one, `update` prints the command. New **Upgrading** section in [Setup](setup/README.md#-upgrading), with the container and by-hand sequences.
@@ -271,6 +279,8 @@ Upgrade with `cronsole update`, or see [Upgrading](setup/README.md#-upgrading).
 
 ### Added
 
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
+
 - **Pass named variables through to a native job** (2026-11-06). Programs and scripts gain **Pass through from Cronsole**: a list of variable names already set where Cronsole runs (`GH_TOKEN`), copied into the job without storing their values. Cronsole's own settings (`ENCRYPTION_KEY`, `DATABASE_URL`, `CRONSOLE_*` and every other `.env.example` key) are refused by name, the values are redacted from the run log as `${env.NAME}`, and a name that is not set stops the run before it starts. MCP: `passEnv` on the program and script tools and `update_native_job`. [Cronsole-native › Passing a variable through](user-guides/sources/Cronsole_Native.md#passing-a-variable-through).
 - **Send a message from a native task** (2026-11-06). An empty HTTP job offers **Send a message to: Discord · Slack · ntfy · Other webhook**, which fills in the POST, headers and a sample body, with the webhook address as a `${secret.…}` because for those services the address is the password. ADR 0002's deferred `NOTIFY`, delivered as the preset it proposed rather than a fifth job type. [Cronsole-native › Sending a message](user-guides/sources/Cronsole_Native.md#-sending-a-message).
 - **Chain native tasks** (2026-11-06, [ADR 0004 §5](adr/0004-native-run-policy.md)). A native task can start when another native task finishes: when it succeeds, fails, or either way. Pick it under **Run settings › Also run after**; a chained task can have no schedule of its own. The final attempt decides (after retries), Run now counts, and a loop is refused when you save. The MCP create tools take `runAfterTaskId` and `runAfterWhen`, and `schedule` becomes optional for a chained task. [Cronsole-native › Chaining tasks](user-guides/sources/Cronsole_Native.md#-chaining-tasks).
@@ -389,6 +399,8 @@ Upgrade with `cronsole update`, or see [Upgrading](setup/README.md#-upgrading).
   updated (`/dashboard` now 404s).
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **Periodic sync** (2026-10-16): opt-in and per connection — **Sources › Show details › Sync
   automatically** (5 min to daily; off by default). It is a *refresh* (`scope: 'tracked'`), so it
@@ -668,6 +680,8 @@ Upgrade with `cronsole update`, or see [Upgrading](setup/README.md#-upgrading).
   shared link takes.
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **Five new extended templates** (2026-09-24): **Rotate & Compress Log Files (Cronsole)** gives the
   native pack its first `cleanup`-category entry — gzip logs past a cutoff and delete archives past a
@@ -959,6 +973,8 @@ Cronsole ships as **source** — a clone or the Docker stack — so this tag is 
 not a package, and **no binary is attached to it**.
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **Four extended-tier catalog templates** (2026-09-10): `ntf-slack-webhook` (Slack Incoming
   Webhook message, joins System & Utilities), `dev-brew-update` (Homebrew update & upgrade on
@@ -1267,6 +1283,8 @@ not a package, and **no binary is attached to it**.
   instead of `403`) with the lookup short-circuited.
 
 ### Added
+
+- **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.
 
 - **A versioning scheme, and the agent finally says which build it is** (2026-09-11, ROADMAP
   *Go-public › Versioning & releases*). Four components version on three release trains with

@@ -713,7 +713,15 @@
       { key: "ai-security-command-center", name: "AI Security Command Center",
         base: "https://ai-security-command-center.ai-automation-tools.dev/registry/",
         home: "https://ai-security-command-center.ai-automation-tools.dev/",
-        blurb: "Unattended checks for AI agents: the audit log's hash chain, the Claude Code hook's posture, and an inventory of agents, registered or not. MIT." }
+        blurb: "Unattended checks for AI agents: the audit log's hash chain, the Claude Code hook's posture, and an inventory of agents, registered or not. MIT." },
+      { key: "nhi-toolkit", name: "NHI Toolkit",
+        base: "https://nhi-toolkit.ai-automation-tools.dev/registry/",
+        home: "https://nhi-toolkit.ai-automation-tools.dev/",
+        blurb: "Non-human identity checks: GhostGrant re-asks a retired agent's credentials whether they're still dead, and Scope Drift Trimmer reviews what each bot was granted against what it used. MIT." },
+      { key: "mcp-toolkit", name: "MCP Toolkit",
+        base: "https://mcp-toolkit.ai-automation-tools.dev/registry/",
+        home: "https://mcp-toolkit.ai-automation-tools.dev/",
+        blurb: "A weekly offline frisk of the MCP configs your coding agents load, and of one repo's own, failing the run when a server is shaped like shell injection or holds a plaintext key. MIT." }
     ];
     var SOURCE_NOTES = [];           // { source, text, warn }: what loading each external catalog did
     function sourceByKey(k) {

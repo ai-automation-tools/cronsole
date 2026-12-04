@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { embedParent, shellKey, shellTheme, tellShell } from '../utils/embed';
+import { embedParent, parentOrigin, shellKey, shellTheme, tellShell } from '../utils/embed';
 import { parseFrameAncestors } from '../utils/frameAncestors';
 
 const HUB = 'http://localhost:4273';
@@ -32,6 +32,23 @@ describe('suite embed contract', () => {
     expect(parent.postMessage).toHaveBeenCalledWith({ suite: 1, contract: 2, type: 'ready', app: 'cronsole' }, HUB);
     tellShell(parent, { type: 'route', path: '/' }, []);
     expect(parent.postMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it("posts once, to the parent's own origin, when the browser names it", () => {
+    const SUITE = 'http://localhost:9005';
+    const parent = fakeParent();
+    tellShell(parent, { type: 'badge', count: 2, label: 'failing tasks' }, [HUB, SUITE], SUITE);
+    expect(parent.postMessage).toHaveBeenCalledTimes(1);
+    expect(parent.postMessage).toHaveBeenCalledWith({ suite: 1, contract: 2, type: 'badge', count: 2, label: 'failing tasks' }, SUITE);
+    tellShell(parent, { type: 'route', path: '/' }, [HUB], 'http://evil.test');
+    expect(parent.postMessage).toHaveBeenCalledTimes(1);
+
+    const win = (ancestor: string | undefined, referrer: string) =>
+      ({ location: { ancestorOrigins: ancestor === undefined ? undefined : [ancestor] }, document: { referrer } }) as unknown as Window;
+    expect(parentOrigin(win(SUITE, ''))).toBe(SUITE);
+    expect(parentOrigin(win(undefined, `${SUITE}/`))).toBe(SUITE);
+    expect(parentOrigin(win('null', ''))).toBeNull();
+    expect(parentOrigin(win(undefined, ''))).toBeNull();
   });
 
   it("hands the shell its shortcuts and nothing else", () => {

@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
+import { useTaskHealthTiers } from '../hooks/useTaskHealthTiers';
 import { useTheme } from '../hooks/useTheme';
+import type { Task } from '../types';
 import { EMBED_PARENT, shellKey, shellTheme, tellShell } from '../utils/embed';
+import { BUILTIN_VIEWS } from '../utils/savedViews';
+import { applyTaskFilters } from '../utils/taskFilters';
 
 /**
  * Inside the suite shell (`?embed=1` in a frame): says `ready` once, reports every
@@ -36,6 +40,26 @@ export function SuiteEmbed() {
   useEffect(() => {
     if (EMBED_PARENT) tellShell(EMBED_PARENT, { type: 'route', path: pathname + search });
   }, [pathname, search]);
+
+  return null;
+}
+
+const FAILURES = BUILTIN_VIEWS.find(v => v.id === 'failures')!.filters;
+
+/**
+ * Inside the suite shell: the count on the "Failures" view, sent as a `badge` for
+ * Cronsole's button, so a failing task shows from any app. Sent only once the
+ * health scan has answered (no count is not zero) and again whenever it changes.
+ * Mounted in the dashboard, behind `AuthGate`: the scan needs a session.
+ */
+export function SuiteBadge({ tasks }: { tasks: Task[] | undefined }) {
+  const { tiers } = useTaskHealthTiers(EMBED_PARENT !== null);
+  // Failures has no date filter, so the timezone changes nothing here.
+  const count = tasks && tiers ? applyTaskFilters(tasks, FAILURES, { now: new Date(), timezone: 'utc', tiers }).length : null;
+
+  useEffect(() => {
+    if (count !== null) tellShell(EMBED_PARENT, { type: 'badge', count, label: count === 1 ? 'failing task' : 'failing tasks' });
+  }, [count]);
 
   return null;
 }

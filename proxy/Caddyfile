@@ -33,8 +33,12 @@
 	# as files. Styles keep 'unsafe-inline' because React writes style attributes.
 	# No HSTS: this listener is plain HTTP on loopback and the tunnel in front of it
 	# owns TLS.
+	# Framing: `'none'` unless CRONSOLE_FRAME_ANCESTORS (docker-compose.yml) lists
+	# who may frame the dashboard, such as a local app switcher on a tailnet. A
+	# browser that honours frame-ancestors ignores X-Frame-Options, so DENY stays
+	# only as the fallback for one that doesn't.
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {$CRONSOLE_FRAME_ANCESTORS:'none'}"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "no-referrer"

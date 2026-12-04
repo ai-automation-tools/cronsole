@@ -14,6 +14,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly, and its Claude-only notes are the closing *Claude Code only* section of `AGENTS.md`.
 
+- Docs sweep: `docs/install/README.md` and `docs/testing/manual-testing/README.md` link their sub-folder indexes (`guides/`, `runbooks/`), which no page linked before.
+
 ### Added
 
 - **Failing tasks show on Cronsole's button in the suite** (2026-12-03). Embedded, the dashboard sends the shell `{suite: 1, contract: 2, type: 'badge', count, label: 'failing tasks'}`: the count the *Failures* view would show, once the health scan has answered and again whenever it changes, so a failure is visible from any app in the shell.

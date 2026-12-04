@@ -3076,6 +3076,8 @@ The go-public checklist is **done** — [the repo went public on 2026-09-13](#co
 and the whole of it, item by item, is preserved in Part II. What follows is what outlived it: real
 work, none of it a gate on anybody using Cronsole.
 
+- [ ] **Rename "Claude routines" in the app's own markup to "Claude Code scheduled tasks"** (vendor rename, 2026-11-06). `frontend/index.html:8` still says "Claude routines" in the page meta description. Done when that line, every other in-app string or test that carries the old wording (`git grep -i "claude routines" frontend/`), the homepage copy and the in-app doc links all use the new name, and the docs sweep's old-name check no longer lists `frontend/index.html`. Queued by the 2026-12-04 docs sweep; ids, route names and the `connect_claude_routine` tool keep their names.
+
 - [x] **A click-through demo** *(2026-09-13)* —
       [`cronsole-demo.ai-automation-tools.dev`](https://cronsole-demo.ai-automation-tools.dev).
       This replaced the GIF item rather than deferring it: a visitor can open the real dashboard and

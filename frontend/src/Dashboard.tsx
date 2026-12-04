@@ -16,6 +16,7 @@ import { stageRestore } from './utils/restoreHandoff';
 import { taskDetailRoute, taskDetailReturn } from './utils/taskRoute';
 import { errorMessage } from './utils/errorMessage';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SuiteBadge } from './components/SuiteEmbed';
 
 // Everything below is off the first paint (another tab, or a modal that opens on
 // a click), so each loads as its own chunk instead of riding in the one bundle
@@ -401,6 +402,7 @@ const Dashboard = () => {
     */
     <div className="ground flex flex-col h-dvh text-foreground font-sans selection:bg-primary/30 overflow-hidden">
       <TopBar activeTab={activeTab} setActiveTab={setActiveTab} showQuickLinks={settings.showQuickLinksNav} />
+      <SuiteBadge tasks={tasks} />
       {/*
         No padding here — each screen owns its own.
 

@@ -150,6 +150,11 @@ services:
       # (scripts/cronsole.ps1 runs the backend as a host process); set it to
       # `backend:3000` when running the containerized `--profile docker` variant.
       CRONSOLE_BACKEND_UPSTREAM: ${CRONSOLE_BACKEND_UPSTREAM:-host.docker.internal:3000}
+      # The CSP frame-ancestors sources: who may show the dashboard in a frame,
+      # space-separated, e.g. "'self' http://mypc" for an app switcher on a tailnet.
+      # Unset, nothing may. The built bundle talks to a framing page only if
+      # VITE_FRAME_ANCESTORS named its origin at build time.
+      CRONSOLE_FRAME_ANCESTORS: ${CRONSOLE_FRAME_ANCESTORS:-'none'}
     extra_hosts:
       # Docker Desktop provides host.docker.internal already; Linux does not, and
       # without this the proxy resolves nothing and every /api call 502s.

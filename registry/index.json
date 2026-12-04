@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-11-26T22:01:29.741Z",
+  "updatedAt": "2026-12-03T22:02:03.630Z",
   "templates": [
     {
       "id": "tpl_daily_database_backup",
@@ -2068,6 +2068,82 @@
       "sha256": "8bc4214c2b342455ae38cac7bbabc489b03ea46de3d3b7aecd1e89da9e3297dd"
     },
     {
+      "id": "mon-memory-free-snapshot",
+      "name": "Log Free Memory",
+      "description": "Append the amount of free physical memory to a log on a schedule. A machine that is slowly leaking memory shows a falling trend here days before it starts paging and stalling, which a single Task Manager glance never reveals.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "memory",
+        "report"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-memory-free-snapshot.json",
+      "sha256": "de2756c63c56d48667124f3790da61a1f988a89debbb7dbeaa4b6ab81ea911ee"
+    },
+    {
+      "id": "mon-failed-logons",
+      "name": "Log Failed Windows Sign-ins",
+      "description": "Count the failed sign-in attempts recorded in the Security event log over the last few hours and append the count to a log on a schedule. A sudden jump on a machine with remote desktop or file sharing exposed is the earliest sign of password guessing.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "security",
+        "logon"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-failed-logons.json",
+      "sha256": "0adf76fd0afa13e0626c7963fe535ffb3ee2c1914443d8ae4a63bd5ec848c5d6"
+    },
+    {
+      "id": "mon-public-ip-log",
+      "name": "Log Public IP Address",
+      "description": "Look up the machine public IP address on a schedule and append it to a log. A changed address explains why a home server, VPN or remote-access rule suddenly stopped working after the provider reassigned it.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "network",
+        "ip"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-public-ip-log.json",
+      "sha256": "0b3810e3ac38884e78cebb9261d9cb6c0ca59066768b8005d0770eee2f88e6fd"
+    },
+    {
+      "id": "bkp-driver-export",
+      "name": "Export Installed Drivers",
+      "description": "Export every third-party driver installed on the machine to a folder on a schedule, so a clean Windows reinstall can restore the network, storage and graphics drivers without hunting for downloads. Needs the elevated Windows agent.",
+      "category": "backup",
+      "tags": [
+        "backup",
+        "windows",
+        "drivers",
+        "restore"
+      ],
+      "runtime": "executable",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/bkp-driver-export.json",
+      "sha256": "7e08a4cf2d98203b4fa6934b4191becc02511913ffc54750d2f14a2c3899a663"
+    },
+    {
       "id": "native-run-program",
       "name": "Run a Program (Cronsole)",
       "description": "Run any executable with arguments on the machine hosting Cronsole — no agent, no Task Scheduler entry. Cronsole schedules and runs it itself.",
@@ -2889,6 +2965,7 @@
         "bkp-mongodump",
         "bkp-redis-bgsave",
         "bkp-wsl-export",
+        "bkp-driver-export",
         "cln-pip-cache-purge",
         "bkp-system-restore-point",
         "cln-old-files",
@@ -2899,7 +2976,7 @@
         "sys-postgres-vacuum"
       ],
       "path": "packs/backup-cleanup.json",
-      "sha256": "17727ad1af863a40104b17c7117fba1400e374333b6405b05c1b57801be314b7"
+      "sha256": "4476e43015a4cc0b5fda56d65f5a00bf13a89eb995caf6651c6b695c93fcd519"
     },
     {
       "id": "monitoring",
@@ -2926,6 +3003,9 @@
         "mon-startup-items-snapshot",
         "mon-hosts-file-hash",
         "mon-macos-disk-free",
+        "mon-memory-free-snapshot",
+        "mon-failed-logons",
+        "mon-public-ip-log",
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
         "native-script-domain-expiry",
@@ -2934,7 +3014,7 @@
         "tpl_starter_webhook_macos"
       ],
       "path": "packs/monitoring.json",
-      "sha256": "d5e060c017163c794e0574cb216783d2c58670cb6e6bfa0f46ebb2317f8867b4"
+      "sha256": "9ca6b87af768f0697ad03fe0cc83500b2876d0d6a575309a63871fc5bb350567"
     },
     {
       "id": "cronsole-native",

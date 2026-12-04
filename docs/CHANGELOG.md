@@ -16,6 +16,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four Windows templates** (2026-12-03): `mon-memory-free-snapshot`, `mon-failed-logons`, `mon-public-ip-log` (Monitoring pack) and `bkp-driver-export` (Backup & Cleanup pack), all extended tier.
 - **Failing tasks show on Cronsole's button in the suite** (2026-12-03). Embedded, the dashboard sends the shell `{suite: 1, contract: 2, type: 'badge', count, label: 'failing tasks'}`: the count the *Failures* view would show, once the health scan has answered and again whenever it changes, so a failure is visible from any app in the shell.
 
 - **The suite's shortcuts work inside Cronsole** (2026-12-03). Embedded (`?embed=1`), Alt+S and Alt+0…9 go to the shell as `{suite: 1, contract: 2, type: 'key', key: 's' | '0'…'9'}` instead of doing nothing, so the switcher's shortcuts work wherever the focus is. Every message now carries `contract: 2`. Sent only to the `VITE_FRAME_ANCESTORS` origins, like the rest.

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mon-memory-free-snapshot",
+  "name": "Log Free Memory",
+  "description": "Append the amount of free physical memory to a log on a schedule. A machine that is slowly leaking memory shows a falling trend here days before it starts paging and stalling, which a single Task Manager glance never reveals.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "monitoring",
+  "tags": [
+    "monitoring",
+    "windows",
+    "memory",
+    "report"
+  ],
+  "icon": "MemoryStick",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 * * * *"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"Write-Output ((Get-Date -Format s) + ' free_KB=' + (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory) | Out-File -Append '{{logPath}}'\"",
+  "parameters": [
+    {
+      "key": "logPath",
+      "label": "Log file path",
+      "type": "path",
+      "default": "C:\\logs\\free-memory.log",
+      "required": true,
+      "help": "Where to append one line per run, in the form a timestamp then free_KB=number. The figure is kilobytes of free physical memory, so divide by 1048576 for gigabytes."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

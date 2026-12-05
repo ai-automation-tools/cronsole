@@ -129,7 +129,7 @@ Set via environment (see [`.env.example`](.env.example)):
 | Var | Required | Default | Notes |
 |:---|:---:|:---|:---|
 | `CRONSOLE_TOKEN` | ✅ | — | A user JWT presented as `Authorization: Bearer <token>`. |
-| `CRONSOLE_API_URL` |  | `http://localhost:3000/api` | Backend REST base URL (include `/api`). |
+| `CRONSOLE_API_URL` |  | `http://localhost:3000/api` | Backend REST base URL (include `/api`). Plain `http://` to a non-loopback host logs a stderr warning: the token would cross the network in clear. |
 | `CRONSOLE_TIMEOUT_MS` |  | `15000` | Per-request timeout. `run_task` waits at least 2 minutes, because a native Run now answers when the job ends; past that it answers *Still running*. |
 | `CRONSOLE_MCP_ALLOW_DESTRUCTIVE` |  | `false` | Register `delete_task` (**Cronsole-native tasks only**, archived before deletion) and `delete_template` (imported / saved templates only). Only an exact `true`/`1` opens it — a typo, an empty value, or an unexpanded `${…}` literal all fail **closed**, because a false negative costs one missing tool while a false positive hands an agent a deletion verb you never granted. When off, both are **absent** from `tools/list`. |
 | `CRONSOLE_MCP_READONLY` |  | off | Expose **only the tools that read** (list, history, health, export, diagnostics). Create, run, modify and delete tools are absent from `tools/list`, whatever `CRONSOLE_MCP_ALLOW_DESTRUCTIVE` says. Any value except empty, `false` or `0` turns it on. It hides tools; the token itself can still do everything, so keep the token private. |

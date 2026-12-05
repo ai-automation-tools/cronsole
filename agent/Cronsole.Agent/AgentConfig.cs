@@ -41,6 +41,26 @@ namespace Cronsole.Agent
                     ? current
                     : Environment.GetEnvironmentVariable($"{LegacyPrefix}_{name}");
 
+        // The pairing secret is the whole authentication, and plain http/ws sends the
+        // signed handshake in clear. Loopback is safe (it never leaves the machine);
+        // anything else needs https/wss or an explicit CRONSOLE_ALLOW_INSECURE_SERVER=1.
+        // Returns the refusal sentence, or null when the URL is acceptable.
+        public static string? InsecureServerUrlRefusal(string url, bool allowInsecure)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+                return $"CRONSOLE_SERVER_URL '{url}' is not an absolute URL.";
+            if (uri.Scheme is "https" or "wss") return null;
+            if (uri.Scheme is not ("http" or "ws"))
+                return $"CRONSOLE_SERVER_URL uses the unsupported scheme '{uri.Scheme}'.";
+            if (uri.IsLoopback || allowInsecure) return null;
+            return $"CRONSOLE_SERVER_URL '{url}' is plain {uri.Scheme} to a non-loopback host, so the " +
+                   "pairing handshake would cross the network in clear. Use https:// or wss://, or " +
+                   "set CRONSOLE_ALLOW_INSECURE_SERVER=1 if that network is one you trust.";
+        }
+
+        public static bool AllowInsecure() =>
+            Env("ALLOW_INSECURE_SERVER")?.Trim() is "1" or "true" or "TRUE" or "True";
+
         public static AgentConfig Load()
         {
             var file = LoadFile();

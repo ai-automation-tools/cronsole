@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
 import { createServer, Server } from 'node:http';
 import { AddressInfo } from 'node:net';
-import { CronsoleClient, CronsoleApiError, configFromEnv } from '../client.js';
+import { CronsoleClient, CronsoleApiError, configFromEnv, insecureApiUrlWarning } from '../client.js';
 
 /**
  * The client owns exactly two things the backend can't cover for it: reading its
@@ -261,4 +261,14 @@ describe('CronsoleClient', () => {
     const err = await failure(client().post('/tasks'));
     expect(err.details).toEqual({ error: 'bad', warnings: ['w1'] });
   });
+});
+
+describe('insecureApiUrlWarning', () => {
+  it.each([
+    'http://localhost:3000/api', 'http://127.0.0.1:3000/api', 'http://[::1]:3000/api',
+    'https://cronsole.example.com/api', 'not a url',
+  ])('stays quiet for %s', (url) => expect(insecureApiUrlWarning(url)).toBeNull());
+
+  it.each(['http://192.168.1.20:3000/api', 'http://cronsole.example.com/api'])(
+    'warns for %s', (url) => expect(insecureApiUrlWarning(url)).toMatch(/plain http/));
 });

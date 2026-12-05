@@ -30,6 +30,8 @@ Each one names the IDs it covers.
 
 ## 📋 The runbooks
 
+The runbook folder has its own index, [**runbooks/README.md**](runbooks/README.md); the table links each runbook directly.
+
 | Runbook | What it verifies | Time | Needs |
 |:---|:---|:--|:---|
 | [**🔥 Smoke Test**](runbooks/Smoke_Test.md) | The stack is alive and the agent is talking. **Gateway for everything below** | ~10 min | Stack |

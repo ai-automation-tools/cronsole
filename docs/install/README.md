@@ -20,6 +20,8 @@ Every path starts by cloning the repo, then follows the guide for your OS. When 
 done, head to [**⚙️ Setup & Configuration**](../setup/README.md) to tune environment
 variables.
 
+The individual guides are also indexed in [**guides/README.md**](guides/README.md).
+
 ## 🧭 Choose your path
 
 | Guide | Use this when… |

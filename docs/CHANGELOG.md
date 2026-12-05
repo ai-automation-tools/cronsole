@@ -14,6 +14,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly, and its Claude-only notes are the closing *Claude Code only* section of `AGENTS.md`.
 
+- Docs sweep: `docs/install/README.md` and `docs/testing/manual-testing/README.md` link their sub-folder indexes (`guides/`, `runbooks/`), which no page linked before.
+
 ### Added
 
 - **The agent refuses a plain-`http` server URL on another machine** (2026-12-04). `CRONSOLE_SERVER_URL` of `http://` or `ws://` to anything but loopback now stops the agent at startup with a sentence, because the signed pairing handshake would cross the network in clear. Use `https://`/`wss://`, or set `CRONSOLE_ALLOW_INSECURE_SERVER=1` for a network you trust. The MCP server prints a stderr warning for the same shape in `CRONSOLE_API_URL`. Needs an agent republish.

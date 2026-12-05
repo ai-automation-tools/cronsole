@@ -1550,8 +1550,10 @@ components over 1,000 lines.
       (update still takes it as a signed top-level field); `TaskCreate_Event_IgnoresUnsignedWorkingDirectory` pins it. No wire change.
 - [x] `small` **Agent: no handler may throw unhandled** [A8]. Two async-void handlers can end the
       process until the self-heal restarts it. — done 2026-11-27: `AgentService.Safe` wraps all 11 `_socket.On` handlers and the `OnConnected` hello in a catch-and-log; `Safe_swallows_and_logs_an_exception_thrown_after_an_await` pins it. No wire change; needs an agent republish.
-- [ ] `small` **Agent refuses a non-loopback `http://` server URL without an explicit override**
-      [S21], and the MCP server warns for the same in `CRONSOLE_API_URL` [B7].
+- [x] `small` **Agent refuses a non-loopback `http://` server URL without an explicit override**
+      [S21], and the MCP server warns for the same in `CRONSOLE_API_URL` [B7]. — done 2026-12-04: `AgentConfig.InsecureServerUrlRefusal`
+      exits at startup on plain `http`/`ws` to a non-loopback host unless `CRONSOLE_ALLOW_INSECURE_SERVER=1`; the MCP server's
+      `insecureApiUrlWarning` prints a stderr warning (not a refusal). Needs an agent republish.
 - [ ] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
       before `listen`.
 - [ ] `small` **Setting a task secret is one transaction** [S19]. Two parallel writes lose one.
@@ -3075,6 +3077,8 @@ their TypeScript `lib` targets (ES2022, ES2023) don't type yet.
 The go-public checklist is **done** — [the repo went public on 2026-09-13](#completed--go-public),
 and the whole of it, item by item, is preserved in Part II. What follows is what outlived it: real
 work, none of it a gate on anybody using Cronsole.
+
+- [ ] **Rename "Claude routines" in the app's own markup to "Claude Code scheduled tasks"** (vendor rename, 2026-11-06). `frontend/index.html:8` still says "Claude routines" in the page meta description. Done when that line, every other in-app string or test that carries the old wording (`git grep -i "claude routines" frontend/`), the homepage copy and the in-app doc links all use the new name, and the docs sweep's old-name check no longer lists `frontend/index.html`. Queued by the 2026-12-04 docs sweep; ids, route names and the `connect_claude_routine` tool keep their names.
 
 - [x] **A click-through demo** *(2026-09-13)* —
       [`cronsole-demo.ai-automation-tools.dev`](https://cronsole-demo.ai-automation-tools.dev).

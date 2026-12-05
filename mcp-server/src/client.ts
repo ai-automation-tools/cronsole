@@ -173,8 +173,24 @@ function resolveFallbackToken(): string | undefined {
   return undefined;
 }
 
+/**
+ * A sentence when `url` is plain http to a non-loopback host (the bearer token would cross
+ * the network in clear), else null. A warning, not a refusal: a LAN backend is legitimate.
+ */
+export function insecureApiUrlWarning(url: string): string | null {
+  let u: URL;
+  try { u = new URL(url); } catch { return null; }
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  const loopback = host === 'localhost' || host === '::1' || /^127\./.test(host);
+  if (u.protocol !== 'http:' || loopback) return null;
+  return `CRONSOLE_API_URL is plain http to ${u.hostname}, so CRONSOLE_TOKEN crosses the network ` +
+    'unencrypted. Use https:// unless that network is one you trust.';
+}
+
 export function configFromEnv(): CronsoleServerConfig {
   const baseUrl = (env('API_URL') || 'http://localhost:3000/api').replace(/\/+$/, '');
+  const insecure = insecureApiUrlWarning(baseUrl);
+  if (insecure) console.error(`[cronsole] WARNING: ${insecure}`);
   const rawToken = (env('TOKEN') || '').trim();
   let token = UNEXPANDED_PLACEHOLDER.test(rawToken) ? '' : rawToken;
   if (!token) {

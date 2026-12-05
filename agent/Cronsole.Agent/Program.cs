@@ -27,6 +27,14 @@ namespace Cronsole.Agent
                 return;
             }
 
+            var urlRefusal = AgentConfig.InsecureServerUrlRefusal(config.ServerUrl, AgentConfig.AllowInsecure());
+            if (urlRefusal != null)
+            {
+                Console.Error.WriteLine($"FATAL: {urlRefusal}");
+                Environment.Exit(1);
+                return;
+            }
+
             AgentAuthenticator authenticator;
             try
             {

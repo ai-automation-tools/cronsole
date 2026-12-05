@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mon-public-ip-log",
+  "name": "Log Public IP Address",
+  "description": "Look up the machine public IP address on a schedule and append it to a log. A changed address explains why a home server, VPN or remote-access rule suddenly stopped working after the provider reassigned it.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "monitoring",
+  "tags": [
+    "monitoring",
+    "windows",
+    "network",
+    "ip"
+  ],
+  "icon": "Globe",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 */6 * * *"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"Write-Output ((Get-Date -Format s) + ' ' + (Invoke-RestMethod {{lookupUrl}})) | Out-File -Append '{{logPath}}'\"",
+  "parameters": [
+    {
+      "key": "lookupUrl",
+      "label": "Lookup URL",
+      "type": "url",
+      "default": "https://api.ipify.org",
+      "required": true,
+      "help": "A service that answers with your public address as plain text. Each run makes one request to it, so use one you are happy to contact."
+    },
+    {
+      "key": "logPath",
+      "label": "Log file path",
+      "type": "path",
+      "default": "C:\\logs\\public-ip.log",
+      "required": true,
+      "help": "Where to append one line per run with a timestamp and the address. Compare neighbouring lines to see when it changed."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

@@ -2038,6 +2038,76 @@ const extendedPack: RegistryTemplate[] = [
       { key: 'logPath', label: 'Log file path', type: 'path', default: '/usr/local/var/log/disk-free.log', required: true, help: 'Where to append the usage line on each run. Each entry repeats the column headings, so the file stays readable on its own.' }
     ],
     compatibleTargets: ['macos']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-memory-free-snapshot',
+    name: 'Log Free Memory',
+    description: 'Append the amount of free physical memory to a log on a schedule. A machine that is slowly leaking memory shows a falling trend here days before it starts paging and stalling, which a single Task Manager glance never reveals.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'memory', 'report'],
+    icon: 'MemoryStick',
+    trigger: sched('0 * * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Write-Output ((Get-Date -Format s) + \' free_KB=\' + (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory) | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\free-memory.log', required: true, help: 'Where to append one line per run, in the form a timestamp then free_KB=number. The figure is kilobytes of free physical memory, so divide by 1048576 for gigabytes.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-failed-logons',
+    name: 'Log Failed Windows Sign-ins',
+    description: 'Count the failed sign-in attempts recorded in the Security event log over the last few hours and append the count to a log on a schedule. A sudden jump on a machine with remote desktop or file sharing exposed is the earliest sign of password guessing.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'security', 'logon'],
+    icon: 'ShieldAlert',
+    trigger: sched('0 * * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Write-Output ((Get-Date -Format s) + \' failed_logons=\' + @(Get-WinEvent -FilterHashtable @{LogName=\'Security\';Id=4625;StartTime=(Get-Date).AddHours(-{{hours}})} -ErrorAction SilentlyContinue).Count) | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'hours', label: 'Look back (hours)', type: 'number', default: '1', required: true, help: 'How far back to count failed sign-ins on each run. Match it to the schedule so successive runs do not count the same events twice.' },
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\failed-logons.log', required: true, help: 'Where to append one line per run, in the form a timestamp then failed_logons=number. Reading the Security log needs the elevated Windows agent, and without it the count is always 0.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-public-ip-log',
+    name: 'Log Public IP Address',
+    description: 'Look up the machine public IP address on a schedule and append it to a log. A changed address explains why a home server, VPN or remote-access rule suddenly stopped working after the provider reassigned it.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'network', 'ip'],
+    icon: 'Globe',
+    trigger: sched('0 */6 * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Write-Output ((Get-Date -Format s) + \' \' + (Invoke-RestMethod {{lookupUrl}})) | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'lookupUrl', label: 'Lookup URL', type: 'url', default: 'https://api.ipify.org', required: true, help: 'A service that answers with your public address as plain text. Each run makes one request to it, so use one you are happy to contact.' },
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\public-ip.log', required: true, help: 'Where to append one line per run with a timestamp and the address. Compare neighbouring lines to see when it changed.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'bkp-driver-export',
+    name: 'Export Installed Drivers',
+    description: 'Export every third-party driver installed on the machine to a folder on a schedule, so a clean Windows reinstall can restore the network, storage and graphics drivers without hunting for downloads. Needs the elevated Windows agent.',
+    runtime: 'executable',
+    os: 'windows',
+    category: 'backup',
+    tags: ['backup', 'windows', 'drivers', 'restore'],
+    icon: 'Archive',
+    trigger: sched('0 3 * * 0'),
+    commandTemplate: 'pnputil.exe /export-driver * "{{backupFolder}}"',
+    parameters: [
+      { key: 'backupFolder', label: 'Backup folder', type: 'path', default: 'D:\\backups\\drivers', required: true, help: 'An existing folder to export the driver packages into. Each run writes the full set again, so choose a drive with room and clear old copies yourself.' }
+    ],
+    compatibleTargets: ['windows']
   }
 ];
 

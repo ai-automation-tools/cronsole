@@ -531,6 +531,40 @@
     },
     {
       "schemaVersion": "1.0",
+      "id": "bkp-driver-export",
+      "name": "Export Installed Drivers",
+      "description": "Export every third-party driver installed on the machine to a folder on a schedule, so a clean Windows reinstall can restore the network, storage and graphics drivers without hunting for downloads. Needs the elevated Windows agent.",
+      "runtime": "executable",
+      "os": "windows",
+      "category": "backup",
+      "tags": [
+        "backup",
+        "windows",
+        "drivers",
+        "restore"
+      ],
+      "icon": "Archive",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 3 * * 0"
+      },
+      "commandTemplate": "pnputil.exe /export-driver * \"{{backupFolder}}\"",
+      "parameters": [
+        {
+          "key": "backupFolder",
+          "label": "Backup folder",
+          "type": "path",
+          "default": "D:\\backups\\drivers",
+          "required": true,
+          "help": "An existing folder to export the driver packages into. Each run writes the full set again, so choose a drive with room and clear old copies yourself."
+        }
+      ],
+      "compatibleTargets": [
+        "windows"
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
       "id": "cln-pip-cache-purge",
       "name": "Purge the pip Download Cache",
       "description": "Delete every wheel and HTTP response pip has cached on a schedule to reclaim disk space; the next install simply downloads again. This only touches pip’s cache, never installed packages.",

@@ -18,6 +18,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four Windows templates** (2026-12-03): `mon-memory-free-snapshot`, `mon-failed-logons`, `mon-public-ip-log` (Monitoring pack) and `bkp-driver-export` (Backup & Cleanup pack), all extended tier.
 - **The agent refuses a plain-`http` server URL on another machine** (2026-12-04). `CRONSOLE_SERVER_URL` of `http://` or `ws://` to anything but loopback now stops the agent at startup with a sentence, because the signed pairing handshake would cross the network in clear. Use `https://`/`wss://`, or set `CRONSOLE_ALLOW_INSECURE_SERVER=1` for a network you trust. The MCP server prints a stderr warning for the same shape in `CRONSOLE_API_URL`. Needs an agent republish.
 
 - **The template gallery lists the NHI Toolkit and MCP Toolkit catalogs** (2026-12-04). Each suite publishes one catalog merged from its tools: the NHI Toolkit's at `https://nhi-toolkit.ai-automation-tools.dev/registry/` (GhostGrant's credential re-check and report, Scope Drift Trimmer's inventory review) and the MCP Toolkit's at `https://mcp-toolkit.ai-automation-tools.dev/registry/` (mcp-frisk's two weekly frisks). Both homepages are now org repo homepages, so the unlisted-catalog probe in `check-external-catalogs.mjs` would otherwise fail.

@@ -12,6 +12,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+- **Diagrams re-read against current code** (2026-12-05, org upkeep). `AgentService.cs` (event handlers now wrapped in `Safe`), `NativeTaskExecutor.ts`, `bundled.ts`, the gallery and the registry changed since the pin. Line ranges moved on the Windows tasks, catalog and gallery nodes, and the template-catalogs card notes that the gallery now lists six external catalogs. Both rebuilt with `--pin-head`.
+
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly, and its Claude-only notes are the closing *Claude Code only* section of `AGENTS.md`.
 
 - Docs sweep: `docs/install/README.md` and `docs/testing/manual-testing/README.md` link their sub-folder indexes (`guides/`, `runbooks/`), which no page linked before.

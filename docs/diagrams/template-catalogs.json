@@ -9,7 +9,7 @@
     "repository": {
       "url": "https://github.com/ai-automation-tools/cronsole",
       "provider": "github",
-      "revision": "6ec18aa1d50dba7ecae944c97702349c2e515819"
+      "revision": "a405a7d924729e60dd5eeabba16374d6ceab1362"
     },
     "legend": {
       "entries": {
@@ -61,7 +61,7 @@
       "sources": [
         {
           "path": "backend/src/catalog/bundled.ts",
-          "line": 3329,
+          "line": 3538,
           "label": "bundledCatalog"
         }
       ]
@@ -197,12 +197,12 @@
       "sources": [
         {
           "path": "registry-site/index.html",
-          "line": 698,
+          "line": 700,
           "label": "EXTERNAL_SOURCES"
         },
         {
           "path": "registry-site/index.html",
-          "line": 1961,
+          "line": 1975,
           "label": "addCatalog"
         },
         {
@@ -382,7 +382,7 @@
       "title": "One gallery, several catalogs",
       "items": [
         "Each repo generates its own Registry v1 catalog and publishes it at /registry/ on its own site",
-        "The gallery lists Cronsole's catalog plus every catalog in EXTERNAL_SOURCES, read live from each host",
+        "The gallery lists Cronsole's catalog plus every catalog in EXTERNAL_SOURCES (six, three of them drawn here; the AI Security Command Center, NHI Toolkit and MCP Toolkit catalogs are read the same way), read live from each host",
         "A change in a catalog repo reaches the gallery on that repo's next deploy, with no Cronsole release"
       ]
     },

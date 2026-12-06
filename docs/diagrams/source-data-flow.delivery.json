@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "d923de28-58e7-4f1b-9087-6fbc0114018e",
+  "receiptId": "703b3463-0902-481b-a7bc-dd20046f830d",
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
   "input": "docs/diagrams/source-data-flow.json",
   "output": "docs/diagrams/source-data-flow.html",
   "specification": {
-    "sha256": "9577e1d67acb9af29483df2d577cd7e3f0dea1b25933a34151f04e14da9f5acc",
+    "sha256": "0070544fba16ac52c45615394e9fc4997d7b102e1ed628afd397d1660ec32161",
     "bytes": 14113
   },
   "artifact": {
-    "sha256": "f36a58e4ee355f2f060f4ad7dc0b84638179b08e3f8a4124fd715d584fd85bad",
+    "sha256": "f42b05659b01803d360a26a46aea0562647e86ec92af74a4e046de6266ebf283",
     "bytes": 844334
   }
 }

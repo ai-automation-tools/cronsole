@@ -1528,6 +1528,7 @@ components over 1,000 lines.
 - [x] **Keep the app mounted when the session expires** [F5]. Login replaces the whole tree, so an
       open form loses what was typed. Draw login over the mounted app and resume after sign-in. — done 2026-11-13: `AuthGate` keeps the app mounted and
       portals the login over it (`#root` goes `inert`); a different account signing in reloads the page.
+- [ ] **Docs site.** Move the user docs onto `https://cronsole.ai-automation-tools.dev/docs/` (`registry-site/docs/`), per the org docs-site playbook (`org-docs/Docs/Playbooks/docs-site.md`) and the `docs-site` skill's "Move a repo's docs onto its site": convert the user guides, give the homepage a Docs link and card, delete the repo's copies and point every link at the pages, and add the *Docs site* section with its page map to `AGENTS.md`. `publish-registry.yml` copies only `registry-site/`'s top-level files, so the PR extends it to copy `docs/` too; the sweep holds workflow changes for Mike, so say so in the PR body. Done when `https://cronsole.ai-automation-tools.dev/docs/` answers 200 and lists every guide, `grep` finds no link to a deleted guide in either repo, and the PR body has its `Docs site:` line.
 - [ ] **Replace the fixed owner id `cli_user_placeholder`** [S1, C8]. Give a new install a generated
       id and neutral placeholder name and email; migrate an existing install's rows in one step.
 - [ ] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,

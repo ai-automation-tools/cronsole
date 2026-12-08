@@ -2871,6 +2871,32 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       pass. Sources: <https://docs.devin.ai/api-reference/v3/automations/organizations-automations.md>,
       <https://docs.devin.ai/api-reference/release-notes>.
 
+- [ ] 🔒 Needs owner — **Grafana Assistant Automations — hosted controller** *(found by the Source
+      Scout 2026-12-08)*. **What:** Grafana Cloud's AI Assistant runs saved prompts on a schedule
+      ("automations"), per user or per tenant. **Why it is a door:** the HTTP API documents the whole
+      verb set — `GET /automations` (filter by `status` active/paused/completed, sort by `lastRun`),
+      `GET /automations/{id}`, `POST` create, `PUT` update, `DELETE`, and `POST /automations/{id}/run`.
+      Auth is a Grafana **service account token**, with separate permissions per verb
+      (`grafana-assistant-app.automations:read` / `:write`, `…user:create`, `…tenant:create`), so a
+      read-only observer token is documented. The schedule is a **standard 5-field cron plus an IANA
+      `scheduleTimezone`** (minimum interval 15 minutes) — Gemini's shape, so `shiftCronToUtc`
+      applies. `GET /automations/{id}` returns `nextRunAt` and `lastRun` (`status` e.g. `completed` |
+      `failed`, `chatId`), so it **reports outcomes** (latest run only; the transcript is
+      `GET /chats/{chatId}/all-messages`). **Rank:** outside the AI-chatbot traffic rankings read
+      this run (a vendor-embedded assistant); queued because it is a documented, fully scoped
+      list/run API on a scheduled-AI feature, which most ranked tools lack. **Size:** about
+      Gemini-sized. **Open questions:** (1) base URL is per stack and not shown on the page read
+      (linked "HTTP API reference" page unread); (2) private user automations are invisible to other
+      identities, and admins cannot run or delete them, so what a tenant-wide token sees depends on
+      who created them; (3) is `enabled: false` on `PUT` a real pause (`status: paused` suggests so)?
+      (4) no list-runs call found. **Done when:** an automation made in Grafana appears with its
+      cron and zone, enabled state and last outcome, `run` / pause round-trip, `access` is declared,
+      and the guide in `docs/user-guides/sources/` is written (**🎯 Best for**, **🧰 Capabilities at
+      a glance**, **🚫 When to use something else**). *Best-for first draft:* the page's own weekday
+      SLO report (`0 9 * * 1-5` to Slack), a daily production health check, and a weekly report
+      generation. Source:
+      <https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/reference/http-apis/automations/>.
+
 <a id="-watching--ai-tools-that-schedule-work-but-have-no-door-yet"></a>
 
 #### 👀 Watching — AI tools that schedule work but have no door yet
@@ -2884,7 +2910,8 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
   question. A third-party guide lists an API-server `GET /api/jobs` (list, pause, resume, run) but
   the official page read does not, so it is unconfirmed. 2026-11-24: still no `--json` on `list` /
   `runs` / `status` on either the cron guide or the cron-internals page; the only HTTP endpoints
-  named are writes (`POST /api/cron/jobs`, `POST /api/jobs`, `…/cancel`). Checked 2026-11-24,
+  named are writes (`POST /api/cron/jobs`, `POST /api/jobs`, `…/cancel`). 2026-12-08: still no
+  `--json` on the cron guide. Checked 2026-12-08,
   <https://hermes-agent.nousresearch.com/docs/user-guide/features/cron>,
   <https://hermes-agent.nousresearch.com/docs/developer-guide/cron-internals>.
 - **Grok Automations** (xAI; not in the top four of StatCounter's October 2026 pageview share, no

@@ -1555,8 +1555,9 @@ components over 1,000 lines.
       [S21], and the MCP server warns for the same in `CRONSOLE_API_URL` [B7]. — done 2026-12-04: `AgentConfig.InsecureServerUrlRefusal`
       exits at startup on plain `http`/`ws` to a non-loopback host unless `CRONSOLE_ALLOW_INSECURE_SERVER=1`; the MCP server's
       `insecureApiUrlWarning` prints a stderr warning (not a refusal). Needs an agent republish.
-- [ ] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
-      before `listen`.
+- [x] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
+      before `listen`. — done 2026-12-08: `startCatalogRefresh(bootWaitMs = 5000)` races the first sync against a 5 s wait, and
+      `RegistryCatalogSource` gives every fetch a 10 s `AbortSignal.timeout`, so a silent registry host falls back to the bundled snapshot.
 - [ ] `small` **Setting a task secret is one transaction** [S19]. Two parallel writes lose one.
 - [ ] `small` **Login: a second limiter keyed on email, and rehash old hashes at sign-in** [S13, S14].
 - [ ] **A read-only API token** [B1]. `CRONSOLE_MCP_READONLY` hides tools; the token itself can

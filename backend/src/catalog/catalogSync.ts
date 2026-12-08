@@ -140,12 +140,12 @@ function defaultIntervalMs(): number {
 }
 
 /**
- * Start the runtime catalog refresh: an immediate sync (awaited so a fresh DB
- * has templates before the API serves) plus, when a remote registry is
+ * Start the runtime catalog refresh: an immediate sync (awaited for up to `bootWaitMs`,
+ * so a fresh DB normally has templates before the API serves) plus, when a remote registry is
  * configured, a periodic re-sync. Sync failures are logged, not fatal — the
  * source already falls back to the bundled snapshot on fetch/verify errors.
  */
-export async function startCatalogRefresh(): Promise<void> {
+export async function startCatalogRefresh(bootWaitMs = 5000): Promise<void> {
   const run = async () => {
     try {
       const r = await syncCatalogToDb();
@@ -164,7 +164,10 @@ export async function startCatalogRefresh(): Promise<void> {
     }
   };
 
-  await run();
+  // Boot waits for the first sync only briefly: a slow or unreachable registry must not
+  // keep the API from listening. The sync keeps running; the bundled fallback and the
+  // per-fetch timeout in RegistryCatalogSource bound it.
+  await Promise.race([run(), new Promise<void>((r) => setTimeout(r, bootWaitMs).unref?.())]);
 
   const intervalMs = defaultIntervalMs();
   if (intervalMs > 0) {

@@ -6,7 +6,7 @@ const API_ORIGIN_STORAGE_KEY = 'cronsole.apiOrigin';
  * Build-time sentinel for `VITE_API_URL` meaning "the API is served from the same
  * origin as this page" — the single-origin reverse-proxy deployment, where Caddy
  * serves the built frontend at `/` and forwards `/api` + `/socket.io` to the
- * backend (see docs/user-guides/guides/Remote_Access_Guide.md).
+ * backend (see https://cronsole.ai-automation-tools.dev/docs/remote-access.html).
  *
  * It exists because the alternative is worse in a way that is easy to miss: with
  * an absolute origin baked in, one build can only ever be correct at one address,

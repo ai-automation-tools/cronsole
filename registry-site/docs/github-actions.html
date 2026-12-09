@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GitHub Actions · Cronsole docs</title>
+  <meta name="description" content="Scheduled workflows in the repositories you watch — read, never written." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/github-actions.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="GitHub Actions · Cronsole docs" />
+  <meta property="og:description" content="Scheduled workflows in the repositories you watch — read, never written." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/github-actions.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page aria-current="page">GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Hosted sources</p>
+    <h1>GitHub Actions</h1>
+    <p class="lede">Scheduled workflows in the repositories you watch — read, never written.</p>
+    <div class="prose">
+<p>Cronsole watches repositories and brings in every workflow with an <code>on: schedule</code> trigger. It tells
+you what is scheduled, when it claims to run, and <strong>how the last runs actually went</strong>.</p>
+<p><strong>Read-only is the design, not a first version.</strong> Every mutating capability on this source&#39;s row
+reads <em>Unsupported</em>, and two of the three have working APIs behind them.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Scheduled workflows that already live in a repository, <strong>watched</strong> beside everything else.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A nightly build and test run: <code>on: schedule: - cron: &#39;0 3 * * *&#39;</code></td>
+<td align="left">Cronsole shows each run&#39;s outcome and the failing step by name.</td>
+</tr>
+<tr>
+<td align="left">A weekly CodeQL or dependency vulnerability scan</td>
+<td align="left">You see a failed scan beside your other tasks instead of in an email you missed.</td>
+</tr>
+<tr>
+<td align="left">Closing stale issues and PRs with <code>actions/stale</code></td>
+<td align="left">Shows whether it still runs, and when it last did.</td>
+</tr>
+<tr>
+<td align="left">A scheduled link check of a docs site</td>
+<td align="left">Real pass or fail per run.</td>
+</tr>
+<tr>
+<td align="left">A scheduled data refresh that commits JSON back to the repository, or publishes a site</td>
+<td align="left">A failure shows up as unhealthy, with a link to the log.</td>
+</tr>
+<tr>
+<td align="left">A scheduled workflow GitHub switched off after 60 days without activity</td>
+<td align="left">Cronsole reports it, with GitHub&#39;s reason, which is usually the first anyone hears of it.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">GitHub&#39;s runners.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">GitHub runs it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">✅</td>
+<td align="left">A personal access token (classic <code>repo</code>, or fine-grained <em>Contents: read</em> and <em>Actions: read</em>), then the repositories or owners to watch.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">✅</td>
+<td align="left">Read as written: GitHub&#39;s cron is already UTC, so there is no conversion (<a href="#schedules-the-one-source-with-no-conversion">Schedules</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">✅</td>
+<td align="left">Every workflow with an <code>on: schedule</code> trigger in what you watch.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">❌</td>
+<td align="left">A <code>workflow_dispatch</code> run is not the scheduled run (<a href="#the-three-refusals-and-why-each-is-a-boundary">why</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">❌</td>
+<td align="left">That is committing a workflow file.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">❌</td>
+<td align="left">A repository-state change that belongs behind its own scope.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">❌</td>
+<td align="left">Edit the workflow file.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">❌</td>
+<td align="left">Edit the workflow file.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">❌</td>
+<td align="left"><em>Remove from Cronsole</em> stops watching one workflow.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">✅</td>
+<td align="left">Each run&#39;s outcome, the failing step by name, and a link to the raw log on github.com.</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">✅</td>
+<td align="left">From real run outcomes.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left">The token is stored encrypted and never shown again.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">❌</td>
+<td align="left">Cronsole creates nothing here.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Creating, pausing or running a workflow from Cronsole</td>
+<td align="left">GitHub itself. This source is read-only by design (<a href="#the-three-refusals-and-why-each-is-a-boundary">why</a>).</td>
+</tr>
+<tr>
+<td align="left">A job that does not need a repository</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a> or <a href="windows-task-scheduler.html">Windows Task Scheduler</a>.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<ol>
+<li><strong>Create a personal access token.</strong> Classic: the <strong><code>repo</code></strong> scope. Fine-grained: <strong>Contents: read</strong>
+and <strong>Actions: read</strong> on the repositories you care about.</li>
+<li>Sources tab → <strong>GitHub Actions</strong> → paste it. Cronsole verifies it against GitHub before storing,
+so a bad paste fails at the click.</li>
+<li><strong>Add repositories</strong> by URL or <code>owner/name</code> — or a whole <strong>account or organization</strong> by its name
+or URL (<code>acme</code>, <code>github.com/acme</code>), which watches every repository under it (see below).</li>
+<li><strong>Sync.</strong></li>
+</ol>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>A private repository that 404s is almost always a scope, not a typo.</strong> GitHub answers <code>404</code> rather
+than <code>403</code> for anything a token cannot see — deliberately, so a token cannot be used to enumerate
+private repositories. So &quot;not found&quot; is the <em>expected</em> symptom of a missing <code>repo</code> scope, and the
+status code sends you to check spelling instead. Cronsole names the likely cause in the error.
+(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#73-cronsole-says-a-github-repository-does-not-exist-and-you-are-looking-at-it">#73</a>)</p>
+</div>
+<p>The token is stored encrypted and never shown again — GitHub cannot re-display a PAT either, so there
+is no reveal button and rotating means pasting a new one.</p>
+<hr>
+<h2 id="the-three-refusals-and-why-each-is-a-boundary" tabindex="-1">The three refusals, and why each is a boundary</h2>
+<ul>
+<li><strong>Create</strong> would mean committing a workflow file to your default branch. That is a code change, not
+a scheduler feature, and not one a <em>New Task</em> button should be able to make.</li>
+<li><strong>Run now</strong> would be a <code>workflow_dispatch</code> run — which is <strong>not the scheduled run</strong> you came to
+check. The API exists; using it would have Cronsole report a success for something else.</li>
+<li><strong>Enable / disable</strong> changes repository state and belongs behind its own scopes and its own
+confirmation, rather than slipping in behind a read.</li>
+</ul>
+<p><strong>What would change that.</strong> Of the three, only <em>Enable / disable</em> is a candidate: its API
+(<code>PUT …/actions/workflows/:id/disable</code>) does exactly what the Cronsole verb claims, with no second
+meaning. Unlocking it needs a scope you granted on purpose, a confirmation naming the repository, and
+the capability cell to stop saying <em>Unsupported</em> only once both exist.</p>
+<hr>
+<h2 id="watching-and-un-watching" tabindex="-1">Watching, and un-watching</h2>
+<p><strong>You watch a repository, not a workflow.</strong> <code>owner/repo</code> is the category, so adding one brings in
+every scheduled workflow it has — now and later — and <em>Stop watching</em> takes them all back out.</p>
+<p><strong>Or watch a whole owner.</strong> Type an account or organization (<code>acme</code>, <code>acme/*</code>, <code>github.com/acme</code>,
+<code>github.com/orgs/acme</code>) instead of a repository. It is listed as <code>acme/*</code>, and <strong>every sync asks
+GitHub again</strong> which repositories it has, so a repository created next month is picked up with no
+second step. Three details:</p>
+<ul>
+<li><strong>The token is the boundary.</strong> Cronsole lists what the token can see (<code>GET /user/repos</code>), private
+repositories included. A fine-grained token&#39;s repository selection is therefore the allowlist —
+narrow it on GitHub, not here.</li>
+<li><strong>Forks and archived repositories are skipped</strong>, and the sync note says how many. GitHub runs no
+schedules in either by default.</li>
+<li><strong>Stopping an owner watch keeps any repository you also added on its own.</strong> Asking for one twice
+and removing the broader ask is not a request to drop the narrower one.</li>
+</ul>
+<p>If the repository list cannot be read, or runs past 1,000 repositories, that sync is <strong>partial</strong>: it
+adds and refreshes, but retires nothing.</p>
+<p>To drop a <strong>single</strong> workflow while keeping the rest, use <strong>Remove from Cronsole</strong> on that task. The
+ordinary untrack path works here and the next sync will not bring it back.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Adding a repository is the gesture that starts tracking it.</strong> A plain Sync used to filter to
+already-tracked categories and derive them from stored rows — so a freshly added repository had no
+rows, the include-set came back empty, every workflow was filtered out, and <strong>Sync reported success
+over nothing</strong>. Fixed 2026-08-24 by letting a connector declare its own tracked set.
+(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive">#75</a>)</p>
+</div>
+<hr>
+<h2 id="schedules-the-one-source-with-no-conversion" tabindex="-1">Schedules — the one source with no conversion</h2>
+<p>GitHub documents <code>on: schedule</code> as <strong>UTC with no timezone support</strong>, which is exactly how Cronsole
+stores every schedule. No conversion layer, no lossy-trigger warning, and none of the DST asymmetry a
+Windows trigger carries.</p>
+<p><strong>A workflow with several <code>cron:</code> entries shows the first one.</strong> Cronsole stores one schedule per
+task, so the rest travel with the task and the card says how many there are — rather than the row
+being quietly wrong about when it runs.</p>
+<hr>
+<h2 id="run-history-and-health" tabindex="-1">Run history and health</h2>
+<p><strong>The run outcomes here are real outcomes.</strong> GitHub reports whether a run succeeded, failed, timed out
+or was cancelled — the result of the work. A Windows task can only tell Cronsole that the agent
+<em>accepted a start</em>, so health here is better founded than on the source Cronsole controls most.</p>
+<p><strong>GitHub disables scheduled workflows after 60 days of repository quiet, silently.</strong> Cronsole surfaces
+that as its own health signal with GitHub&#39;s reason attached, which is usually the first anyone hears
+that a &quot;nightly&quot; workflow stopped two months ago.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>There is no next-run time, on purpose.</strong> GitHub queues scheduled runs best-effort and delays them
+under load. A time computed from the cron would disagree with what actually happens, with nothing on
+screen to say which was right — so the card shows the cron and no prediction.</li>
+<li><strong>A workflow whose file Cronsole cannot read keeps its row and says why.</strong> &quot;Could not read this&quot; and
+&quot;this has no schedule&quot; are different facts needing different actions, so they never render the same.</li>
+<li><strong>A sync that saw only part of a repository retires nothing.</strong> If one repository fails while others
+succeed, or a listing is truncated, the tasks Cronsole could not see are left alone rather than
+marked Missing. A task absent from a narrowed view is evidence about the reader, not the task.</li>
+<li><strong>Health comes from your syncs, not from a probe.</strong> <code>getHealth</code> runs every 45 seconds per open tab
+against a 5,000-per-hour rate limit, so probing would spend your budget on a question sync already
+answers.</li>
+</ul>
+<hr>
+<h2 id="when-something-looks-wrong" tabindex="-1">When something looks wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Cronsole says a repository does not exist and you are looking at it</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#73-cronsole-says-a-github-repository-does-not-exist-and-you-are-looking-at-it">#73</a></td>
+</tr>
+<tr>
+<td align="left">A watched repository is listed, Sync succeeds, no workflows arrive</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive">#75</a></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<p>There are none for GitHub Actions. Cronsole changes nothing on GitHub, so a template would have
+nowhere to go. Write the workflow file in the repository.</p>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule"><strong>The <code>schedule</code> event</strong></a></td>
+<td align="left">Cron syntax, UTC, and the delays GitHub warns about.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.github.com/en/rest/actions/workflow-runs"><strong>Workflow runs API</strong></a></td>
+<td align="left">What Cronsole reads run outcomes from.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"><strong>Personal access tokens</strong></a></td>
+<td align="left">Making the token this source connects with.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="gemini-triggers.html"><span>Previous</span>Gemini API Triggers</a><a class="next" href="vercel-cron.html"><span>Next</span>Vercel Cron</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#the-three-refusals-and-why-each-is-a-boundary">The three refusals, and why each is a boundary</a></li>
+          <li><a href="#watching-and-un-watching">Watching, and un-watching</a></li>
+          <li><a href="#schedules-the-one-source-with-no-conversion">Schedules — the one source with no conversion</a></li>
+          <li><a href="#run-history-and-health">Run history and health</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#when-something-looks-wrong">When something looks wrong</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

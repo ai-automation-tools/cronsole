@@ -27,7 +27,7 @@ request/response shapes the Cronsole API uses. Keep them in sync as the API evol
 | Resource | Why you'd go there |
 |:---|:---|
 | [**🧩 Templates**](../templates/README.md) | The template catalog behind `templates.json`. |
-| [**🖥️ UI User Guide**](../../user-guides/guides/UI_User_Guide.md) | Using these endpoints from the dashboard. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | Using these endpoints from the dashboard. |
 
 ---
 

@@ -158,12 +158,13 @@ pwsh .\scripts\cronsole.ps1 up
    maintaining it later must be one surface), and reuse `sources/ConnectionField` rather than
    growing a third copy of it.
 11. **No platform-specific logic outside the connector layer.**
-12. **Write the source's own guide**, `docs/user-guides/sources/<Source>.md`, and register it in
-    `SOURCE_DOCS` (`frontend/src/data/docs.ts`) so its card carries a **Read: using X** link. Add it
-    as a row in that folder's `README.md` table, which is the one overview of every source (it
-    replaced `guides/Sources_Guide.md` on 2026-11-06, so there is no second comparison to update).
+12. **Write the source's own guide** as a docs-site page, `registry-site/docs/<source>.html` (copy a
+    sibling; AGENTS.md §11b says what else a new page touches: every sidebar, the pagers, the
+    `index.html` card), and register it in `SOURCE_DOCS` (`frontend/src/data/docs.ts`) and
+    `SOURCE_PAGES` (`sourceGuides.test.ts`) so its card carries a **Read: using X** link. Add it
+    as a row in the Sources overview table (`sources.html`), the one overview of every source.
     `docsLinks.test.ts` asserts the set is **exactly the number of sources on the tab** and that the
-    README links each guide, so an eighth source cannot ship without one; it is the one item on this
+    overview links each guide, so an eighth source cannot ship without one; it is the one item on this
     list that fails loudly.
 13. **Then the rest of the mirror surfaces, in the same change** (AGENTS.md §11a): a `HelpTopic` in
     `frontend/src/data/help.ts` pointing at **the source's own guide** via `sourceDoc(platform, anchor?)`
@@ -238,7 +239,7 @@ pins the exact tool list and will fail, deliberately), both README tool tables, 
 3. **Return `isError: true` with a readable reason; never throw.** The model should see
    `Task not found`, not a stack trace. An honest refusal beats a broken task.
 4. Update **both** tool tables — [`mcp-server/README.md`](../../../mcp-server/README.md) and
-   [`MCP_Server_Guide.md`](../../../docs/user-guides/guides/MCP_Server_Guide.md) — plus the tool
+   [`MCP_Server_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) — plus the tool
    list in `SKILL.md` › "The two AI surfaces".
 5. `npm run build` (tsc → `dist/`). **The host runs `dist/`, not `src/`** — an unbuilt change
    is invisible, and this is a third thing that runs stale.

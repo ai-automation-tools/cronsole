@@ -24,7 +24,7 @@ scheduler, or a scheduled task on your Claude account.
 > (`cd mcp-server && npm run build`), and `CRONSOLE_TOKEN` exported in the environment your host
 > launched from. If the tools are missing entirely, or every call returns
 > `403 Invalid or expired token`, the token isn't reaching the server — see the
-> [**MCP Server Guide**](../../docs/user-guides/guides/MCP_Server_Guide.md) and
+> [**MCP Server Guide**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) and
 > [troubleshooting #8](../../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token).
 
 ## 🗂️ The prompt sets
@@ -144,7 +144,7 @@ improvise a substitute. See [**rest-api/**](../rest-api/README.md):
 
 | Resource | Why |
 |:---|:---|
-| [**🧩 MCP Server Guide**](../../docs/user-guides/guides/MCP_Server_Guide.md) | Setup, token minting, host wiring, its own troubleshooting. |
+| [**🧩 MCP Server Guide**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) | Setup, token minting, host wiring, its own troubleshooting. |
 | [**✍️ Task authoring & management**](../../backend/src/tools/connect-pack/references/task-authoring.md) | The invariants behind these prompts, written for an agent. |
 | [**🌐 REST API prompts**](../rest-api/README.md) | The operations listed above. |
 | [**📦 mcp-server package**](../../mcp-server/README.md) | The tool source and the MCP Inspector. |

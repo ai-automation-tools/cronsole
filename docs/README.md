@@ -27,8 +27,8 @@ New to Cronsole? Follow this path in order:
 
 1. [**⬇️ Install**](install/README.md) — get the stack running (Windows, macOS, or clone-the-repo).
 2. [**⚙️ Configure**](setup/README.md) — environment variables, backend connection, agent pairing.
-3. [**🖥️ Use the dashboard**](user-guides/guides/UI_User_Guide.md) — views, categories, templates, Run Now. Per-source detail lives in [**🔌 Sources**](user-guides/sources/README.md).
-4. [**🤖 Run the Windows agent**](user-guides/guides/Agent_Setup_Guide.md) — install, register, verify, troubleshoot.
+3. [**🖥️ Use the dashboard**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) — views, categories, templates, Run Now. Per-source detail lives in [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html).
+4. [**🤖 Run the Windows agent**](https://cronsole.ai-automation-tools.dev/docs/agent-setup.html) — install, register, verify, troubleshoot.
 
 ## 🚀 Guides
 
@@ -36,8 +36,8 @@ New to Cronsole? Follow this path in order:
 |:---|:---|
 | [**⬇️ install/**](install/README.md) | Install Cronsole — Windows, macOS, and clone-the-repo paths. |
 | [**⚙️ setup/**](setup/README.md) | Configure it — environment variables, Docker vs. manual, agent pairing. |
-| [**🔌 Sources**](user-guides/sources/README.md) | Every source Cronsole supports in one table, each linking to its own guide. |
-| [**🖥️ user-guides/**](user-guides/README.md) | Use it — dashboard walkthrough, the Windows agent guide, the [MCP server](user-guides/guides/MCP_Server_Guide.md) (drive Cronsole from Claude/Codex/Cursor), [remote access](user-guides/guides/Remote_Access_Guide.md) so you can reach your own instance from your phone, and [phone shortcuts](user-guides/guides/Phone_Shortcuts_Guide.md) that run one task from your home screen. |
+| [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) | Every source Cronsole supports in one table, each linking to its own guide. |
+| [**🖥️ Docs site**](https://cronsole.ai-automation-tools.dev/docs/) | Use it — dashboard walkthrough, the Windows agent guide, the [MCP server](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) (drive Cronsole from Claude/Codex/Cursor), [remote access](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) so you can reach your own instance from your phone, and [phone shortcuts](https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html) that run one task from your home screen. |
 | [**💬 prompts/**](../prompts/README.md) | Talk to it — copy-paste prompts for driving Cronsole in natural language, grouped by what you're doing: [scheduled scripts](../prompts/mcp-server/windows-tasks.md), [headless coding-agent runs](../prompts/mcp-server/ai-agent-jobs.md), [HTTP and script jobs](../prompts/mcp-server/native-tasks.md), [Claude scheduled tasks](../prompts/mcp-server/claude-routines.md), audits, cleanup — plus the `cronsole` skill and the REST API. |
 | [**🧯 troubleshooting/**](troubleshooting/README.md) | Fix it — symptom → cause → fix for problems we've actually hit. |
 | [**🛠️ contributing/**](contributing/README.md) | Extend it — how to add a source (a new scheduler) as a connector: which shape it is, the contract, the build order, and which existing connector to copy. |
@@ -72,7 +72,7 @@ New to Cronsole? Follow this path in order:
 > clone. `docs/archive/` holds the engineering specs, research and historical phase plans.
 > `docs/local/` holds how *one particular machine* is deployed — hostnames, device names, and the
 > settings in force. Anything in `docs/local/` that would help a stranger belongs in
-> [user-guides/guides/](user-guides/guides/) instead, which is tracked.
+> [the docs site](https://cronsole.ai-automation-tools.dev/docs/) (`registry-site/docs/`) instead, which is tracked.
 
 ## 📂 Related
 
@@ -91,7 +91,7 @@ New to Cronsole? Follow this path in order:
   <a href="../README.md">Repository Root</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
   <a href="install/README.md">Install</a> ·
-  <a href="user-guides/README.md">User Guides</a> ·
+  <a href="https://cronsole.ai-automation-tools.dev/docs/">User Guides</a> ·
   <a href="../prompts/README.md">Prompts</a> ·
   <a href="testing/README.md">Testing</a> ·
   <a href="troubleshooting/README.md">Troubleshooting</a>

@@ -36,7 +36,7 @@ git diff --name-only <ref>        # explicit ref
 
 | If the change touched… | Then verify / update |
 |:---|:---|
-| `backend/src/routes/tasks.ts` or `templates.ts` — specifically `GET /api/tasks`, `POST /api/tasks/:id/run`, `GET /api/templates`, `POST /api/templates/:id/apply`, `POST /api/tasks/preview` | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in `mcp-server/README.md` **and** `docs/user-guides/guides/MCP_Server_Guide.md` |
+| `backend/src/routes/tasks.ts` or `templates.ts` — specifically `GET /api/tasks`, `POST /api/tasks/:id/run`, `GET /api/templates`, `POST /api/templates/:id/apply`, `POST /api/tasks/preview` | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in `mcp-server/README.md` **and** `https://cronsole.ai-automation-tools.dev/docs/mcp-server.html` |
 | `mcp-server/src/tools.ts` — a tool added, removed, renamed, or its params changed | Both tool tables above, **and** the tool list in `skills/cronsole/SKILL.md` › "The two AI surfaces" |
 | `mcp-server/src/client.ts` — env vars or how they are read | `mcp-server/.env.example` + the config table in **both** READMEs |
 | A new architectural rule or invariant | `AGENTS.md` §9 + the invariants table in `SKILL.md` |

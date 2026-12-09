@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Backup and restore · Cronsole docs</title>
+  <meta name="description" content="Back up Cronsole's database, schedule it with Cronsole itself, and — the part that matters — test the restore." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/backup-restore.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Backup and restore · Cronsole docs" />
+  <meta property="og:description" content="Back up Cronsole's database, schedule it with Cronsole itself, and — the part that matters — test the restore." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/backup-restore.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page aria-current="page">Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Guides</p>
+    <h1>Backup and restore</h1>
+    <p class="lede">Back up Cronsole&#39;s database, schedule it with Cronsole itself, and — the part that matters — test the restore.</p>
+    <div class="prose">
+<h2 id="before-anything-else-what-a-backup-covers" tabindex="-1">Before anything else: what a backup covers</h2>
+<p>Cronsole&#39;s database holds <strong>Cronsole&#39;s view of your tasks</strong> — which ones it tracks, your
+collections, favorites, saved views, run history, pre-delete archives, and per-job secrets.</p>
+<p>It does <strong>not</strong> hold the tasks themselves. Those live in Windows Task Scheduler and on each
+platform you connected, and they keep running whether Cronsole exists or not.</p>
+<p>So the failure this guide protects against is narrower than &quot;losing your jobs&quot;, and worth naming
+precisely:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">If you lose the volume</th>
+<th align="left">You lose</th>
+<th align="left">You do <strong>not</strong> lose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"></td>
+<td align="left">Tracked-task rows, collections, favorites, saved views</td>
+<td align="left">Any scheduled task, on any platform</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">Run history and execution logs</td>
+<td align="left">Anything Windows recorded itself</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">Pre-delete archives — <strong>the only copy of a deleted task</strong></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">Per-job secrets (<code>TaskSecret</code>)</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">Your Cronsole login and preferences</td>
+<td align="left"></td>
+</tr>
+</tbody></table></div>
+<p>The archives row is the sharp one. A pre-delete archive exists precisely because the task it
+describes is gone; nothing else anywhere has it.</p>
+<hr>
+<h2 id="the-trap-a-backup-without-the-key-is-half-a-backup" tabindex="-1">The trap: a backup without the key is half a backup</h2>
+<p>Platform credentials (<code>PlatformConnection.config</code>) and per-job secrets (<code>TaskSecret</code>) are
+<strong>AES-256-GCM encrypted before they are stored</strong>. In a dump they look like this:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>GITHUB_ACTIONS|&quot;26cf31517be5c46621f95a215580442e:22050013cd92569d0d81d26cd0…
+</code></pre></div>
+<p>That is <code>iv:ciphertext</code>, and it is decrypted with <strong><code>ENCRYPTION_KEY</code></strong> from your backend
+environment. Restore this dump onto a machine with a different key and the restore <em>succeeds</em> —
+every row is there, every count matches — and every platform connection is permanently unreadable.
+You would find out one source at a time.</p>
+<p><strong>So the key is part of the backup, and it is not in the dump.</strong></p>
+<ul>
+<li>Record <code>ENCRYPTION_KEY</code> somewhere you will still have it after the disk you are protecting
+against dies — a password manager, not a file next to the dump.</li>
+<li><strong>Do not store it with the dump.</strong> The key is the only thing making that ciphertext safe to keep;
+putting them together turns an encrypted backup into a plaintext one.</li>
+<li>Losing the key is recoverable in the sense that nothing else is lost: reconnect each platform and
+re-enter each job secret by hand. It is not recoverable in the sense of getting the values back.</li>
+</ul>
+<hr>
+<h2 id="taking-a-backup" tabindex="-1">Taking a backup</h2>
+<p>One command, run from your clone:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>docker compose exec -T db pg_dump -U taskhub -d taskhub -Fc &gt; cronsole-backup.dump
+</code></pre></div>
+<p>Notes on the flags, because each one is load-bearing:</p>
+<ul>
+<li><strong><code>-T</code></strong> disables TTY allocation. Without it Docker injects carriage returns into the stream and
+the resulting file is a corrupt archive that only fails at restore time.</li>
+<li><strong><code>-Fc</code></strong> is PostgreSQL&#39;s custom format: compressed, and restorable selectively with <code>pg_restore</code>.
+A plain <code>.sql</code> dump works too but is larger and all-or-nothing.</li>
+<li><strong><code>taskhub</code></strong> is the role and database name, not <code>cronsole</code>. That is deliberate and permanent —
+the Docker volume holds the one thing here that cannot be rebuilt from the repo, so it was never
+renamed. See the comment at the top of <code>docker-compose.yml</code>.</li>
+</ul>
+<p>The dump is small — a database with ~400 tracked tasks and a few hundred log rows is around 130 KB.</p>
+<hr>
+<h2 id="scheduling-it-with-cronsole" tabindex="-1">Scheduling it with Cronsole</h2>
+<p>The tidy version: let Cronsole schedule its own backup, as a <strong>native <code>SCRIPT</code> job</strong>.</p>
+<ol>
+<li><p><strong>New task → Cronsole → Script</strong></p>
+</li>
+<li><p>Interpreter <strong><code>bash</code></strong> (or <code>powershell</code> on Windows), body:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>cd /path/to/your/cronsole
+docker compose exec -T db pg_dump -U taskhub -d taskhub -Fc \
+  &gt; &quot;/path/to/backups/cronsole-$(date +%Y%m%d).dump&quot;
+</code></pre></div>
+</li>
+<li><p>Schedule: <code>0 3 * * *</code> (daily at 03:00 UTC — Cronsole stores every schedule as UTC cron).</p>
+</li>
+</ol>
+<p>Two things to know before you rely on it:</p>
+<ul>
+<li><strong>A native job runs where the <em>backend</em> runs.</strong> On the Dockerized stack that is inside the backend
+container, which has no Docker socket and no access to your host paths — so on that setup, run the
+backup from the host with Windows Task Scheduler or <code>cron</code> instead. On the normal host-process
+stack (what <code>cronsole.ps1</code> runs), a native job runs on your machine and this works as written.</li>
+<li><strong>A backup job that fails silently is worse than no backup job.</strong> Point a <code>CHECK</code> task at the
+output directory, or read the run history occasionally. A <code>CHECK</code> job&#39;s failure is a fact about
+your system rather than a bug in your script, which is exactly the distinction you want here.</li>
+</ul>
+<hr>
+<h2 id="restoring" tabindex="-1">Restoring</h2>
+<p>Restore into an <strong>empty</strong> database. <code>pg_restore</code> into a populated one produces a blizzard of
+&quot;already exists&quot; errors and a half-merged result.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code># 1. Stop the app so nothing writes while you work. Leave the db container up.
+docker compose stop backend frontend        # or: cronsole down, on the host stack
+
+# 2. Recreate the database empty.
+docker compose exec -T db psql -U taskhub -d postgres \
+  -c &quot;DROP DATABASE IF EXISTS taskhub;&quot; \
+  -c &quot;CREATE DATABASE taskhub OWNER taskhub;&quot;
+
+# 3. Restore.
+docker compose exec -T db pg_restore -U taskhub -d taskhub --no-owner &lt; cronsole-backup.dump
+
+# 4. Bring it back up.
+docker compose --profile docker up -d
+</code></pre></div>
+<p>You do <strong>not</strong> need to run migrations afterwards. The dump includes <code>_prisma_migrations</code>, so the
+restored database already knows which migrations are applied and the <code>prisma migrate deploy</code> that
+runs on boot is a no-op. (If that table were missing, boot would try to re-apply every migration
+against a populated schema and fail — which is the shape of
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#90-a-fresh-clones-docker-quick-start-dies-with-the-table-publicuser-does-not-exist">#90</a>,
+one layer down.)</p>
+<hr>
+<h2 id="testing-the-restore-do-this-once-now" tabindex="-1">Testing the restore — do this once, now</h2>
+<p>An untested backup is a belief. Testing it takes about a minute and does not touch your live
+database, because it restores into a scratch one beside it.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code># 1. Dump the live database.
+docker compose exec -T db pg_dump -U taskhub -d taskhub -Fc &gt; test.dump
+
+# 2. Restore it into a scratch database.
+docker compose exec -T db psql -U taskhub -d postgres \
+  -c &quot;DROP DATABASE IF EXISTS restore_test;&quot; \
+  -c &quot;CREATE DATABASE restore_test OWNER taskhub;&quot;
+docker compose exec -T db pg_restore -U taskhub -d restore_test --no-owner &lt; test.dump
+
+# 3. Compare every table&#39;s real row count, in both databases.
+Q=&quot;SELECT string_agg(format(&#39;SELECT %L AS t, count(*) AS n FROM %I&#39;, tablename, tablename),
+    &#39; UNION ALL &#39; ORDER BY tablename) FROM pg_tables WHERE schemaname=&#39;public&#39;&quot;
+SQL=$(docker compose exec -T db psql -U taskhub -d taskhub -At -c &quot;$Q&quot;)
+docker compose exec -T db psql -U taskhub -d taskhub      -At -F&#39;|&#39; -c &quot;$SQL ORDER BY 1&quot; &gt; orig.txt
+docker compose exec -T db psql -U taskhub -d restore_test -At -F&#39;|&#39; -c &quot;$SQL ORDER BY 1&quot; &gt; rest.txt
+diff orig.txt rest.txt &amp;&amp; echo &quot;every table matches&quot;
+
+# 4. Clean up.
+docker compose exec -T db psql -U taskhub -d postgres -c &quot;DROP DATABASE restore_test;&quot;
+rm test.dump orig.txt rest.txt
+</code></pre></div>
+<blockquote>
+<h3 id="why-count-and-not-the-fast-way" tabindex="-1">Why <code>count(*)</code> and not the fast way</h3>
+<p>The obvious shortcut is <code>SELECT relname, n_live_tup FROM pg_stat_user_tables</code> — one query, no
+generated SQL. <strong>It gives the wrong answer, and it gives it convincingly.</strong> <code>n_live_tup</code> is an
+<em>estimate</em> maintained by the statistics collector, so on a database that has not been analysed
+recently it reads low or zero, while a freshly restored one has accurate stats from its own
+inserts.</p>
+<p>Run that way, this exact test reported the live database as having 0 users, 0 archives and 18
+execution logs against the restored copy&#39;s 1, 27 and 143 — a <strong>false mismatch</strong> on a restore that
+was perfect. The same estimate error in the other direction would have reported a match on a
+restore that was not. A verification step that can be wrong in both directions is not one.</p>
+</blockquote>
+<p><strong>Then check the part row counts cannot see:</strong> open the dashboard and confirm a platform
+connection still works. That is what proves <code>ENCRYPTION_KEY</code> came across, and no count will tell
+you.</p>
+<hr>
+<h2 id="verified" tabindex="-1">Verified</h2>
+<p>This procedure was run end to end against a live stack on <strong>2026-09-11</strong> — PostgreSQL 16.14, a
+database of 404 tasks and 143 execution logs across 17 tables. The dump was 130 KB, <code>pg_restore</code>
+exited 0 with no errors, and all 17 tables matched exactly on real counts. The scratch database was
+dropped and the live stack verified intact afterwards.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="mcp-server.html"><span>Previous</span>MCP server</a><a class="next" href="remote-access.html"><span>Next</span>Remote access</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#before-anything-else-what-a-backup-covers">Before anything else: what a backup covers</a></li>
+          <li><a href="#the-trap-a-backup-without-the-key-is-half-a-backup">The trap: a backup without the key is half a backup</a></li>
+          <li><a href="#taking-a-backup">Taking a backup</a></li>
+          <li><a href="#scheduling-it-with-cronsole">Scheduling it with Cronsole</a></li>
+          <li><a href="#restoring">Restoring</a></li>
+          <li><a href="#testing-the-restore-do-this-once-now">Testing the restore — do this once, now</a></li>
+          <li class="sub"><a href="#why-count-and-not-the-fast-way">Why count(*) and not the fast way</a></li>
+          <li><a href="#verified">Verified</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

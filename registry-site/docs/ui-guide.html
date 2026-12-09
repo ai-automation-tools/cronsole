@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Using the dashboard · Cronsole docs</title>
+  <meta name="description" content="Every screen in Cronsole, in the order you meet them — the dashboard, the source rail,
+  creating and editing a task, the Sources tab and the Tools tab." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/ui-guide.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Using the dashboard · Cronsole docs" />
+  <meta property="og:description" content="Every screen in Cronsole, in the order you meet them — the dashboard, the source rail,
+  creating and editing a task, the Sources tab and the Tools tab." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/ui-guide.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page aria-current="page">Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>Using the dashboard</h1>
+    <p class="lede">Every screen in Cronsole, in the order you meet them — the dashboard, the source rail,
+  creating and editing a task, the Sources tab and the Tools tab.</p>
+    <div class="prose">
+<p>Every screen in <strong>Cronsole</strong>, in the order you meet them: the dashboard and its filters, the source rail, creating and editing a task, the Sources tab, and the Tools tab. Written to be read start to finish once, then jumped into by heading.</p>
+<blockquote>
+<p><strong>In a hurry?</strong> Every screen has <strong>?</strong> buttons next to the things that most often surprise
+people. Each one explains that control in place and links back here. See
+<a href="#8-in-app-help">In-app help</a> for the full list.</p>
+<p><strong>Looking for one particular system?</strong> <a href="sources.html">Sources</a> lists every source
+Cronsole supports in one table, each linking to its own guide: what Cronsole can and can&#39;t do
+with it, and the things that catch people out.</p>
+</blockquote>
+<hr>
+<h2 id="1-the-dashboard" tabindex="-1">1. The Dashboard</h2>
+<p>The Dashboard is your &quot;one pane of glass&quot; for monitoring every scheduled task in your ecosystem.</p>
+<h3 id="the-health-strip" tabindex="-1">The health strip</h3>
+<p>A single line under the title, answering <em>&quot;is anything wrong, and what did Cronsole last do?&quot;</em> —
+so deciding what to do next doesn&#39;t mean hunting for it. Three facts:</p>
+<ul>
+<li><strong>Connection.</strong> <em>&quot;All 2 platforms online&quot;</em>, or the platform that isn&#39;t, with the reason. It
+names a platform only when something is wrong with it.</li>
+<li><strong>Last sync.</strong> How long ago Cronsole last pulled your task list. This is a <strong>real sync</strong>, never
+a heartbeat: if the agent is alive but nothing has synced since yesterday, it says <em>&quot;Synced 19h
+ago&quot;</em>, and adds <em>&quot;agent replied 2m ago&quot;</em> so both facts are visible. <strong>Never synced</strong> is a
+legitimate answer and appears as those words.</li>
+<li><strong>Last command.</strong> The most recent thing Cronsole asked a platform to do and how it went —
+including when it <strong>failed</strong>, in red with the platform&#39;s reason. Before anything has been run
+it says <em>&quot;No commands run yet&quot;</em> rather than showing a tick it hasn&#39;t earned.</li>
+</ul>
+<p>At the right-hand end sits <strong>Diagnose</strong>, which opens the same panel as <em>Run checks</em> on the Tools
+tab — see <a href="#system-diagnostics">System diagnostics</a>. The strip gives you the verdict; the panel
+gives you the evidence behind it, which is what says whether <em>&quot;Windows offline&quot;</em> means the agent
+never connected or that one request timed out overnight.</p>
+<h3 id="task-cards" tabindex="-1">Task Cards</h3>
+<p>Each task is represented by a card showing:</p>
+<ul>
+<li><strong>Platform Badge:</strong> Identifies where the task lives (e.g., Windows, Claude, or Cronsole-native).</li>
+</ul>
+<ul>
+<li><strong>Favorite star:</strong> Star a task so it shows under <strong>Favorites</strong> in the source rail — see <em>Favorites</em> below.</li>
+<li><strong>Status Indicator:</strong> A green dot for <code>ACTIVE</code> tasks and a gray dot for <code>DISABLED</code> tasks.</li>
+<li><strong>Local Category:</strong> A folder icon showing the Cronsole-specific category.</li>
+<li><strong>External ID:</strong> The native path or ID used by the source platform.</li>
+<li><strong>Schedule:</strong> When the task runs, in plain words — <em>&quot;Daily at 8:00 AM PDT&quot;</em> — read in your
+<strong>schedule timezone</strong> (Settings › Schedule timezone), the same reading the details modal gives.
+Two other things it may say, both facts rather than gaps: a <strong>raw cron expression</strong>, when the
+schedule is a shape Cronsole won&#39;t put into words rather than guess at it; and <strong>&quot;No cron
+schedule&quot;</strong>, when the task runs on a trigger cron can&#39;t express at all (boot, logon, an event,
+or on demand only). Hover for the stored UTC cron behind the reading.</li>
+<li><strong>Last Updated:</strong> The last time Cronsole synced state for this task.</li>
+</ul>
+<h3 id="quick-actions" tabindex="-1">Quick Actions</h3>
+<ul>
+<li><strong>Run Now (Play Icon):</strong> Manually triggers the task immediately. This requires a confirmation dialog to prevent accidental triggers.</li>
+<li><strong>Clone (Copy Icon):</strong> Duplicates a task as a starting point for a new one.</li>
+<li><strong>View Details:</strong> Clicking anywhere on the card (except the action icons) opens the <strong>Task Details</strong> modal (see §2) — hovering the card names this in its footer. By keyboard, Tab to the task&#39;s <strong>title</strong> and press Enter; the title is the card&#39;s real control, so the dashboard&#39;s main action is not mouse-only.</li>
+</ul>
+<h3 id="creating-a-cronsole-native-task" tabindex="-1">Creating a Cronsole-native task</h3>
+<p><strong>New Task › Cronsole</strong> creates a task that lives only inside Cronsole — nothing appears in Windows
+Task Scheduler, and it runs whether or not the agent is connected. Four kinds:</p>
+<ul>
+<li><strong>HTTP request</strong> — call a URL on a schedule. Webhooks, health checks, poking a deploy hook. An
+empty one offers <strong>Send a message to</strong> Discord, Slack, ntfy or another webhook.</li>
+<li><strong>Run a program</strong> — a script or executable, with its exit code, duration and output recorded in
+the run history. This is a <strong>real</strong> result, unlike a Windows task where a success only means the
+agent accepted the start.</li>
+<li><strong>Write a script</strong> — the body is stored in the task and run under PowerShell, Bash, Python, Node
+and a few others, so nothing has to exist on disk.</li>
+<li><strong>Check something</strong> — an endpoint, a port, a file&#39;s age or free disk space. A failing check is a
+fact about your system, not a broken job.</li>
+</ul>
+<p>Every kind has <strong>Run settings</strong> at the bottom of the form: a time limit (programs and scripts, up to
+24 hours), retries after a failure, what to do if it is still running when it comes due, catching up
+a run missed while Cronsole was down, and <strong>Also run after</strong> another native task. The
+<a href="cronsole-native.html#run-settings">Cronsole-native guide</a> explains each one.</p>
+<p>Three things worth knowing about <em>Run a program</em>:</p>
+<ul>
+<li><strong>There is no shell.</strong> The command is split into a program and its arguments, so <code>&amp;&amp;</code>, <code>|</code> and
+<code>&gt;</code> are ordinary characters rather than operators. If you genuinely need them, name the shell
+yourself — <code>cmd.exe /c &quot;…&quot;</code> or <code>/bin/sh -c &quot;…&quot;</code>.</li>
+<li><strong>It says where it will run, before you click.</strong> A native task runs wherever the Cronsole
+<em>backend</em> runs. Normally that is your machine — but if you run the backend in Docker, the task
+runs <strong>inside the container</strong>, where your paths and tools do not exist. The modal states which,
+so a task never fails as &quot;executable not found&quot; for a file you can see in Explorer.</li>
+<li><strong>Your Cronsole secrets are not passed to it.</strong> The program gets a minimal environment plus
+anything you set explicitly in the form&#39;s <strong>Environment</strong> field — not Cronsole&#39;s own, which holds
+the key that encrypts your stored platform credentials. See
+<a href="#environment-variables">Environment variables</a>. To hand it a variable that is already set on the
+machine, such as <code>GH_TOKEN</code>, name it under <strong>Pass through from Cronsole</strong>
+(<a href="cronsole-native.html#passing-a-variable-through">how that works</a>).</li>
+</ul>
+<p>And one thing that applies to all four kinds: <strong>if the job needs a credential, put it in
+<a href="#secrets">Secrets</a> rather than in the job</strong>. The New Task form has a Secrets section; anything you
+enter there is saved encrypted along with the task, in the same request.</p>
+<p><strong>Use a Windows task instead</strong> for anything that must run as your logged-in user, keep running
+when Cronsole is down, or <strong>needs administrator rights</strong>. Native jobs never have them: the backend
+that runs them is deliberately not elevated, so a job that manages a service or writes to a
+protected folder fails with <em>Access is denied</em>. Tick <em>Run with highest privileges</em> on the Windows
+task instead.</p>
+<p>Both kinds can be changed afterwards — including an HTTP job&#39;s URL — from the task modal&#39;s
+Action panel. See <a href="#editing-a-task">Editing a task</a>.</p>
+<h3 id="source-where-a-task-comes-from" tabindex="-1">Source — where a task comes from</h3>
+<p>The <strong>rail down the left of the dashboard</strong> is where you navigate. It answers <em>where a task lives</em>
+before anything else asks <em>which slice of it you want</em>:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>  Filter sources and folders
+  SCOPES
+  ≡ All tasks                      403
+  ★ Favorites                       12
+  Collections                      2
+  Pinned                           2
+
+  SOURCES 3
+  ┌────────────────────────────────┐
+  │ ▣ Windows Task Scheduler  357 ▾│
+  │   ● Online                     │
+  │   AI-Maintenance            12 │
+  │   AI-Tools                   8 │
+  │   …                            │
+  │   ▸ Show 5 more folders        │
+  │   ⃠ System tasks  HIDDEN   300  │
+  └────────────────────────────────┘
+  ┌ ▣ Cronsole (Native)      12  ▸ ┐
+  ┌ ▣ Claude Code             3  ▸ ┐
+  ─────────────────────────────────
+  ◧  [ Explore sources ]    ?
+</code></pre></div>
+<p>Under the filter box is <strong>Scopes</strong>: <strong>All tasks</strong>, <strong>Favorites</strong>, <strong>Collections</strong> and <strong>Pinned</strong>,
+each with its count. <em>All tasks</em> and <em>Favorites</em> show those tasks straight away. <strong>Collections</strong>
+and <strong>Pinned</strong> open a page of cards in the main area instead — one box per collection or pinned
+folder — and you click a box to open its tasks (see <a href="#collections">Collections</a> and
+<a href="#pinned">Pinned</a>). <strong>Sources
+sit on their own below</strong>, always on screen — they are what you navigate by.</p>
+<p><strong>Level 1 is the system.</strong> The <em>Sources</em> section has one card per platform you have tasks from <strong>or are
+connected to</strong>: its icon, its name, its connection health in words beside a coloured dot — the
+same reading the old sidebar&#39;s &quot;System Status&quot; panel used to give — and its count. Click the card to
+pick the source; click the chevron to open it.</p>
+<p><strong>Level 2 is whatever that system groups by</strong>, which is genuinely different per platform:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Level 2 is…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Windows Task Scheduler</strong></td>
+<td>your <strong>Task Scheduler folders</strong> — <code>\AI-Maintenance\</code>, <code>\AI-Tools\</code>, and the rest, exactly as they are on the machine</td>
+</tr>
+<tr>
+<td><strong>Cronsole (Native)</strong></td>
+<td>the <strong>job type</strong> — <em>HTTP jobs</em> and <em>Scripts</em>. These used to be two top-level sources; a platform sitting beside a job type was two levels of concept in one list. <strong>Both are always listed</strong>, empty or not: there are exactly two, always, so <em>Scripts</em> disappearing because you have not written a script task yet would read as a missing feature</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong> and others</td>
+<td>the category label the task carries</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Moving around the rail never changes your view.</strong> Pick <em>Failures</em>, then walk from Windows into
+<code>AI-Tools</code> and on to Claude — <em>Failures</em> stays lit the whole way, because navigating is not
+filtering. Both constraints are on screen: the rail row is lit, the page heading names the source,
+and the line under it is a breadcrumb (<em>Windows Task Scheduler › AI-Tools</em>).</li>
+<li><strong>Picking a source clears the folder.</strong> A folder belongs to the system it came from, so switching
+to Claude cannot leave you inside a Windows folder that Claude has never heard of.</li>
+<li><strong>The counts are scoped to what you would actually see.</strong> Every number is taken under all your
+<em>other</em> filters, so it predicts the click. That is also why a row can legitimately read <code>0</code>.</li>
+<li><strong>A row can read <code>0</code> for two different reasons</strong>, and both are useful: nothing from that source
+survives your current view, or you are connected to it and have imported nothing yet. The row
+stays either way — it is navigation, and an empty destination still needs a route to it.</li>
+<li><strong><code>\Microsoft\</code> is one collapsed <em>System tasks</em> group at the bottom</strong>, not twenty folders mixed
+in with yours. Windows keeps ~257 of its own there and the dashboard hides them by default; a
+<strong>HIDDEN</strong> badge on the row says so while that is true, and the group states
+so in its own label and states the count, so nothing is quietly fenced off. Open it and pick a
+folder to look inside one. The group itself only expands — it is a disclosure, not a filter.</li>
+</ul>
+<p><strong>Collections and pins live in different places</strong>, because a collection holds what you put in it
+and a pin tracks a folder, so they get a page each. A collection&#39;s card has <strong>link</strong> and
+<strong>rename</strong>; a pin&#39;s has <strong>link</strong> and the <code>×</code> that takes it off.</p>
+<p><strong>Collapse the rail</strong> with the leftmost button in the bottom bar. Collapsed, it becomes a narrow column of
+icons — <em>All sources</em>, <em>Favorites</em>, then each system with its health dot and its count, names on
+hover. Collections and pins wait for the full width, since they have no icon of their own, and the
+folder level is <strong>dropped rather than shrunk</strong>, because a Task Scheduler folder name has nowhere to go at that
+width and a column of tooltips is worse than admitting the tree needs room. The choice is
+remembered between visits.</p>
+<p><strong>Resize the rail</strong> by dragging its right edge — the line lights up when you are on it. It goes
+from about 210px to 560px, and never past half the window. <strong>Double-click the edge</strong> to put it back
+to the default. From the keyboard, Tab to the edge and use ← / → (Shift for bigger steps), Home / End
+for the narrowest and widest, and Enter to reset. The width is remembered <strong>per browser</strong>, not
+synced like your other sidebar settings: a width in pixels depends on the screen, and the rail
+that suits a wide monitor would crowd a laptop. Collapsing still works as before and keeps your
+width for when you expand it again.</p>
+<p>On a phone the rail is a drawer: tap <strong>Sources</strong> beside the page heading. The breadcrumb under the
+heading is what tells you where you are while it is closed. The drawer always opens at full width —
+an icons-only tree inside a panel you had to tap open would be two gestures to reach one folder.</p>
+<p><strong>The bar along the bottom holds the rail&#39;s own controls</strong> — collapse, the two source routes, and
+help — rather than the tree&#39;s destinations. It does not scroll with the tree, so on a machine with a
+few hundred Windows tasks they stay where you left them:</p>
+<ul>
+<li><strong>Explore sources</strong> — every source Cronsole can connect to, including the ones you have not added
+and the schedulers it can only bookmark. It opens the <strong>Sources</strong> tab at its <em>Available</em> section.</li>
+<li><strong>Manage sources</strong> — the same tab at <em>Connected</em>: connect, disconnect, and show or hide each
+one.</li>
+</ul>
+<p>These two matter more than they look: the rail lists the sources you <em>have</em> and says nothing about
+the ones you could, so without a route to the rest, &quot;not added yet&quot; and &quot;missing&quot; would be the same
+empty sidebar.</p>
+<h4 id="filtering-the-sidebar" tabindex="-1">Filtering the sidebar</h4>
+<p>The box at the top narrows <strong>the rail itself</strong> — sources and folders, by name.
+Matching folders open so you can see the hit. The Scopes rows never filter
+away, so a search that matches nothing still leaves a way back. <strong>Escape</strong> clears the box, and collapsing the sidebar clears it
+too, since at icon width there would be nothing on screen to say the rail was still narrowed.</p>
+<p>It filters the sidebar, <strong>not your tasks</strong>. To search task names, use the search box and <em>Filters</em>
+above the task list. Nothing about this filter is saved or put in the link: a sidebar still narrowed
+tomorrow morning would read as a platform that had disappeared.</p>
+<p>When it finds nothing it says what it looked at, and when it finds something it names the sources it
+searched without a match — &quot;found nothing&quot; and &quot;looked at nothing&quot; are different facts and they
+would otherwise look identical.</p>
+<h4 id="long-lists-stop-at-ten" tabindex="-1">Long lists stop at ten</h4>
+<p>Every list — collections, pins, and every folder list — draws ten rows, then a <strong>Show 5 more folders</strong> control stating
+exactly how many are behind it. One platform with fifteen Task Scheduler folders cannot take over
+the whole sidebar, and nothing is ever hidden without its count beside it. <strong>The list of sources
+itself is never shortened</strong> — you chose which sources to show, so every one of them is drawn. Filter matches are never
+capped — that would hide the row you typed for — and neither is the <strong>System tasks</strong> group, whose
+whole job is telling you what is being held back.</p>
+<p><strong>A fresh install lists two sources</strong> — Windows Task Scheduler and Cronsole-native. Claude Code,
+Gemini API Triggers, n8n, GitHub Actions and Vercel Cron are shown once you add them from <em>Explore</em>;
+the rules for what is shown are in
+<a href="sources.html#choosing-which-sources-you-see">Sources › Choosing which sources you see</a>.</p>
+<p>The <strong>?</strong> beside the <em>Sources</em> heading opens the same breakdown in the app, for the source you are
+on. For what each source can actually do — and the things that catch people out on each one — see
+<a href="sources.html">Sources</a> and the guide it links for each one.
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/contributing/Adding_A_Source.md">Adding a source</a> covers writing a connector for a
+platform Cronsole does not have yet.</p>
+<h3 id="saved-views" tabindex="-1">Saved views</h3>
+<p>Across the top of the dashboard is a row of <strong>views</strong> — named filter combinations, so the question
+you actually ask (&quot;what&#39;s failing?&quot;, &quot;what runs today?&quot;) is one click instead of four filters
+rebuilt from scratch on every visit. Seven ship built in:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>All</strong></td>
+<td>Every task, with no lens at all — including the ones Windows owns and anything disabled or missing. The one click that means &quot;stop hiding things&quot;.</td>
+</tr>
+<tr>
+<td><strong>Mine</strong></td>
+<td>Every task you own, at any status — including disabled and missing. Hides the tasks Windows itself owns. <strong>This is what a bare dashboard URL opens on</strong> while <em>Settings › Show system tasks</em> is off, which is its default. Turn that setting on and a bare URL opens on <strong>All</strong> instead.</td>
+</tr>
+<tr>
+<td><strong>My jobs</strong></td>
+<td>Your active tasks. Hides Windows&#39; own tasks and anything disabled or missing.</td>
+</tr>
+<tr>
+<td><strong>Failures</strong></td>
+<td>Tasks the health check rates <em>critical</em> or <em>needs attention</em>.</td>
+</tr>
+<tr>
+<td><strong>Due today</strong></td>
+<td>Tasks whose next run falls on today&#39;s date, in your <strong>schedule timezone</strong> (Settings › Schedule timezone) so it agrees with the times printed on the cards.</td>
+</tr>
+<tr>
+<td><strong>Disabled</strong></td>
+<td>Only the tasks you&#39;ve parked. Note this <strong>isolates</strong> them — it is not the same as <em>Filters › Status › All statuses</em>, which merely stops hiding them.</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>Only system tasks — the ones Windows itself owns under <code>\Microsoft\</code>, plus any you moved there yourself — which the dashboard hides by default.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>System tasks are hidden by default.</strong> On a real machine <code>\Microsoft\…</code> is most of what Task
+Scheduler holds — 257 of 352 on the box this was built against — so leaving them in makes every
+count, folder and view about somebody else&#39;s tasks. The dashboard says so in a line above the list,
+with the number and a link to <strong>Settings › Dashboard defaults › Show system tasks</strong>, which is the
+switch that changes it for good. The <code>N system hidden</code> chip beside <strong>Filters</strong> still reveals them
+for the current session, and the <strong>System</strong> view still isolates them.</p>
+<p><strong>You can file any task there yourself.</strong> Open it and click <strong>Move to system tasks</strong> — useful for
+an updater or a vendor&#39;s housekeeping job that isn&#39;t under <code>\Microsoft\</code> but that you never want
+to see. It is hidden everywhere system tasks are (the list, the calendar, task health) and keeps
+running; it now sits in its source&#39;s <em>System tasks</em> group in the sidebar. <strong>Move out of system
+tasks</strong> in the same place puts it back. Tasks Windows itself owns can&#39;t be moved out.</p>
+</blockquote>
+<ul>
+<li><strong>Saving your own:</strong> change any filters and the row shows a <strong>Custom</strong> chip plus <strong>Save view</strong>. Name it and it becomes a chip of its own, with a count, kept between visits. Delete one with the <code>×</code> on its chip — that only removes the name; the tasks and the filters you&#39;re currently looking at are untouched.</li>
+<li><strong>Every view is a link.</strong> The URL carries the view (<code>?view=failures</code>) or the individual filters, so you can bookmark one or paste it to another machine. A link to a saved view <em>someone else</em> made falls back to the normal dashboard rather than showing you nothing.</li>
+<li><strong>The counts are honest about what they don&#39;t know.</strong> <em>Failures</em> is answered by the health check (the same one on the Tools tab), which has to read every task first. Until it finishes, the chip shows <strong><code>–</code>, not <code>0</code></strong> — because <code>0</code> would claim nothing is failing, and the app hasn&#39;t looked yet. A banner above the list says the same thing while it loads. A task with no run evidence at all counts as <em>unmeasured</em>, not as passing.</li>
+<li><strong>Changing a filter drops you to Custom — except the rail.</strong> The chip goes dark on purpose: once you narrow &quot;Failures&quot; by a lens you cannot see, the list is no longer what that label says it is. <strong>The source rail is the exception</strong> — both of its levels are — because a rail selection is never hidden: the row is lit, the heading names the source and the breadcrumb names the folder. With <em>Windows Task Scheduler › AI-Tools</em> selected and <em>Failures</em> lit, all three constraints are on screen, so no chip is lying.</li>
+</ul>
+<h3 id="favorites" tabindex="-1">Favorites</h3>
+<p>Click the <strong>star</strong> on any task — on a card, a list row, a kanban card, the Schedule timeline, or in
+the task&#39;s own detail modal — to mark it a favorite. Stars are yours alone and change nothing on the
+platform, so starring works fine with the agent offline.</p>
+<ul>
+<li><strong>Favorites is a row in the source rail</strong>, second from the top, under <em>All sources</em>. It used to be
+a chip in the views bar; starred-is-a-place is where people look for it, and as a rail row it
+<strong>composes with whichever view is lit</strong> instead of replacing it — <em>Failures</em> + <em>Favorites</em> is your
+failing starred tasks, and both controls say so together.</li>
+<li><strong>The dashboard opens on <em>All</em>, not on your favorites.</strong> It briefly opened on Favorites; showing
+you a subset you picked weeks ago, and then having to explain itself, turned out to be worse than
+simply showing everything.</li>
+<li><strong>A star still outranks the defaults.</strong> A bare URL opens on <strong>All</strong> — every status, system
+included — so clicking Favorites from a fresh load shows every starred task, including disabled,
+missing and OS-owned ones. It narrows only if you have deliberately picked a narrowing view, and
+that view is lit on screen while it does.</li>
+<li><strong>Un-tracking or deleting a task takes its star with it.</strong> Starring is a preference about a task
+Cronsole tracks, not a record that outlives it (unlike a <strong>removed</strong> task, which Cronsole
+remembers so sync doesn&#39;t re-import it).</li>
+</ul>
+<h3 id="collections" tabindex="-1">Collections</h3>
+<p>A <strong>collection</strong> is a set of tasks you pick by hand and give a name — &quot;Morning checks&quot;, &quot;Client
+work&quot;, &quot;View2&quot;. Click <strong>Collections</strong> under Scopes and each one appears as a box in the main area with its own
+count; click a box to open its tasks. The last box, <strong>New collection</strong>, makes one: name it and
+click <strong>Create</strong>. <strong>Manage collections</strong> above the boxes opens the full list for reordering,
+renaming and deleting.</p>
+<p><strong>A collection is not a saved filter, and that distinction is the whole feature.</strong> A view stores
+<em>conditions</em> (active, failing, due today) and shows whatever matches them right now. A collection
+stores <em>the tasks themselves</em>. That is the only way to group four things that have nothing in
+common except that you care about them together — a Claude scheduled task, two Windows tasks in different
+folders, and a Cronsole-native check, one of them disabled. No filter can describe that set, because
+there is no shared property to filter on.</p>
+<ul>
+<li><strong>Add a task from the bookmark button</strong>, which sits next to the star wherever a task appears —
+every card in Grid, every row in List, every Kanban and Schedule entry, and the detail modal
+(where it is labelled <em>Add to collection</em> in full). It opens a checklist of your collections;
+ticking one adds the task immediately. <strong>You can create a collection from there too</strong>, with the
+task already in it — the moment you notice a task needs a home is the moment you want the home.</li>
+<li><strong>The button carries a number</strong> once a task is in something, so you can see at a glance which
+tasks are already filed without opening anything.</li>
+<li><strong>A task can be in any number of collections.</strong> That is why the control is a checklist rather than
+a star: one task, many sets.</li>
+<li><strong>Collections compose with your view</strong>, exactly like Favorites. Selecting one keeps whichever view
+is lit, so <em>Failures</em> + your collection is the failing tasks in it. Selecting one also clears any
+source, folder or starred scope — a collection spans systems, so it cannot sit &quot;inside&quot; one.</li>
+<li><strong>Add a whole folder at once.</strong> Hover a folder or job type in the source rail and click its
+<strong>bookmark</strong>: the same checklist, acting on every task the row counts (under your current view).
+It is a snapshot — tasks that land in the folder later do not join. To follow a folder as it
+changes, pin it instead (below). A collection that holds some of the folder shows a <strong>–</strong>;
+clicking it adds the rest, and clicking a fully ticked one takes the whole folder back out.</li>
+<li><strong>Link to a collection.</strong> Click the <strong>link</strong> button on its tile (or use the link button in
+<em>Manage collections</em>) to copy a URL like <code>…/?collection=&lt;id&gt;</code>. It opens the dashboard on that
+collection, survives a rename, and works for anyone signed in to the same Cronsole account.</li>
+<li><strong>Rename</strong> from the <strong>pencil</strong> button on the tile, or <strong>manage, rename and delete</strong> from <em>Manage
+collections</em>, the dashed button at the foot of the Collections tab — the control that makes a
+collection sits where collections are.</li>
+<li><strong>Deleting a collection never deletes tasks.</strong> It removes the grouping; the tasks stay in Cronsole
+and keep running, and the confirmation says so with the count.</li>
+<li><strong>Removing a task from Cronsole takes it out of any collection holding it</strong> — the same rule as the
+star. A membership is a preference about a task Cronsole tracks, not a record that outlives it.</li>
+<li>Collections are yours alone, change nothing on any platform, and work with the agent offline.</li>
+</ul>
+<h3 id="pinned" tabindex="-1">Pinned</h3>
+<p>A folder you use constantly can be lifted out of the tree and pinned. Hover a
+folder or job type in the source rail and click the <strong>+</strong> beside its name; it turns into a <strong>pin</strong>
+icon. Click <strong>Pinned</strong> under Scopes and your pins open as cards in the main area — click one to
+open that folder&#39;s tasks. Click the pin again on the folder in the tree, or the <code>×</code> on its card,
+to take it back off. Nothing about the folder changes; the tree keeps it either
+way.</p>
+<p><strong>Pinned is a separate section from Collections because they are separate kinds of thing.</strong> A
+collection holds exactly the tasks you put in it. A pin is a <em>place</em>, and it keeps tracking that
+place — put a new task in <code>\Cronsole\AI-Maintenance\</code> tomorrow and the pinned row counts it that
+day, with no action from you. That is the reason pinning does not simply build a collection out of
+the folder&#39;s current contents: a set named after a folder that had quietly stopped matching it would
+be worse than no shortcut at all.</p>
+<p><strong>Collections</strong> and <strong>Pinned</strong> are both rows under Scopes, and each opens its own page of cards
+in the main area rather than a list in the sidebar. <strong>Sources</strong> (the platform tree) sit on their own below, always visible.</p>
+<p><strong>An empty Pinned page tells you how to pin</strong>, since pinning happens on a folder under Sources
+rather than from Pinned itself. The leftmost button in the bottom bar collapses the <strong>whole</strong> rail
+to icons.</p>
+<p>Two consequences worth knowing:</p>
+<ul>
+<li><strong>A pin and its folder in the tree always print the same number</strong>, because they are the
+same row shown twice — the pin reads the folder&#39;s count rather than tallying its own. Selecting
+either lights both.</li>
+<li><strong>A pin outlives what it points at.</strong> Rename the folder and the pin follows it. Empty the folder,
+disconnect the platform, or remove its last task, and the pin stays where it is reading <code>0</code> — it
+is a place you declared, so it does not vanish out from under you, and you can still click it to
+remove it.</li>
+<li><strong>Link to a pinned folder.</strong> Click the <strong>link</strong> button on its tile to copy a URL like
+<code>…/?source=…&amp;category=…</code>. It names the folder itself, not your pin, so it keeps working if you
+unpin and opens the same place for anyone signed in to the same Cronsole account. There is no
+rename: a pin always shows the real folder&#39;s name.</li>
+</ul>
+<p>Pins follow your account, like your other dashboard preferences (the rail&#39;s collapsed state, your
+saved views): they sync through Cronsole&#39;s own preference store, so the sidebar you arranged on the
+desktop is the sidebar your phone draws. They change nothing on any platform and are yours alone.</p>
+<h3 id="reordering-the-sidebar" tabindex="-1">Reordering the sidebar</h3>
+<p><strong>Collections, Pinned and Sources each keep the order you put them in.</strong> Drag a row up or down
+inside its own section — a collection among collections, a platform among platforms. A row cannot
+leave its section, because the three sections are three different kinds of thing and a platform
+sitting among your collections would say something untrue about it.</p>
+<ul>
+<li><strong>Drop a row on another and it takes that row&#39;s place</strong>, everything in between shifting by one.</li>
+<li><strong>Or use the keyboard</strong>: focus a row and press <strong>Alt+↑ / Alt+↓</strong>. It is the same move one step at
+a time, so you never need a pointer to arrange the rail.</li>
+<li><strong>Sources start alphabetical and stay that way until you drag one.</strong> A platform you have never
+moved keeps its alphabetical place at the bottom of the list, which is also where a source that
+ships in a later version of Cronsole arrives — adding one never reshuffles a rail you arranged.</li>
+<li><strong>The order follows your account</strong>, like the rest of your sidebar preferences. Collection order is
+stored with the collections themselves; pins and sources are preferences.</li>
+<li><strong>Arranging happens on a desktop.</strong> Dragging needs a pointer and the shortcut needs a keyboard, so
+the mobile drawer draws the order you set elsewhere rather than offering its own.</li>
+<li>Folders <em>inside</em> a source stay alphabetical. They come and go with your tasks, so a hand order
+there would be a list of names that quietly stopped matching the tree.</li>
+</ul>
+<h3 id="calendar" tabindex="-1">Calendar</h3>
+<p>The fifth view mode. Grid, List, Kanban and Schedule all answer <em>&quot;what do I have&quot;</em>; the calendar
+answers <em>&quot;what happens next Tuesday&quot;</em>, which none of them could — the Schedule timeline comes
+closest and still orders tasks by their <strong>next</strong> run, one instant each, so a task that fires every
+weekday appears exactly once and the shape of a week is invisible.</p>
+<ul>
+<li><strong>Month or Week.</strong> Month draws a fixed six-week grid (so the page doesn&#39;t jump height when you
+step forward); Week draws seven full-height columns. <code>‹</code> <code>›</code> step, <strong>Today</strong> comes back.</li>
+<li><strong>It draws the slice you&#39;re already in.</strong> Every filter, the source rail, the search box and the
+ownership lens still apply — a calendar is a <em>layout</em>, not a second question. Narrowing to a
+collection or a folder re-draws the same grid over fewer tasks and costs no round trip.</li>
+<li><strong>Days are days in your <em>schedule</em> timezone</strong> (Settings › Schedule timezone), which is named on
+the header beside the month. Schedules are stored as UTC cron, so <code>0 9 * * *</code> lands on a different
+calendar day in Berlin than in Los Angeles, and an unlabelled grid would be the same unmarked
+clock reading the rest of the app refuses to print.</li>
+<li><strong>A task that runs six times on a Tuesday is one chip, not six.</strong> The chip carries the first time
+and <code>×6</code>; hovering lists the times. A month cell shows three and then <code>+N more</code>, which expands in
+place.</li>
+<li><strong>Tasks that run too often to draw say so.</strong> A task firing every five minutes has thousands of
+runs in a six-week grid. Cronsole lists the first few hundred and then prints a line above the
+grid naming how many tasks were cut short — because a month whose second half looks empty reads
+as <em>&quot;it stopped running&quot;</em>, which is the most expensive wrong thing a calendar can say. <strong>Switch to
+Week</strong> and the same tasks fit completely.</li>
+<li><strong>Tasks with no place on a calendar are named, not dropped.</strong> A Windows task triggered at logon
+has no cron and never will; a GitHub workflow whose schedule Cronsole couldn&#39;t read carries the
+reason it couldn&#39;t. Both are listed under the grid, with the reason, and clicking one opens it —
+silently omitting them would be indistinguishable from them having been deleted.</li>
+</ul>
+<h3 id="views-search-filters" tabindex="-1">Views, Search &amp; Filters</h3>
+<ul>
+<li><strong>View modes:</strong> Switch between <strong>Grid</strong>, <strong>List</strong>, <strong>Kanban</strong> (active vs. disabled columns), <strong>Schedule</strong> (sorted by next run) and <strong>Calendar</strong> (a month or week grid — see above) using the toggle on the right. The layout is <strong>not</strong> part of a saved view — picking a view changes which tasks you see, never how they&#39;re drawn.</li>
+<li><strong>Search:</strong> The search box filters by task name, category, path, command, and schedule. Press <code>/</code> to jump to it and <code>Esc</code> to clear; a match counter shows how many tasks matched.</li>
+<li><strong>The Filters button</strong> holds status, ownership and last ran. <em>(Neither source nor folder is in here — both are the <strong>source rail</strong> on the left. The button&#39;s count ignores them too, because a badge may only count what its own menu can clear.)</em> The number on it is how many filters are set, so a closed menu can never hide <em>that</em> you&#39;re filtered. Inside:<ul>
+<li><strong>Status</strong> — <em>Active only</em> (the default), <em>All statuses</em>, or <strong>isolate</strong> just the <em>Disabled</em> or just the <em>Missing</em> ones. Isolating is not the same as including: it shows you <strong>less</strong>, and an isolated state appears as its own pill outside the menu so it can&#39;t be mistaken for normal.</li>
+<li><strong>Ownership</strong> — Windows keeps hundreds of its own scheduled tasks under <code>\Microsoft\</code>; on a typical machine they outnumber yours roughly 3:1, so Cronsole hides them by default. This is <strong>independent of Status</strong>, so the normal view is <em>yours <strong>and</strong> active</em> — either can be opened up without touching the other. The choice is remembered between visits, and the section only appears if you&#39;ve actually imported some.</li>
+<li><strong>Last ran</strong> — <em>what executed lately?</em> Pick <em>the last hour</em>, <em>8 hours</em>, <em>24 hours</em> or <em>7 days</em> to see only the tasks that ran in that window, <strong>newest run first</strong>; a pill (<code>Ran in last 8 hours ×</code>) stays on the toolbar while it&#39;s set, and the URL carries it (<code>?ran=8h</code>) so it bookmarks. A run counts if the platform reported it (Windows&#39; own last-run time, Gemini, GitHub Actions, n8n) or Cronsole ran it (native jobs, Run now). A source that reports no runs — Vercel, or a Claude routine never run from here — has no last run, so it never appears in a window. For every individual run in a range, with outcomes, use <strong>Tools › Run History</strong>.</li>
+</ul>
+</li>
+<li><strong>What a filter is hiding is never inside the menu.</strong> Two of these lenses are defaults you didn&#39;t pick today, and they hold rows back while looking like a neutral starting state — so they say so on the toolbar itself: <code>189 system hidden</code>, <code>10 inactive hidden</code>. Each is also the button that undoes it. The rail&#39;s two dimensions don&#39;t need this: the rail shows its own selection, and the folder also appears as a <strong>pill</strong> you can read and dismiss (<code>Backups ×</code>) — which is what names it on a phone, where the rail is closed.</li>
+<li><strong>Counts describe the view you&#39;re in, not the whole dashboard.</strong> A count beside a filter is a promise about what clicking it will reveal, so it&#39;s taken over everything the <em>other</em> filters allow. With Favorites selected and two stars, the status filter counts against those two — not against all 269.</li>
+</ul>
+<hr>
+<h2 id="2-task-details" tabindex="-1">2. Task Details</h2>
+<p>Each task card shows a <strong>strip of seven bars</strong> for its last seven recorded runs, oldest on the
+left: green succeeded, red failed or timed out, amber still running. An empty outline means there
+is no run on record for that slot — not that one succeeded. Cronsole records every run of a
+Cronsole-native task, but on other platforms only the runs <strong>Cronsole started</strong> (Run now); a
+Windows task firing on its own schedule isn&#39;t counted there. A task with no recorded run at all
+shows no strip. Hover the strip for the details. Beside
+it is the <strong>next run</strong> (<em>In 1h 32m (3:00 PM)</em>).</p>
+<p>Clicking a task card opens the <strong>Task Details</strong> modal, which has two tabs.</p>
+<h3 id="overview" tabindex="-1">Overview</h3>
+<p>Instead of raw data, the Overview parses the task&#39;s synced configuration into readable panels:</p>
+<ul>
+<li><strong>Summary:</strong> Status, last result (success/failure), next run, and last run.</li>
+<li><strong>Schedule:</strong> A human-readable description (e.g. <em>&quot;Daily at 9:00 AM PDT&quot;</em>) alongside the underlying cron expression. Schedules are <strong>stored</strong> in UTC but <strong>read and written in your own timezone</strong> — your browser&#39;s zone by default, changeable under Settings → Behavior → Schedule timezone. If Cronsole can&#39;t express the trigger as cron (boot, logon, event, or on-demand tasks), it says so honestly rather than guessing.</li>
+<li><strong>Action:</strong> What the task actually runs — an HTTP request for Cronsole-native tasks, or the executable/arguments/working directory for Windows tasks. If your agent build doesn&#39;t yet report a task&#39;s action, the panel says so rather than showing a blank.</li>
+<li><strong>Settings:</strong> Scheduler state, whether the task is enabled, the account it runs as, run level, logon type, author, and description — shown when the agent reports them.</li>
+<li><strong>Raw platform metadata:</strong> The full untouched sync payload is still available under a collapsible section at the bottom.</li>
+</ul>
+<h3 id="run-history" tabindex="-1">Run History</h3>
+<p>The second tab lists recorded runs with their status, timestamp, duration, and a log snippet — so you can answer &quot;did it actually run, and did it work?&quot;</p>
+<h3 id="exporting-one-task" tabindex="-1">Exporting one task</h3>
+<p>The <strong>Export</strong> button in the task&#39;s footer downloads its definition, and it asks which of two you
+want — because &quot;export this task&quot; is really two different requests.</p>
+<ul>
+<li><strong>Native</strong> puts <em>this exact task</em> back on <em>this platform</em>. A Windows task gives you Task
+Scheduler XML — the real definition, read off your machine, which restores onto any Windows PC
+through <a href="#restore-tasks-from-a-backup">Restore tasks from a backup</a>. A Cronsole-native task gives
+you Cronsole JSON, which comes back through <a href="#import-a-task">Import a task</a>.</li>
+<li><strong>Portable template</strong> recreates the task on <em>any install</em>. It is the same shape as the templates
+in the catalog, so it imports on the Templates tab and can then be applied to whichever platform
+suits — which is what you want for moving a task to a different machine, or to a colleague.</li>
+</ul>
+<p><strong>The portable one is deliberately lossy, and the menu says so before you click.</strong> It drops
+platform-specific settings — the account the task runs as, its run level, any extra actions —
+because no other platform can honour them. That is the price of it working anywhere, and it is why
+both options exist rather than one universal file: a format that could faithfully restore a Windows
+task would have to carry all of that, at which point it <em>is</em> Task Scheduler XML. A merged version
+would be the worst outcome — a file that looks like a faithful backup, restores a task running as
+the wrong account, and succeeds, so nothing warns you.</p>
+<p>Two smaller things worth knowing:</p>
+<ul>
+<li><strong>Portable works where native can&#39;t.</strong> With the Windows agent offline there is nothing to read the
+XML from, and a <strong>Claude scheduled task</strong> has no definition Cronsole can fetch at all — it lives
+at claude.ai. The portable template still describes what the task runs in both cases.</li>
+<li><strong>Neither adds anything to your template library.</strong> Getting a portable file used to mean <strong>Save as
+template</strong> first, which left a template behind that you then had to live with.</li>
+</ul>
+<p>Some tasks can&#39;t be templated, and the refusal says which fact stopped it: a task with no
+cron-expressible schedule (a boot or logon trigger isn&#39;t one), or with more than one action.</p>
+<h3 id="phone-shortcut" tabindex="-1">Phone shortcut</h3>
+<p><strong>Phone shortcut</strong> in the footer of any runnable task turns it into a home-screen icon on your
+phone. It issues a token that can <strong>only run this task</strong> — it is refused for reading, changing or
+running anything else — and shows the URL and header to paste into iOS Shortcuts or Android HTTP
+Shortcuts. These tokens are listed under <strong>Settings › API tokens</strong> as <em>Runs only: …</em>, where you
+revoke them. Your phone has to reach Cronsole first (<a href="remote-access.html">Remote Access</a>);
+the full walkthrough is the <a href="phone-shortcuts.html">Phone Shortcuts Guide</a>.</p>
+<h2 id="changing-many-tasks-at-once" tabindex="-1">Changing many tasks at once</h2>
+<p>There are two ways, and they run the same changes:</p>
+<ul>
+<li><strong>Select tasks on the dashboard.</strong> In the Grid or List view, click <strong>Select</strong>, then click the
+tasks you want (or <strong>Select all <em>N</em> shown</strong>). A bar at the bottom offers <strong>Add to collection</strong>
+(or start a new one from the selection), <strong>Favorite</strong>, <strong>Move to system tasks</strong> (and back out),
+<strong>Enable</strong>, <strong>Disable</strong>, <strong>Move to category</strong> and <strong>Remove from Cronsole</strong>. Each button shows how
+many of the selected tasks it would actually change. Favorites, collections and system tasks
+happen on the click, with <strong>Undo</strong> in the message; the rest ask first, naming the tasks, and
+past 25 tasks you type the count. Only tasks you can see are acted on — change a filter and the
+ones it hides drop out of the selection. <strong>Esc</strong> or <strong>Done</strong> stops selecting.</li>
+<li><strong>Mass actions</strong>, on the <a href="#mass-actions">Tools tab</a>, for a set chosen by a rule rather than by
+hand: you say <em>what</em> you want to change, then <em>which</em> tasks (a category, a source, every
+disabled task…), and you see exactly which ones before anything happens.</li>
+</ul>
+<p>Either way, anything that wasn&#39;t done is listed with its reason.</p>
+<p>To change a single task, open it and use the buttons in the task modal.</p>
+<h3 id="editing-a-task" tabindex="-1">Editing a task</h3>
+<p>One <strong>Edit</strong> button in the modal footer opens everything editable about the task in a single
+form: its name, its category, its schedule, and what it runs. <em>(Until 13 August 2026 those were
+four separate controls in four places — a pencil by the title, a &quot;Change&quot; link on the category
+card, an &quot;Edit&quot; in the Action panel and an &quot;Edit Schedule&quot; in the footer — each opening
+something different.)</em></p>
+<p>The Edit button is <strong>never disabled</strong>, because name and category can be changed on every
+source. Anything this particular task <em>cannot</em> change says so, in words, inside the form —
+rather than being a greyed-out button with the explanation hidden in a tooltip you can&#39;t read
+on a phone.</p>
+<h4 id="saving-one-button-reported-part-by-part" tabindex="-1">Saving: one button, reported part by part</h4>
+<p>Behind the one form there are still <strong>three different writes</strong>, and they do not fail alike:
+the labels are Cronsole&#39;s own database row, while a Windows schedule or command change is a
+request to the agent that Windows can refuse.</p>
+<p>So <strong>Save sends only what you changed, and each part reports its own result.</strong> If the agent is
+offline while you renamed a task and changed its schedule, the rename lands, the schedule
+doesn&#39;t, and the form says exactly that — <em>&quot;1 of 2 parts saved&quot;</em> — keeping the failed part
+filled in so pressing Save again retries only what&#39;s outstanding. Nothing is rolled back:
+undoing the successful half would need the same agent that just failed.</p>
+<p>Closing with unsaved changes asks first.</p>
+<h4 id="name-and-category" tabindex="-1">Name and category</h4>
+<p>Both are <strong>Cronsole labels. Neither touches your machine.</strong></p>
+<ul>
+<li>A Windows task&#39;s real name is the last segment of its Task Scheduler path, and that path is
+how Cronsole addresses it — every command it sends, every sync that matches it. Renaming the
+path would make it a <em>different task</em>, so Cronsole doesn&#39;t. The editor says which name Task
+Scheduler will keep using, before you save.</li>
+<li>Once the two differ, the task modal says so too — <em>&quot;Renamed in Cronsole — Task Scheduler
+still calls it X&quot;</em> — and keeps the real path on screen. Otherwise you&#39;d go looking in Task
+Scheduler for a name that was never there.</li>
+<li>Changing the category does <strong>not</strong> move the task to a different Task Scheduler folder.</li>
+<li>Both survive a sync: sync overwrites only platform facts (status, schedule, next run).
+<em>(Until 12 August 2026 sync wrote the name back on every pass, which is why renaming wasn&#39;t
+offered at all.)</em></li>
+<li>Renames can&#39;t collide the way a <em>created</em> task&#39;s name can — the duplicate check exists
+because a new Windows task&#39;s name becomes its path, and a rename never touches the path.</li>
+</ul>
+<h4 id="schedule" tabindex="-1">Schedule</h4>
+<p><strong>Two registers, one field: a picker and the cron it compiles to.</strong> Every place Cronsole takes a
+schedule — Edit task, New task, Apply template, and the Schedule tester — opens on <strong>Simple</strong>:
+pick <em>Daily</em>, <em>Weekly</em>, <em>Monthly</em>, <em>Hourly / every N hours</em> or <em>Every N minutes</em>, pick a time from
+a clock control, tick the weekdays you want. The <strong>Cron</strong> tab holds the same schedule as a
+five-field expression, and switching between the two writes nothing by itself.</p>
+<ul>
+<li><strong>The expression is always on screen.</strong> Simple prints the cron it has built underneath the
+controls, and — as everywhere else — the stored UTC form sits below that. The picker is a way
+to <em>write</em> cron, not a replacement for it: cron is still what Cronsole stores, what the API and
+the MCP tools speak, and what is signed in the command sent to the agent.</li>
+<li><strong>Simple is unavailable rather than approximate.</strong> An expression the five shapes cannot hold —
+a range or a list (<code>0 9-17 * * 1-5</code>), a specific month, an <code>L</code> or a <code>#</code> — leaves the Simple tab
+disabled and says why. It is never snapped to the nearest shape, because that would silently
+rewrite a schedule you opened to read.</li>
+<li><strong>A monthly schedule is not clamped.</strong> Cron does not shorten February: a task set to the 31st
+simply does not run in a month that has no 31st. The picker says so where you choose the day.</li>
+<li><strong>Monthly registers as a real Windows monthly trigger</strong> <em>(since 2026-09-08 — it used to be
+replaced by an hourly one, ~8,760 runs a year for a schedule asking for 12)</em>. <code>0 9 1 * *</code> and a
+list or range of days (<code>0 9 1,15 * *</code>) both convert exactly. Two things it still cannot do, and
+it says so rather than approximating: a <strong>specific month</strong> (<code>0 4 1 1 *</code>, once a year) has no
+Windows-trigger form here and is still replaced by the hourly fallback; and a monthly time whose
+UTC form lands on a <strong>different local calendar day</strong> is refused by the agent with that reason —
+a week is always seven days so a weekday can be rolled, but a month is not always the same
+length, so no single day-of-month would be right all year. Pick a time that stays on the same
+local date. (Cronsole-native runs the expression itself, so every shape above is exact there.)</li>
+</ul>
+<p>Editable for Cronsole-native tasks and for Windows tasks whose trigger can be represented as a
+cron expression. Cronsole-native edits update the backend scheduler immediately; Windows edits
+need the local agent, because Cronsole changes the real Task Scheduler trigger first. Boot,
+logon, event and on-demand Windows triggers stay read-only until Cronsole has a dedicated safe
+editor for those trigger types — the form says so instead of hiding the section.</p>
+<h4 id="what-it-runs" tabindex="-1">What it runs</h4>
+<p>This does one of two quite different things.</p>
+<p><strong>Windows tasks</strong> — Cronsole asks the agent to rewrite the real Task Scheduler entry, and
+records nothing until Windows confirms. The agent must be online, and the platform can refuse
+(an admin-owned task will). Available for tasks with a single reported command; a multi-action
+task, or one the agent hasn&#39;t described yet, says which of those it is.</p>
+<p><strong>Cronsole-native tasks</strong> — the row <em>is</em> the task, so the write <em>is</em> the change. Nothing can
+refuse it and it works with the agent offline. You can change an HTTP job&#39;s URL, method,
+headers and body, or a script job&#39;s command line and working directory — the URL in particular
+used to require deleting the task and starting over, which threw away its run history.</p>
+<p>Four things to know about the native side:</p>
+<ul>
+<li><strong>Headers take either form.</strong> Paste <code>Authorization: Bearer …</code> lines straight out of an API&#39;s
+docs, or JSON. Something it can&#39;t read blocks the save rather than being quietly sent as no
+headers.</li>
+<li><strong>Run a program and Write a script take an environment.</strong> See
+<a href="#environment-variables">Environment variables</a> below.</li>
+<li><strong>You can convert an HTTP job into a script job, and the other way round</strong> — but the job is
+<strong>replaced, not merged</strong>. The two kinds share no fields, so switching discards the other
+type&#39;s: the form names exactly what goes before you click. The task keeps its name, schedule,
+category and run history. The one exception is the <strong>environment</strong>, which means the same thing
+on both program and script jobs and so carries across that pair — the warning says so, and
+says the opposite when you switch to a kind that has none.</li>
+<li><strong>A script job says where it will run</strong> — your machine, or inside the container if you run
+the backend in Docker. Same statement as the New Task form, for the same reason.</li>
+</ul>
+<p>A <strong>Claude scheduled task&#39;s</strong> prompt is defined at claude.ai; Cronsole can schedule and fire it, not
+rewrite it.</p>
+<h4 id="environment-variables" tabindex="-1">Environment variables</h4>
+<p><strong>Run a program</strong> and <strong>Write a script</strong> both take an <strong>Environment</strong> — extra variables handed to
+the process when it starts. One <code>NAME=value</code> per line, or JSON:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>API_BASE=https://api.example.com
+LOG_LEVEL=debug
+API_TOKEN=${secret.API_TOKEN}
+</code></pre></div>
+<ul>
+<li><strong>It is added to a minimal environment, not to Cronsole&#39;s.</strong> The program does <em>not</em> inherit the
+backend&#39;s own variables — that process holds the key encrypting every platform credential you
+have stored. What you write here, plus a small base, is everything the child gets.</li>
+<li><strong>A value may be a secret; a name may not.</strong> <code>${secret.API_TOKEN}</code> in a value is substituted at
+run time and taken back out of the run log. In a <em>name</em> it is refused — the form will not accept
+one, because a variable called <code>${secret.…}</code> hides which variable was set without protecting
+anything. See <a href="#secrets">Secrets</a>.</li>
+<li><strong>Everything after the first <code>=</code> is the value.</strong> <code>CONN=host=db;port=5432</code> is one variable, not
+three. Blank lines and <code>#</code> lines are ignored, so a block pasted out of a <code>.env</code> file works.</li>
+<li><strong>Something it can&#39;t read blocks the save</strong>, naming the environment — it is never quietly sent
+as no environment, which would leave a job running without the credential it was written to use.</li>
+</ul>
+<p>Until 2026-08-24 this field existed in the API and the MCP tools but had no control in the app, so
+a secret could be stored on a task and then referenced from the one field you could not edit.</p>
+<h4 id="secrets" tabindex="-1">Secrets</h4>
+<p>A Cronsole-native job frequently needs a credential — a bearer token in a header, an API key in an
+environment variable, a webhook URL that <em>is</em> its own authentication. <strong>Put it in Secrets, not in
+the job.</strong></p>
+<p>A secret is a <strong>name and a value</strong>. The value is stored AES-256-GCM encrypted, exactly like your
+platform credentials; the job refers to it by name:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>${secret.API_TOKEN}
+</code></pre></div>
+<p>Write that anywhere the credential belongs and Cronsole substitutes the real value when the task
+runs:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Kind of job</th>
+<th>Where a <code>${secret.NAME}</code> works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Call a URL</td>
+<td>the URL, any header value, the request body</td>
+</tr>
+<tr>
+<td>Run a program</td>
+<td>any argument, any environment value</td>
+</tr>
+<tr>
+<td>Write a script</td>
+<td>the script body, any environment value</td>
+</tr>
+<tr>
+<td>Check something</td>
+<td>an endpoint check&#39;s URL and header values</td>
+</tr>
+</tbody></table></div>
+<p>Not in a program&#39;s <em>executable</em>, a script&#39;s <em>interpreter</em>, or a check&#39;s <em>assertions</em> — Cronsole
+refuses those by name, because a secret hiding which program runs makes the run log unreadable
+without protecting anything.</p>
+<p><strong>What you get for using it:</strong></p>
+<ul>
+<li><strong>The value is never shown again.</strong> No screen and no API returns it. To change one you replace
+it; there is nothing to read it back with, including for Cronsole itself outside the moment a
+task runs.</li>
+<li><strong>It is taken back out of the run log.</strong> If a job prints its token, the history shows
+<code>${secret.API_TOKEN}</code> where the value was — so you can still see <em>which</em> secret was involved.
+This is a genuine safety net and not a guarantee: it works by matching the stored value, so a
+script that encodes its token before printing defeats it.</li>
+<li><strong>It never leaves this install.</strong> Exporting the task exports the job — including the
+<code>${secret.…}</code> references, so the file says what it needs — and none of the values. Same for the
+archive Cronsole writes before a delete. Import the file elsewhere and you enter the values there.</li>
+<li><strong>Deleting the task destroys them.</strong> Unlike the archive, which deliberately outlives the row,
+the secrets go with it.</li>
+<li><strong>Editing the job never touches them.</strong> <em>What it runs</em> replaces the whole job; the secrets are a
+separate thing on the task, so they survive every edit. They are also written <strong>immediately</strong>,
+one at a time — they are not part of <em>Save changes</em>.</li>
+</ul>
+<p><strong>A reference with nothing behind it is a task that will not start</strong>, and Cronsole says so at every
+point it could: the Secrets section marks it <em>Not set</em>, creating or importing such a task reports it
+by name, and the run itself refuses with <em>&quot;this job refers to a secret that is not set&quot;</em> rather than
+firing a request with a blank credential.</p>
+<p>Two smaller rules, both stated where they bite:</p>
+<ul>
+<li><strong>A secret must be at least four characters.</strong> Redaction is a text match over the job&#39;s output, so
+a one- or two-character value would blank those characters out of every word the task prints.</li>
+<li><strong>A task with secrets cannot be saved as a template.</strong> A template is portable content: it would
+either carry your credential into the catalog or produce a task that applies cleanly and then
+refuses to run. Export it as a <strong>task file</strong> instead.</li>
+</ul>
+<p>If Cronsole reports that stored secrets <strong>cannot be decrypted</strong>, <code>ENCRYPTION_KEY</code> has changed since
+they were saved. The values are unrecoverable — re-enter them.</p>
+<p><em>(AI assistants can see which secrets a task uses and which are missing, through the
+<code>list_task_secrets</code> MCP tool. None of them can set a value: a tool call is a chat transcript.)</em></p>
+<h3 id="removing-a-task-two-very-different-buttons" tabindex="-1">Removing a task — two very different buttons</h3>
+<p>The modal footer offers <strong>two</strong> ways to make a task go away, and they are not interchangeable.</p>
+<p><strong>Remove from Cronsole</strong> <em>(the safe one)</em> — takes the task off your dashboard and forgets its
+Cronsole run history. <strong>The scheduled task itself is not touched:</strong> it stays on the machine and
+keeps running on its own schedule. Use this when you imported a folder you didn&#39;t mean to, or
+when you simply don&#39;t want to look at a task any more.</p>
+<ul>
+<li>Future syncs <strong>won&#39;t</strong> pull it back — Cronsole remembers that you removed it, so a routine
+a plain <strong>Sync</strong> can&#39;t silently undo your choice.</li>
+<li>To get it back, run <strong>Sync › Add tasks from this machine</strong> and re-select its category. The picker shows an amber
+<strong>+N removed</strong> badge on any category that would bring removed tasks back, so you see the
+number before you commit, and the toast afterwards tells you how many returned.</li>
+<li>Not offered for Cronsole-native tasks — those exist only inside Cronsole, so there&#39;s nothing
+left to keep.</li>
+<li><strong>Not offered for declared Claude scheduled tasks either</strong> — see
+<a href="#disconnecting-a-claude-scheduled-task">Disconnecting a Claude scheduled task</a> below. Clicking it there is
+refused with the reason, rather than appearing to work.</li>
+</ul>
+<p><strong>Delete from Windows</strong> <em>(the irreversible one, styled red)</em> — deletes the real Task Scheduler
+entry. The task stops existing and will never run again.</p>
+<ul>
+<li>The real entry goes <strong>first</strong>, via the local agent; the Cronsole record only goes once the
+platform confirms — Cronsole never claims a task is gone while it still exists on your machine.
+If the agent is offline the delete is refused and the task stays.</li>
+<li>Some Windows tasks were registered by an elevated process and carry admin-only permissions;
+Cronsole will tell you when a task can only be deleted from an elevated Task Scheduler (or by
+running the agent elevated).</li>
+<li>For a <strong>Cronsole-native</strong> task the button is just <strong>Delete</strong> — it removes the task and its run
+history, and nothing exists outside Cronsole to clean up.</li>
+</ul>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> If your goal is a tidier dashboard, you almost always want <strong>Remove from Cronsole</strong>. Deleting
+to clean up a view destroys automation that may have been running for years.</p>
+</div>
+<h3 id="disconnecting-a-claude-scheduled-task" tabindex="-1">Disconnecting a Claude scheduled task</h3>
+<p>A Claude scheduled task you connected by hand gets a third button instead: <strong>Disconnect scheduled
+task</strong>, in the
+task modal or on <strong>Sources › Claude</strong>. It removes the declaration and the tracked task together,
+forgets the stored API token, and changes nothing at claude.ai. Why <em>Remove from Cronsole</em> is
+refused there, and what the confirmation warns you about, is in
+<a href="claude-code.html#removing-one-disconnect-not-remove">Claude Code Scheduled Tasks › Removing one</a>.</p>
+<h3 id="changing-a-gemini-trigger-recreate-with-changes-and-duplicate" tabindex="-1">Changing a Gemini trigger — Recreate with changes, and Duplicate</h3>
+<p>A Gemini trigger cannot be edited in place, so its task modal offers two buttons instead of
+<em>Edit schedule</em> and <em>Edit action</em>: <strong>Recreate with changes</strong> rebuilds <em>this</em> trigger, and
+<strong>Duplicate</strong> opens the New Task form filled in from it to make <em>another</em> one. What each copies, what
+it drops, and how to rotate one token across every trigger are in
+<a href="gemini-triggers.html#changing-one-recreate-with-changes-and-duplicate">Gemini API Triggers › Changing one</a>.</p>
+<blockquote>
+<p><strong>Note on schedule times:</strong> every clock time in the app — the Schedule panel, the cron fields you type into, the preset chips, and absolute next/last-run timestamps — follows <strong>Settings → Behavior → Schedule timezone</strong>. It defaults to <strong>Pacific</strong>; you can pick another zone, your machine&#39;s, or UTC.</p>
+<p>Schedules are still <strong>stored</strong> as UTC cron, which is what the API, the MCP tools and Windows Task Scheduler see, so each cron field prints the stored UTC expression beside it. Two cases are called out rather than guessed at: a schedule pinned to a specific date whose conversion crosses midnight can&#39;t be expressed in cron, so it stays in UTC and says so; and across a daylight-saving change a <strong>Windows</strong> task keeps its local clock time while a <strong>Cronsole-native</strong> task shifts by an hour, because Cronsole runs the stored UTC expression directly.</p>
+</blockquote>
+<hr>
+<h2 id="3-task-categorization-organization" tabindex="-1">3. Task Categorization &amp; Organization</h2>
+<p>Cronsole allows you to organize tasks into local folders (categories).</p>
+<h3 id="automatic-initial-categorization" tabindex="-1">Automatic Initial Categorization</h3>
+<p>When you first sync with a platform (like Windows Task Scheduler), Cronsole <strong>automatically imports the existing folder structure</strong>. </p>
+<ul>
+<li>A Windows task at <code>\Microsoft\Windows\UpdateOrchestrator\Reboot</code> will be automatically placed in the <code>Microsoft\Windows\UpdateOrchestrator</code> category.</li>
+<li>This gives you an organized starting point that mirrors your current environment.</li>
+</ul>
+<h3 id="local-overrides" tabindex="-1">Local Overrides</h3>
+<p>Your categorization in Cronsole is <strong>local and persistent</strong>. </p>
+<ul>
+<li>If you move a task to a &quot;Critical&quot; category in Cronsole, it will <strong>stay there</strong> even after subsequent syncs. </li>
+<li>Cronsole will not overwrite your manual categorization with the source platform&#39;s folder structure once the task is imported.</li>
+</ul>
+<h3 id="viewing-categories" tabindex="-1">Viewing Categories</h3>
+<p>Categories live under <strong>Filters › Category</strong> on the Dashboard toolbar:</p>
+<ul>
+<li><strong>&quot;All&quot;:</strong> every task the other filters allow.</li>
+<li><strong>Dynamic list:</strong> each category with matching tasks appears with a live count. Categories with nothing under the current filters drop out rather than showing a zero.</li>
+<li>Picking one puts a <strong>pill</strong> on the toolbar (<code>Backups ×</code>) so you can see and clear it without reopening the menu.</li>
+</ul>
+<h3 id="re-categorizing-a-task-two-ways" tabindex="-1">Re-categorizing a Task (Two Ways)</h3>
+<ol>
+<li><strong>Directly on the Card</strong> — a shortcut for the one-word change:<ul>
+<li>Hover over the <strong>Folder Icon</strong> or the category text.</li>
+<li>Click the text to turn it into an input field.</li>
+<li>Type your new category name and press <strong>Enter</strong> to save.</li>
+</ul>
+</li>
+<li><strong>In the task editor</strong> — alongside everything else about the task:<ul>
+<li>Click a task card to open the modal, then <strong>Edit</strong>.</li>
+<li>Change the <strong>Category</strong> field and press <strong>Save changes</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Neither moves the task to a different Task Scheduler folder — the category is a Cronsole
+label. To change many tasks at once, use <a href="#mass-actions">Mass actions</a> on the Tools tab, which
+counts how many would be detached from their folder <em>before</em> you commit.</p>
+<hr>
+<h2 id="4-templates" tabindex="-1">4. Templates</h2>
+<p>The <strong>Templates</strong> tab is a library of prebuilt automation patterns, organized into two groups:</p>
+<ul>
+<li><strong>Starters:</strong> Parameterized building blocks (PowerShell / Python / shell script, HTTP ping, …). You fill in the blanks (script path, URL, arguments) when applying.</li>
+<li><strong>Use-case patterns:</strong> Ready-made automations for common jobs (e.g., <em>Daily Database Backup</em>, <em>Morning News Digest</em>).</li>
+</ul>
+<p>A left-hand sidebar lists <strong>All</strong>, <strong>Favorites</strong>, then every category actually present in the catalog
+(Backup, AI Agent, Cleanup, …), each with a count — the same shape <strong>Settings</strong> and <strong>Tools</strong> use.
+Picking one scopes the whole tab to that category; search, the type toggle and the facets below all
+narrow <em>within</em> it. Favorites cuts across every category, so it is the one item that ignores the
+&quot;which category&quot; question rather than answering it.</p>
+<h3 id="finding-a-template" tabindex="-1">Finding a template</h3>
+<ul>
+<li><strong>Category (sidebar):</strong> narrows to one category, or to everything you&#39;ve favorited regardless of category. Counts are over the whole catalog, independent of any other filter.</li>
+<li><strong>Search:</strong> Free-text search across name, description, command, category, and script type.</li>
+<li><strong>Type toggle:</strong> Show <strong>All</strong>, only <strong>Starters</strong>, or only <strong>Patterns</strong>.</li>
+<li><strong>Target filter:</strong> which system a template creates a task on — Windows, Cronsole, Claude Code, macOS. This is the first thing to filter by in the drawer, and it is not the same as the OS row: a Cronsole-native job, a Claude scheduled task and a git command are all <em>cross-platform</em>, and only the target says which of them you can actually create. A target Cronsole can&#39;t create on here is marked <code>*</code>.</li>
+<li><strong>OS &amp; Tags filters:</strong> Faceted chips (with counts) narrow by operating system and free-form tag. Like the Dashboard chips, they only show combinations that actually have templates, and collapse when a single choice remains. Use <strong>Clear</strong> to reset search/type/OS/tag/target — the sidebar category is navigation, not a filter, so it is unaffected.</li>
+</ul>
+<blockquote>
+<p>Looking for more ready-made automations? <a href="https://github.com/ai-automation-tools/ai-automation-recipes"><code>ai-automation-recipes</code></a> publishes scheduled Claude Code recipes as Cronsole templates; its <a href="https://github.com/ai-automation-tools/ai-automation-recipes/blob/main/registry/README.md">registry README</a> lists the packs.</p>
+</blockquote>
+<h3 id="applying-a-template" tabindex="-1">Applying a template</h3>
+<ul>
+<li>Each card shows its target platforms, script type, intended schedule — read in your schedule timezone, the same reading the Apply modal pre-fills — and the command it will run.</li>
+<li>Click <strong>&quot;Apply Template&quot;</strong> to open the creation flow. For starters, you&#39;ll fill in the required parameters (validated as you go). Cronsole then registers the new task on your machine via the local agent (Windows) or the relevant API.</li>
+<li><strong>Task name:</strong> prefilled with the template&#39;s name but yours to edit — give each applied task its own name if you reuse a template. A name that matches a task Cronsole already created <strong>in the same folder</strong> is <strong>rejected</strong> (instead of Windows silently overwriting the existing task), and names with characters Windows forbids (<code>\ / : * ? &quot; &lt; &gt; |</code>, trailing dots) are refused with a clear message.</li>
+<li><strong>Task Scheduler folder</strong> <em>(Windows only)</em>: choose where the task actually lives in Windows Task Scheduler. The list is read from your machine and defaults to <code>\Cronsole</code>. <strong>This is also the task&#39;s category in Cronsole</strong> — for a Windows task the category <em>is</em> its top-level folder, which is why an imported task shows up under <code>Microsoft</code> or whatever folder it really lives in. Because the collision check is per folder, the same name in two different folders is fine: <code>\Cronsole\Backup</code> and <code>\Work\Backup</code> are genuinely different Windows tasks.<ul>
+<li><strong>Only folders that already exist are offered.</strong> Cronsole creates exactly one folder — its own <code>\Cronsole</code>, which it also removes again once the last task in it is deleted. It won&#39;t create any other, because deleting a Task Scheduler folder needs admin rights: a folder Cronsole made would be permanent, and only <em>you</em> could clear it. To file tasks somewhere new, create the folder in Task Scheduler first and it&#39;ll appear in the list.</li>
+<li><code>\Microsoft\</code> isn&#39;t offered. Windows keeps its own scheduled tasks there, and creating one with a matching name would <strong>silently overwrite</strong> a real system task — no error, no warning. Cronsole refuses it rather than hand you that footgun.</li>
+<li>If the agent is offline the list can&#39;t be read; you can still create in <code>\Cronsole</code>.</li>
+</ul>
+</li>
+<li><strong>Other platforms</strong> keep Cronsole&#39;s own categories — only Windows has a real folder hierarchy to point at.</li>
+<li><strong>Cronsole-native templates</strong> (<em>Run a Program</em>, <em>Node Script</em>, <em>Uptime Check</em>, …) need no agent at all: Cronsole schedules and runs them itself. The trade-off is <strong>where</strong> they run — on the machine running the Cronsole backend, which on a Dockerized stack is <em>inside the container</em>, against a filesystem that is not your desktop. If a script must run as you, or keep running when Cronsole is stopped, use a Windows template instead.</li>
+<li><strong>Claude Code templates</strong> are prompts, not commands. Applying one creates a real <strong>Claude scheduled task</strong> that Anthropic runs in the cloud on your schedule — so the Apply screen shows <em>Resolved prompt</em> rather than <em>Resolved command</em>, and offers a <strong>Repositories</strong> box for the repos the task may check out (one URL per line; one with no repository still runs, it just has no checkout). This needs you to be signed in to the Claude Code CLI on the machine running Cronsole; if you aren&#39;t, the platform button is greyed out and the modal says what to do instead of failing when you click Create.</li>
+<li><strong>What&#39;s greyed out is about <em>your</em> install, not about the template.</strong> The platform buttons and the &quot;Compatible with&quot; badges come from the same capability check the <a href="#6-sources-what-cronsole-can-actually-do">Sources tab</a> shows, so a target that works here is offered here. While that check is still loading nothing is marked either way — Cronsole would rather say nothing for a moment than tell you a platform is unavailable and be wrong.</li>
+<li><strong>Schedule:</strong> the field is labelled with the zone it reads in (<code>Schedule (cron · PDT)</code>), quick preset chips fill common crons in that same zone, and a plain-language preview under the field (&quot;Runs daily at 8:00 AM PDT&quot;) confirms what the cron means before you create anything. The stored UTC expression is printed underneath. Conversion warnings appear when a cron can&#39;t map cleanly onto a native Windows trigger.</li>
+<li>The created task appears on the Dashboard immediately — no need to wait for a sync.</li>
+<li><strong>Deleting a template:</strong> templates you imported or saved from a task have a <strong>trash icon</strong> in the Apply screen&#39;s footer. It asks first, then removes the template (and its star). Tasks you already created from it keep running — a task never depends on its template. Built-in catalog templates have no trash icon: they are re-synced from the catalog, so a delete would not stick. Nothing is archived, so <strong>Export</strong> it first if you may want it back.</li>
+</ul>
+<hr>
+<h2 id="5-tools-health-analytics-backup-and-restore" tabindex="-1">5. Tools — health, analytics, backup and restore</h2>
+<p>The <strong>Tools</strong> tab holds the things that act across <em>all</em> your tasks rather than one of them.</p>
+<p>A left-hand sidebar lists all ten by name — the same shape <strong>Settings</strong> uses. Pick one and it fills
+the main area; the rest stay out of the way rather than sitting on screen as ten stacked cards. A
+tool you have never selected has asked your machine for nothing — most of them fire a request the
+moment they appear, so the tab opening does not mean ten queries firing at once. Switching to
+another tool does not reset the one you left: a half-built mass action or a loaded restore plan is
+still there when you switch back.</p>
+<h3 id="mass-actions" tabindex="-1">Mass actions</h3>
+<p>The one place Cronsole changes many tasks at once. It works in two steps, in that order:</p>
+<ol>
+<li><strong>What do you want to do?</strong> A list of four actions, each saying what it does and what it leaves
+alone:<ul>
+<li><strong>Enable tasks</strong> — turn them back on so they run on their schedules again.</li>
+<li><strong>Disable tasks</strong> — stop them running, without deleting anything. Reversible.</li>
+<li><strong>Move to a category</strong> — relabel them in Cronsole. Nothing moves on your machine.</li>
+<li><strong>Remove from Cronsole</strong> — stop tracking them here; they keep running on their platform.
+Cronsole-native tasks and Claude scheduled tasks are <strong>refused individually and named</strong> — for
+those two the Cronsole row <em>is</em> the task (or the declaration), so there is nothing to
+stop tracking. One refusal never halts the rest of the batch.</li>
+</ul>
+</li>
+<li><strong>Which tasks?</strong> Opens on <strong>By category</strong> — the way your tasks are already organised, and a
+deliberately narrow starting point rather than &quot;everything&quot;. Switch to <strong>all tasks</strong>, or narrow
+by <strong>platform</strong>, <strong>status</strong> or <strong>health</strong> instead. The card then lists exactly which tasks would
+change, before anything happens. <strong>All actions</strong> takes you back.</li>
+</ol>
+<ul>
+<li><strong>Windows&#39; own tasks are excluded unless you ask for them</strong>, and the number kept out is printed
+next to the checkbox. On a typical machine that is most of them.</li>
+<li><strong>The count is what would actually change</strong>, never the scope size. A scope of 80 tasks where 70
+are already running gives you <em>Enable 10</em>, and says so: <em>&quot;80 in scope, 70 need no change&quot;</em>.</li>
+<li><strong>Big changes must be typed, not clicked.</strong> At 25 tasks or more the confirmation asks you to type
+the number. This is the point of the whole surface: a dialog you can dismiss with the same click
+in the same place stops being a decision once you have seen it a few times.</li>
+<li><strong>The confirmation names the scope in words</strong> — <em>&quot;Scope: the Backups category&quot;</em> — because a bare
+count is not something you can check.</li>
+<li><strong>Large runs are split into batches of 100</strong> and reported as they go. If the agent disappears
+partway, the run stops and everything after that point is listed as not attempted rather than
+silently dropped. Re-running the same scope is safe: anything already done comes back as
+<em>already so</em>.</li>
+<li><strong>Enable and disable can be undone</strong> with one click, which puts back exactly the tasks that
+changed. Removing from Cronsole is undone by re-importing, and recategorizing cannot be undone —
+so the card says that instead of offering a button that would not work.</li>
+</ul>
+<p>Exporting in bulk stays in <strong>Back up scheduled tasks</strong> below, and importing stays on the Dashboard,
+where task discovery lives.</p>
+<h3 id="system-diagnostics" tabindex="-1">System diagnostics</h3>
+<p>Answers <em>&quot;is <strong>Cronsole</strong> working?&quot;</em>, which is a different question from <em>&quot;are my tasks working?&quot;</em>
+and has to be answered first — a wedged agent makes every Windows task look unhealthy, and the fix
+is not in any of those tasks.</p>
+<p>Open it from <strong>Run checks</strong> here, or from <strong>Diagnose</strong> at the right-hand end of the Dashboard&#39;s
+health strip. Both open the same panel.</p>
+<p>Each check gives you a verdict <strong>and the evidence behind it</strong>, because the evidence is the part
+that tells you what to do. <em>&quot;Windows offline&quot;</em> is one sentence covering four different situations;
+the panel shows which:</p>
+<ul>
+<li><strong>Backend process</strong> — uptime, and the server&#39;s own clock in UTC. A backend whose clock has
+drifted fires everything at the wrong time while every stored schedule still looks correct.</li>
+<li><strong>Database</strong> — that a real query round-trips, and how long it took.</li>
+<li><strong>Windows agent</strong> — whether a socket exists, which machine the agent is on, when it connected,
+when it last said anything, and <strong>when a request last timed out, naming the verb</strong>. That last
+line is usually the answer: a timeout two minutes ago and one from nine hours ago produce the
+same status colour and mean entirely different things.</li>
+<li><strong>Task list freshness</strong> — the last real sync per platform.</li>
+<li><strong>Cronsole-native scheduler</strong> — whether the loop is running, when it last completed a tick, and
+how many native tasks are overdue past the grace window. A loop that exists but has stopped
+ticking reports as a problem, because &quot;running&quot; alone is not evidence that anything ran.</li>
+<li><strong>Template catalog</strong> — where templates are being loaded from and whether the last sync worked. A
+failed catalog sync is deliberately non-fatal, which is exactly why it is otherwise invisible.</li>
+<li><strong>API tokens</strong> — any that have expired or expire within a week. An expired token does not fail
+loudly at the tool using it: an MCP client reports its tools as <em>missing</em>.</li>
+<li><strong>Browser origins</strong> — which origins may reach the API. Harmless when unset locally; it matters
+the moment you put Cronsole behind a tunnel.</li>
+</ul>
+<p>Three things worth knowing about how to read it:</p>
+<ul>
+<li><strong>&quot;Not measured&quot; is not &quot;OK&quot;.</strong> A check that could not run says so, and the overall verdict ranks
+it <em>above</em> passing — a panel reporting &quot;all clear&quot; over something it never measured would be
+worse than one admitting the gap.</li>
+<li><strong>The panel names the machine it measured</strong>, at the top. On a Dockerized stack the backend
+measures the <em>container</em> — its clock, its filesystem — not yours.</li>
+<li><strong>Nothing here changes anything.</strong> Every check is a read; there are no repair buttons. That is
+deliberate rather than cautious: several past &quot;the agent is down&quot; alarms turned out to be the
+status readout itself being wrong, and a repair button would have been restarting a healthy agent
+and looking like it worked.</li>
+</ul>
+<p><strong>What it cannot cover:</strong> these checks run <em>inside</em> the Cronsole backend, so they can say nothing
+about a backend, database or Docker engine that is not running. If the dashboard will not load at
+all, nothing here can answer — that is what the <code>Cronsole-Stack</code> startup tasks are for. They run
+from Windows Task Scheduler, outside the stack, and restart it without needing any of it to work.</p>
+<h3 id="task-health" tabindex="-1">Task health</h3>
+<p>Answers <em>&quot;which of my tasks need attention?&quot;</em> — the question a few hundred rows can&#39;t answer by
+scrolling. It always gives you an answer, including when the answer is &quot;nothing&quot;.</p>
+<p>By default you see only the <strong>summary</strong>: how many tasks are critical, need a look, are unmeasured,
+and are healthy. <strong>Show N tasks needing attention</strong> opens the list, worst first; a <strong>Collapse</strong>
+button appears at the bottom once you&#39;ve opened the whole thing, so you don&#39;t have to scroll back
+up to close what you scrolled down to read.</p>
+<p>Expand any row to see the <strong>signals</strong> behind it, each with the evidence it came from — <em>&quot;Windows
+recorded exit code 2 for the run at 2026-07-27T03:00&quot;</em>, <em>&quot;Windows missed 2 scheduled starts as of
+the sync at …&quot;</em>. The score shown there ranks the list; it is not a grade, and it never appears
+without the signals that produced it.</p>
+<p>Four states, and the third one matters:</p>
+<ul>
+<li><strong>Critical</strong> — the last run failed, several runs in a row failed, or the task has gone missing
+from the platform.</li>
+<li><strong>Attention</strong> — missed starts, never run, overdue against its own schedule, a run stopped before
+it finished, or a native job suddenly taking much longer than usual.</li>
+<li><strong>Unknown</strong> — Cronsole has <strong>no evidence</strong> about this task. Most often that means the Windows
+agent predates run-result reporting: republish it and the tasks become measurable. Unmeasured is
+deliberately not shown as healthy.</li>
+<li><strong>Healthy</strong> — counted in the header, not listed.</li>
+</ul>
+<p>Windows&#39; own <code>\Microsoft\</code> tasks are <strong>hidden by default</strong>, the same way the dashboard&#39;s Personal
+filter hides them, with the count shown so you can bring them back. A <strong>disabled</strong> task is never
+counted as unhealthy — parking a task is a normal thing to do, and the card says so rather than
+nagging about a task you switched off on purpose. <strong>Open task</strong> jumps straight to it on the
+Dashboard.</p>
+<hr>
+<h3 id="execution-analytics" tabindex="-1">Execution analytics</h3>
+<p>Three questions the per-task history can&#39;t answer, in one card: <strong>Failures</strong>, <strong>Duration</strong>, and
+<strong>Idle</strong>. Pick a period (7, 30 or 90 days) for the first two.</p>
+<p><strong>Failures</strong> shows the totals for the period and one bar per day, stacked succeeded / failed /
+pending. Hover a bar — or tab to it — and the line above the chart names that day and its numbers.
+Days with no runs are drawn as empty columns on purpose: a chart that skipped them would draw a
+straight line across an outage.</p>
+<p>Two things about this chart are worth knowing:</p>
+<ul>
+<li><strong>It counts runs Cronsole <em>performed</em></strong> — runs you started from the dashboard, and Cronsole-native
+jobs Cronsole runs itself. A Windows task firing on its own schedule isn&#39;t recorded, so an empty
+period means Cronsole triggered nothing, <strong>not</strong> that nothing ran. For &quot;did this actually work?&quot;,
+use <strong>Task health</strong>, which reads Windows&#39; own result.</li>
+<li><strong>The totals are always exact.</strong> If a period has more runs than the chart can draw, the bars cover
+a shorter, complete stretch and the card says so — rather than showing a full-width chart with
+data missing from the middle.</li>
+</ul>
+<p><strong>Duration</strong> answers <em>&quot;which tasks are getting slower?&quot;</em> by comparing each task&#39;s recent runs against
+its own earlier baseline (median, so one slow night isn&#39;t a trend). <strong>Only Cronsole-native tasks
+appear here.</strong> For a Windows task, the recorded duration is how long the agent took to <em>accept</em> the
+start — not how long the job took — so including them would rank handshakes instead of work. On a
+Windows-only machine this list is legitimately empty, and the card says how many runs it left out
+and why.</p>
+<p><strong>Idle</strong> lists scheduled tasks with no run in the last 30 days, each with the evidence behind it.
+Windows tasks are judged from <strong>Windows&#39; own last-run time</strong>, not from Cronsole&#39;s records — which is
+why this works for tasks Cronsole has never triggered. Anything it can&#39;t judge is counted separately
+rather than dropped:</p>
+<ul>
+<li><strong>Disabled</strong> and <strong>on demand</strong> — not running is what these are supposed to do.</li>
+<li><strong>Never run</strong> — a different fact from &quot;ran, but a while ago&quot;, and a different fix.</li>
+<li><strong>No run data from the agent</strong> — usually an agent that predates run reporting. Republish it.</li>
+</ul>
+<p><code>\Microsoft\</code> tasks are hidden by default with the count shown, the same as everywhere else.</p>
+<hr>
+<h3 id="import-a-task" tabindex="-1">Import a task</h3>
+<p>Turns a saved definition back into a running task. Two sources, one card: a <code>.json</code> file you
+exported, and the tasks Cronsole archived when you deleted them.</p>
+<p><strong>Importing a file.</strong> Click <strong>Choose a task .json</strong> and pick the file the task modal&#39;s <strong>Export</strong>
+button produced. The task is created immediately and starts running on the schedule in the file —
+Cronsole tells you when it will first fire, because that schedule is stored in UTC and may not be
+the time you remember setting.</p>
+<ul>
+<li><strong>It creates a new task every time.</strong> Nothing is matched up or overwritten, so importing the same
+file twice leaves you with two tasks. That is deliberate: matching on name would silently replace
+a task you had edited since.</li>
+<li><strong>Cronsole-native tasks only.</strong> This is about where a definition lives, not about favouritism: a
+Cronsole-native task exists entirely inside Cronsole, so its file contains everything needed to
+rebuild it. A Windows task&#39;s real definition lives in Task Scheduler on your machine, and comes
+back as <code>.xml</code> through <strong>Restore tasks from a backup</strong> below. Hand this card a Windows file and it
+says so, and points you there — the Dashboard&#39;s <strong>Import</strong> button goes one better and opens Restore
+with the file already loaded.</li>
+<li>The same import is offered in two other places, all three sharing one code path so they accept
+the same files and explain a bad one the same way: the <strong>New Task</strong> modal, under the platform
+buttons, and the Dashboard&#39;s <strong>Import</strong> button, which additionally accepts a Windows backup and
+hands it to Restore.</li>
+</ul>
+<p><strong>Bringing back a deleted task.</strong> Under <strong>Deleted tasks</strong> you&#39;ll find Cronsole-native tasks you
+removed, newest first, each with the number of run records kept alongside it. <strong>Restore</strong> rebuilds
+one.</p>
+<ul>
+<li><strong>What you get back is a new task, not the old one resurrected.</strong> It runs the same job on the same
+schedule, but it has a new id and <strong>its old run history does not come back</strong> — those runs happened
+to a task that no longer exists, and pretending otherwise would make the history claim something
+Cronsole can&#39;t stand behind.</li>
+<li><strong>The archive stays in the list after you restore from it.</strong> It is the record that the deletion
+happened, so restoring doesn&#39;t erase it — which also means clicking Restore twice gives you two
+tasks.</li>
+<li><strong>Only Cronsole-native deletions are here.</strong> Cronsole archives one of those before deleting it,
+and refuses to delete at all if it can&#39;t. A deleted Windows task can&#39;t be archived this way,
+because its definition is on the machine and Cronsole would need the agent online just to read it
+— so back those up ahead of time with <strong>Back up scheduled tasks</strong>. Any row that can&#39;t be restored
+says why, in the row.</li>
+</ul>
+<h3 id="back-up-scheduled-tasks" tabindex="-1">Back up scheduled tasks</h3>
+<p>Saves Windows Task Scheduler tasks as native XML — either every folder on the machine, or one
+folder you pick.</p>
+<ul>
+<li><strong>It exports what is on the machine, not just what Cronsole imported.</strong> The tasks most at risk of
+being lost are the ones nothing else is tracking, so those are exactly the ones a backup has to
+include.</li>
+<li>Windows&#39; own <code>\Microsoft\</code> tasks are <strong>excluded by default and counted out loud</strong> — on a real
+machine they outnumber yours roughly 3:1 and would bury what you came for.</li>
+<li>On Chromium browsers you pick a destination folder and the export mirrors your Task Scheduler
+folder tree into it. Everywhere else it downloads as a single <code>.zip</code>. Both include a
+<code>_cronsole-export.json</code> manifest listing exactly what was saved — and what was skipped or failed.</li>
+<li><strong>The files contain each task&#39;s full command line and the account it runs as.</strong> If any of your
+tasks pass secrets on the command line, treat the export like a password.</li>
+</ul>
+<h3 id="restore-tasks-from-a-backup" tabindex="-1">Restore tasks from a backup</h3>
+<p>Puts <strong>Windows</strong> tasks back. Feed it the <code>.zip</code>, the folder you exported to, or individual
+<code>.xml</code> files. A Cronsole-native task&#39;s <code>.json</code> goes to <strong>Import a task</strong> above — the file picker
+here accepts <code>.json</code> because an export folder contains a manifest, not because it can read a task
+definition from one.</p>
+<ul>
+<li><strong>You always see a plan before anything is written.</strong> Picking files runs a dry run: Cronsole works
+out what would happen to every file — <em>restore</em> / <em>replace</em> / <em>skip</em> / <em>refuse</em> — by checking what
+is really on your machine, and changes nothing. The button underneath then tells you how many
+tasks it will actually change.</li>
+<li><strong>Overwrite is off by default.</strong> A task that already exists is left exactly as it is and reported
+as skipped. Turn on <strong>Overwrite tasks that already exist</strong> only when replacing the live task is
+what you mean — Windows replaces a same-named task without asking.</li>
+<li><strong>Recreate missing folders</strong> is on by default, because the folder tree is part of what you backed
+up. Every folder it creates is listed in the plan. One thing worth knowing before you click:
+those folders are created by the agent, which runs with administrator rights, so <strong>removing one
+later needs an elevated Task Scheduler</strong>. The same is true of the restored tasks themselves —
+delete them through Cronsole (or an elevated Task Scheduler), not from a normal PowerShell prompt.</li>
+<li>Some files are refused rather than restored, and the plan says why: a task that belongs under
+<code>\Microsoft\</code> (Windows&#39; own — a name collision there would silently destroy a real system task),
+a file that isn&#39;t a task definition, or two files that would land on the same task path.</li>
+<li><strong>Restoring a task does not add it to Cronsole.</strong> It puts the task back on the machine; use
+<strong>Sync › Add tasks from this machine</strong> on the Dashboard if you want Cronsole to track it too.</li>
+</ul>
+<h3 id="export-run-history" tabindex="-1">Export run history</h3>
+<p>Downloads every recorded run across all your tasks as a CSV — the answer to <em>&quot;what failed this
+month?&quot;</em>, which the per-task history (20 rows at a time) can&#39;t give you. Pick a period, optionally
+narrow to failures, and the button tells you how many runs the file will hold before you download it.</p>
+<p><strong>Read the <code>runKind</code> column before you read <code>status</code>.</strong> The history covers runs <strong>Cronsole
+performed</strong> — tasks you ran from the dashboard, and Cronsole-native jobs it runs itself:</p>
+<ul>
+<li><code>native-execution</code> — Cronsole ran the job, so <code>status</code> and <code>durationMs</code> describe the actual work.</li>
+<li><code>manual-trigger</code> — Cronsole asked the Windows agent to start the task. <code>SUCCESS</code> means Windows
+accepted the start; the task&#39;s own outcome isn&#39;t in that row, and the duration is the round trip.</li>
+</ul>
+<p>A Windows task firing on its own schedule isn&#39;t recorded at all, so an empty period means Cronsole
+triggered nothing — <strong>not</strong> that nothing ran. (For &quot;did this actually work?&quot;, the <strong>Task health</strong>
+panel below reads Windows&#39; own result instead.)</p>
+<h3 id="connect-an-ai-tool" tabindex="-1">Connect an AI tool</h3>
+<p>Downloads a small instruction pack that teaches Claude, Codex, or Cursor how to drive <em>your</em>
+Cronsole — see the <a href="mcp-server.html">MCP Server Guide</a> for the connection itself.</p>
+<hr>
+<h2 id="6-sources-what-cronsole-can-actually-do" tabindex="-1">6. Sources — what Cronsole can actually do</h2>
+<p>The <strong>Sources</strong> tab answers one question per platform — <em>what will happen if I click this?</em> — and
+one about the set: <em>what else could I be watching?</em> A left-hand nav lists three views — Connected,
+Available, Quick links, each with a count — and they split on <strong>whether a source is connected</strong> —
+not on whether your sidebar lists it. Those are two different facts, and the tab shows both: the
+nav reads <em>connected</em>, the eye switch on each card reads <em>listed</em>.</p>
+<h3 id="connected" tabindex="-1">Connected</h3>
+<p>Each connected source collapses to just its header by default — identity glyph, name, whether it
+is a <strong>controller</strong> or an <strong>observer</strong>, its health pill, and its one-line summary. <strong>Show details</strong>
+expands the card into everything else at once: the four figures (tracked tasks, last real sync,
+last verified, how many verbs are verified), the platform&#39;s own setup panel where it has one, and
+the per-verb evidence — ten chips (Sync, List folders, Run now, Create, Enable/disable, Edit
+schedule, Edit action, Export, Restore, Delete) and a table giving each verb&#39;s state, when it last
+succeeded, and when it last failed and why. The toggle says how many verbs are verified and how
+many are unproven before you open it.</p>
+<p><strong>Sync automatically</strong> (inside the details, every source except Cronsole-native) is on by default,
+every 30 minutes, for each connection; pick another interval from 5 minutes to a day, or <strong>Off</strong>. It does what the dashboard&#39;s plain <strong>Sync</strong> does — refreshes
+the folders you already track — and nothing more: it never adds a new folder or brings back a task you
+removed. The card shows when it last ran and, if the last run failed, why.</p>
+<p><strong>Nothing about a problem is behind that disclosure.</strong> A degraded reason, and any verb that failed
+more recently than it succeeded, are shown on the card itself even collapsed — collapsing a card
+makes it shorter, never quieter.</p>
+<p><strong>The three states, and why the middle one exists:</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">State</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Verified</strong></td>
+<td align="left">This has actually worked on <em>this machine</em>. The row carries the timestamp that proved it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Declared</strong></td>
+<td align="left">Cronsole will attempt it, but it has never been observed to succeed here. <strong>Not a promise.</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Unsupported</strong></td>
+<td align="left">Cronsole cannot do this on this platform — the request would be refused. Shown struck through.</td>
+</tr>
+</tbody></table></div>
+<p>A fresh install shows almost everything as <em>Declared</em>, and that is correct rather than pessimistic:
+nothing has been tried yet. Use a verb once and its chip turns <em>Verified</em> with a timestamp. This is
+deliberate — a table that claimed capabilities from the code rather than from your machine would be
+a specification, and you already have one of those.</p>
+<p>Each card also carries a <strong>Show in sidebar</strong> switch. Turning it off drops an empty source out of
+the rail without disconnecting anything; <strong>a source holding tasks cannot be hidden</strong>, and its
+switch says so rather than going missing.</p>
+<h3 id="available" tabindex="-1">Available</h3>
+<p>Everything not connected, in two groups: <strong>Added to your sidebar</strong> (sources you asked for with
+nothing behind them yet, each with a <strong>Show details</strong> toggle and, where there is something to fill
+in, a <strong>Set up</strong> button that opens that source&#39;s panel in place) and <strong>Not added</strong> (the rest; adding
+one lists it in the sidebar and connects nothing). The view ends with <strong>Add a custom source</strong>, a link
+to <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/contributing/Adding_A_Source.md">Adding a source</a>. Which sources sit in which group, and
+why, is in <a href="sources.html#the-three-views">Sources › The three views</a>.</p>
+<h3 id="quick-links" tabindex="-1">Quick links</h3>
+<p>Bookmarks to schedulers Cronsole has no connector for, and to the web console of each source that
+has one. Nothing is read or written through them. They sit on the top bar by default;
+<strong>Settings › Behavior › Quick Links in the top bar</strong> moves them back here as the third view. See
+<a href="sources.html#quick-links-schedulers-with-no-connector">Sources › Quick links</a>.</p>
+<h2 id="7-system-status-connections" tabindex="-1">7. System Status &amp; Connections</h2>
+<ul>
+<li><strong>Sidebar:</strong> Shows a live per-platform health summary plus a &quot;synced N ago&quot; indicator. The four states mean different things, and the difference matters:<ul>
+<li><p><strong>Online</strong> — the agent is connected and has not failed to answer.</p>
+</li>
+<li><p><strong>Degraded</strong> — the agent is <em>connected but not answering</em>: a request to it timed out recently, and the reason names which one. This is the state that used to read as Online. An agent can be running, with a healthy-looking connection, and still be wedged — so if things that need the agent are failing while the dot is green, look here first, then restart the stack (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#40-the-sidebar-says-windows-is-online-and-synced-just-now-while-every-agent-request-times-out">troubleshooting #40</a>).</p>
+</li>
+<li><p><strong>Offline</strong> — nothing is connected.</p>
+</li>
+<li><p><strong>Not checked</strong> — Cronsole has no <em>current</em> evidence either way. <strong>This is not a problem, and not a milder warning.</strong> Two things produce it: a platform that has never been exercised (a Claude scheduled task you have added but not yet run — Claude Code offers no way to check one without firing it), or a failure old enough that nothing since has confirmed or contradicted it.</p>
+<p>That second case is the common one, and it is worth understanding. Cronsole does not poll your agent in the background — deciding it is healthy costs a real request, and doing that on a timer would mean a synthetic request per open browser tab. So if a request timed out last night and you did not use Cronsole afterwards, <em>nothing has happened since</em> to tell Cronsole either way. It reports <strong>Degraded</strong> for the first 15 minutes, while that failure still describes the present, and <strong>Not checked</strong> after that.</p>
+<p><strong>To get a current answer, press Sync.</strong> It is a read-only round trip and it replaces the stale verdict with a real one. Reach for restarting the stack only if Sync actually fails — a restart clears this state whether or not anything was wrong, which makes it look like a fix (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#48-windows-sits-at-degraded-for-hours-while-the-agent-is-perfectly-healthy">troubleshooting #48</a>).</p>
+</li>
+</ul>
+</li>
+<li><strong>&quot;synced N ago&quot; is about syncing, not about being connected.</strong> It appears only once a sync has actually happened, so a freshly connected agent shows <strong>no</strong> indicator rather than &quot;just now&quot;. If it is missing, nothing has been pulled from that platform yet — press <strong>Sync</strong>. Cronsole-native never shows one at all: its tasks live in Cronsole&#39;s own database, so there is nothing for it to sync <em>from</em>, and Settings shows its last sync as <strong>Never</strong> on purpose.</li>
+<li><strong>Settings → Connections:</strong> A fuller view of each platform&#39;s state, reason, and last sync, with a <strong>Check now</strong> button to refresh on demand. <strong>Check now</strong> re-reads status; it does not sync, so it will not change &quot;synced N ago&quot;.</li>
+<li><strong>Settings → About → API origin:</strong> Shows the backend URL the dashboard is using. You can override it in the browser when testing a different backend; <strong>Reset</strong> returns to the configured <code>VITE_API_URL</code> default.</li>
+<li><strong>Import takes a file; Sync reads this machine.</strong> That is the whole distinction, and it is now the
+difference between two buttons rather than a question one of them asks. <strong>Import</strong> creates a task
+from a file an export produced — a Cronsole task <code>.json</code> is rebuilt on the spot, and a Windows
+backup (<code>.xml</code>, or the <code>.zip</code> an export produced) opens in <strong>Tools → Restore</strong>, which shows you
+what it would do to your machine before writing. <strong>Sync</strong> talks to the machine.</li>
+<li><strong>Sync has two gestures.</strong> Pressing <strong>Sync</strong> re-pulls status and schedules for the categories you
+already track and adds nothing new. The caret beside it opens <strong>Add tasks from this machine</strong>, the
+discovery picker — the only thing that can start tracking a folder you have never picked.
+<strong>A plain refresh cannot discover a folder</strong>, deliberately: adding a folder forgets the untracks
+inside it, and a routine refresh must never undo a removal you made on purpose. Only the picker
+talks to the agent, and only once you open it.</li>
+<li><strong>&quot;N tasks aren&#39;t imported&quot;:</strong> because of the above, tasks can exist on your machine that Cronsole is deliberately ignoring. Sync tells you when that&#39;s the case — <em>&quot;Synced. 26 tasks in 2 folders aren&#39;t imported — add them from Sync › Add tasks from this machine.&quot;</em> Windows&#39; own <code>\Microsoft\</code> tasks are excluded from that count (there are usually a few hundred, and counting them would make the message constant), so the number means <em>your</em> tasks. The message carries the button that adds them. If you don&#39;t want them, nothing is required — the message is informational, and it disappears once nothing is outstanding.</li>
+</ul>
+<h3 id="notifications-and-the-run-outcome-webhook" tabindex="-1">Notifications and the run-outcome webhook</h3>
+<p>Settings has two notification blocks, and they answer different questions — <em>did something just happen while I&#39;m looking</em> versus <em>tell me even when I&#39;m not</em>.</p>
+<ul>
+<li><strong>Settings → Notifications</strong> is the browser-only half: a toast on a successful run or sync, a toast on a failed one, and an optional OS-level desktop notification for failures. All three live in this browser and only fire while a tab is open — close the dashboard and they stop, by design.</li>
+<li><strong>Settings → Run-outcome webhook</strong> is the server-side half, and it&#39;s <strong>off by default</strong>. Turn it on and Cronsole sends an HTTP POST to a URL you choose whenever a task <strong>you own</strong> runs — whether or not the dashboard is open, from any device. It&#39;s per-account, not per-browser: enable it once and it follows you to every address this install answers on, the same as the rest of Settings (<a href="#7-system-status-connections">preference sync</a>).<ul>
+<li><strong>Notify on failure</strong> and <strong>Notify on success</strong> are independent switches. Turn on just failure for a quiet channel that only speaks up when something breaks, or add success too if you want a heartbeat.</li>
+<li><strong>Which tasks</strong> defaults to <strong>All tasks</strong>. Switch to <strong>Only selected</strong> to monitor just the one or two you actually care about — a filterable, checkbox list of your own tasks (system tasks excluded, same as everywhere else). There&#39;s no separate &quot;scope mode&quot; stored alongside the pick list: an empty selection <em>is</em> &quot;all tasks&quot;, so choosing <strong>Only selected</strong> with nothing checked refuses to save rather than quietly reverting to everything.</li>
+<li><strong>Payload shape</strong> picks the body Cronsole sends: <strong>generic</strong> (a JSON object with a <code>text</code> summary and a structured <code>event</code>, for your own collector or something like n8n/Zapier), <strong>discord</strong> (a ready-made embed for a Discord webhook URL), <strong>ntfy</strong> (plain text with <code>ntfy</code>&#39;s <code>Title</code>/<code>Tags</code>/<code>Priority</code> headers), or <strong>Resend</strong> (an actual email — see below; it&#39;s the one shape with its own <strong>To</strong> and <strong>From</strong> fields instead of a bare URL, because sending mail needs a recipient and a sender in a way posting JSON doesn&#39;t).</li>
+<li><strong>Extra headers</strong> — labelled <strong>Resend API key</strong> when that shape is selected — is where a bearer token or an API key goes, as JSON: <code>{&quot;Authorization&quot;: &quot;Bearer …&quot;}</code>. There is no way to read a saved header back (Cronsole reports only <em>whether</em> one is stored, never its value), so <strong>leaving the box blank on a later save keeps whatever is already there</strong> — the same rule a saved Gemini MCP server preset follows. Type something to replace it, or save an explicit <code>{}</code> to clear it.</li>
+</ul>
+</li>
+<li><strong>If you run Cronsole yourself and set <code>CRONSOLE_FAILURE_WEBHOOK_URL</code></strong> in the backend&#39;s environment, that stays exactly what it always was: an operator-wide, failure-only fallback with no per-account toggle. The moment you enable your own webhook above, your account stops reaching that fallback — the two never both fire for the same run.</li>
+</ul>
+<h3 id="setup-recipes" tabindex="-1">Setup recipes</h3>
+<p>Four shapes, four different things to go set up first. None of these need Cronsole code — just an account with the target service and a URL or key to paste in.</p>
+<p><strong>ntfy — free, no signup, push-notifies a phone or a browser tab</strong></p>
+<ol>
+<li>Pick a topic name only you&#39;d guess — it&#39;s the only thing standing in for auth on the public server (e.g. <code>cronsole-alerts-x7k2</code>).</li>
+<li>Subscribe to it: open the <a href="https://ntfy.sh/app">ntfy app</a> (iOS/Android/web) and add that topic, or just visit <code>https://ntfy.sh/your-topic-name</code> in a browser tab and leave it open.</li>
+<li>In Cronsole: Webhook URL = <code>https://ntfy.sh/your-topic-name</code>, Payload shape = <strong>ntfy</strong>. No headers needed.</li>
+</ol>
+<p><strong>Discord — posts into a channel you already have</strong></p>
+<ol>
+<li>In Discord, go to the target channel&#39;s <strong>Settings → Integrations → Webhooks → New Webhook</strong>, name it, and copy its URL.</li>
+<li>In Cronsole: Webhook URL = the copied URL, Payload shape = <strong>discord</strong>. No headers needed.</li>
+</ol>
+<p><strong>Resend — an actual email</strong></p>
+<ol>
+<li>Get an API key from your <a href="https://resend.com/api-keys">Resend dashboard</a> — it starts with <code>re_</code>.</li>
+<li>In Cronsole: Payload shape = <strong>Resend</strong>. <strong>To</strong> is where the email goes; <strong>From</strong> can be left as the default <code>Cronsole &lt;onboarding@resend.dev&gt;</code> for a quick test, <strong>but that sandbox address only delivers to the email address on your own Resend account</strong> — send to anyone else by verifying a domain in Resend first and using an address on it as <strong>From</strong>.</li>
+<li>Resend API key box: <code>{&quot;Authorization&quot;:&quot;Bearer re_your_key_here&quot;}</code>.</li>
+<li>There&#39;s no Webhook URL field for Resend — Cronsole always posts to Resend&#39;s one send-email endpoint.</li>
+</ol>
+<p><strong>Generic — your own collector, or a no-code relay like n8n/Zapier</strong></p>
+<ol>
+<li>Point Webhook URL at whatever will receive it — your own endpoint, or a webhook-triggered workflow in something like n8n. Payload shape = <strong>generic</strong>.</li>
+<li>The body is <code>{ text, event }</code> — a one-line summary plus the structured fields (<code>taskId</code>, <code>taskName</code>, <code>platform</code>, <code>status</code>, <code>message</code>, …). A relay workflow reads <code>event</code> and does whatever it wants with it, including calling a service (Resend included) that expects a different shape than Cronsole sends natively.</li>
+</ol>
+<hr>
+<h2 id="8-in-app-help" tabindex="-1">8. In-app help</h2>
+<p>Cronsole explains itself in place. Two entry points, doing different jobs:</p>
+<ul>
+<li><strong>Help Center</strong> — the button in the Dashboard header. The hub: a getting-started walkthrough,
+links to every guide, and a <strong>Help by topic</strong> index of everything below.</li>
+<li><strong>? buttons</strong> — small circled question marks next to individual controls. Each opens the
+same modal on <strong>one topic</strong>: what the control is, the two or three things that surprise
+people about it, and a link to the section of the docs that covers it in full. Every topic
+view has <em>Browse all help</em> at the bottom, so a specific answer is never a dead end.</li>
+</ul>
+<p>Where the <strong>?</strong> buttons are, and what each one answers:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">Answers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Dashboard › <strong>Source</strong> bar</td>
+<td align="left">What a source is, and how each one differs → <a href="sources.html">Sources</a></td>
+</tr>
+<tr>
+<td align="left">Dashboard › <strong>Views</strong> row</td>
+<td align="left">Saved views, what a view is, why changing a filter drops you to <em>Custom</em></td>
+</tr>
+<tr>
+<td align="left">Dashboard › <strong>Filters</strong> row</td>
+<td align="left">Status, ownership and category — and what the defaults are hiding</td>
+</tr>
+<tr>
+<td align="left"><strong>New Task</strong> › Platform</td>
+<td align="left">The selected platform, in place — the help changes as you switch between Cronsole, Windows and Claude</td>
+</tr>
+<tr>
+<td align="left"><strong>New Task</strong> › Schedule</td>
+<td align="left">Cron, your schedule timezone, and what is stored</td>
+</tr>
+<tr>
+<td align="left"><strong>New Task</strong> › Job type</td>
+<td align="left">HTTP request vs. Run a program</td>
+</tr>
+<tr>
+<td align="left"><strong>New Task</strong> › Command / Program</td>
+<td align="left">The no-shell rule, and where the job will actually run</td>
+</tr>
+<tr>
+<td align="left"><strong>Task details</strong> header</td>
+<td align="left">Rename, edit, remove, delete, disconnect — which button does what</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong> header</td>
+<td align="left">The catalog, starters vs. patterns, applying and saving</td>
+</tr>
+<tr>
+<td align="left"><strong>Sources</strong> › each source row</td>
+<td align="left">That source specifically, including what it cannot do</td>
+</tr>
+<tr>
+<td align="left"><strong>Tools</strong> › Mass actions</td>
+<td align="left">Scope-first bulk changes, and the typed confirmation</td>
+</tr>
+<tr>
+<td align="left"><strong>Tools</strong> › Task health</td>
+<td align="left">The four tiers, and why <em>Unknown</em> is not <em>Healthy</em></td>
+</tr>
+<tr>
+<td align="left"><strong>Import</strong></td>
+<td align="left">Import vs. Sync — the distinction that costs people the most time</td>
+</tr>
+</tbody></table></div>
+<p>Every one of these links to a heading in this repo&#39;s docs. If you follow a link and it lands
+somewhere unhelpful, that&#39;s a bug worth reporting — the links are checked by a test precisely
+because a stale help link fails silently.</p>
+<hr>
+<p><em>Last Updated: August 12, 2026</em></p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="agent-setup.html"><span>Previous</span>Windows agent setup</a><a class="next" href="sources.html"><span>Next</span>Sources overview</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#1-the-dashboard">1. The Dashboard</a></li>
+          <li class="sub"><a href="#the-health-strip">The health strip</a></li>
+          <li class="sub"><a href="#task-cards">Task Cards</a></li>
+          <li class="sub"><a href="#quick-actions">Quick Actions</a></li>
+          <li class="sub"><a href="#creating-a-cronsole-native-task">Creating a Cronsole-native task</a></li>
+          <li class="sub"><a href="#source-where-a-task-comes-from">Source — where a task comes from</a></li>
+          <li class="sub"><a href="#saved-views">Saved views</a></li>
+          <li class="sub"><a href="#favorites">Favorites</a></li>
+          <li class="sub"><a href="#collections">Collections</a></li>
+          <li class="sub"><a href="#pinned">Pinned</a></li>
+          <li class="sub"><a href="#reordering-the-sidebar">Reordering the sidebar</a></li>
+          <li class="sub"><a href="#calendar">Calendar</a></li>
+          <li class="sub"><a href="#views-search-filters">Views, Search &amp; Filters</a></li>
+          <li><a href="#2-task-details">2. Task Details</a></li>
+          <li class="sub"><a href="#overview">Overview</a></li>
+          <li class="sub"><a href="#run-history">Run History</a></li>
+          <li class="sub"><a href="#exporting-one-task">Exporting one task</a></li>
+          <li class="sub"><a href="#phone-shortcut">Phone shortcut</a></li>
+          <li><a href="#changing-many-tasks-at-once">Changing many tasks at once</a></li>
+          <li class="sub"><a href="#editing-a-task">Editing a task</a></li>
+          <li class="sub"><a href="#removing-a-task-two-very-different-buttons">Removing a task — two very different buttons</a></li>
+          <li class="sub"><a href="#disconnecting-a-claude-scheduled-task">Disconnecting a Claude scheduled task</a></li>
+          <li class="sub"><a href="#changing-a-gemini-trigger-recreate-with-changes-and-duplicate">Changing a Gemini trigger — Recreate with changes, and Duplicate</a></li>
+          <li><a href="#3-task-categorization-organization">3. Task Categorization &amp; Organization</a></li>
+          <li class="sub"><a href="#automatic-initial-categorization">Automatic Initial Categorization</a></li>
+          <li class="sub"><a href="#local-overrides">Local Overrides</a></li>
+          <li class="sub"><a href="#viewing-categories">Viewing Categories</a></li>
+          <li class="sub"><a href="#re-categorizing-a-task-two-ways">Re-categorizing a Task (Two Ways)</a></li>
+          <li><a href="#4-templates">4. Templates</a></li>
+          <li class="sub"><a href="#finding-a-template">Finding a template</a></li>
+          <li class="sub"><a href="#applying-a-template">Applying a template</a></li>
+          <li><a href="#5-tools-health-analytics-backup-and-restore">5. Tools — health, analytics, backup and restore</a></li>
+          <li class="sub"><a href="#mass-actions">Mass actions</a></li>
+          <li class="sub"><a href="#system-diagnostics">System diagnostics</a></li>
+          <li class="sub"><a href="#task-health">Task health</a></li>
+          <li class="sub"><a href="#execution-analytics">Execution analytics</a></li>
+          <li class="sub"><a href="#import-a-task">Import a task</a></li>
+          <li class="sub"><a href="#back-up-scheduled-tasks">Back up scheduled tasks</a></li>
+          <li class="sub"><a href="#restore-tasks-from-a-backup">Restore tasks from a backup</a></li>
+          <li class="sub"><a href="#export-run-history">Export run history</a></li>
+          <li class="sub"><a href="#connect-an-ai-tool">Connect an AI tool</a></li>
+          <li><a href="#6-sources-what-cronsole-can-actually-do">6. Sources — what Cronsole can actually do</a></li>
+          <li class="sub"><a href="#connected">Connected</a></li>
+          <li class="sub"><a href="#available">Available</a></li>
+          <li class="sub"><a href="#quick-links">Quick links</a></li>
+          <li><a href="#7-system-status-connections">7. System Status &amp; Connections</a></li>
+          <li class="sub"><a href="#notifications-and-the-run-outcome-webhook">Notifications and the run-outcome webhook</a></li>
+          <li class="sub"><a href="#setup-recipes">Setup recipes</a></li>
+          <li><a href="#8-in-app-help">8. In-app help</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

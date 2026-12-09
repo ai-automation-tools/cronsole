@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Windows Task Scheduler · Cronsole docs</title>
+  <meta name="description" content="The scheduler your machine already has, reached through the local Cronsole agent." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/windows-task-scheduler.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Windows Task Scheduler · Cronsole docs" />
+  <meta property="og:description" content="The scheduler your machine already has, reached through the local Cronsole agent." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/windows-task-scheduler.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page aria-current="page">Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Sources</p>
+    <h1>Windows Task Scheduler</h1>
+    <p class="lede">The scheduler your machine already has, reached through the local Cronsole agent.</p>
+    <div class="prose">
+<p>Windows has had a scheduler since NT. Cronsole does not replace it — it reads and writes the real
+thing through a small .NET agent running on your machine.</p>
+<p><strong>The tasks are genuine Task Scheduler entries.</strong> They exist without Cronsole, they keep running when
+Cronsole is off, and they run as your Windows user with whatever privileges that account has. Of all the
+sources, this is the one to use for anything that must survive Cronsole being down.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Jobs that run <strong>on this PC, as you</strong>, and must keep running when Cronsole is off.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Anything that needs administrator rights belongs here</strong>, never in a
+<a href="cronsole-native.html">Cronsole-native</a> job. Tick <em>Run with highest privileges</em> (<code>runLevel: highest</code>) on the task. Native jobs run inside Cronsole&#39;s backend, which deliberately has no
+administrator rights; the agent that creates this Windows task is the only elevated part of
+Cronsole.</p>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Run a PowerShell cleanup script every Sunday: clear <code>%TEMP%</code>, empty the Recycle Bin, delete logs older than 30 days</td>
+<td align="left">Runs as you, with your paths, whether or not Cronsole is up.</td>
+</tr>
+<tr>
+<td align="left">Run Windows&#39; own cleanup: <code>cleanmgr /sagerun:1</code>, or <code>Dism /Online /Cleanup-Image /StartComponentCleanup</code></td>
+<td align="left">Needs administrator rights, which a task can run with (<em>Run with highest privileges</em>).</td>
+</tr>
+<tr>
+<td align="left">Start a Docker app at logon with <code>docker compose up -d</code>, and stop it at night with <code>docker compose down</code></td>
+<td align="left">A logon trigger starts it in your session, and the containers keep running after the task ends.</td>
+</tr>
+<tr>
+<td align="left">Start a local dev server or web UI at logon (<code>npm run dev</code>, a Python app) and restart it if it dies</td>
+<td align="left">Only Task Scheduler can start something at logon or boot.</td>
+</tr>
+<tr>
+<td align="left">Run a headless CLI agent session with a prompt: <code>claude -p &quot;Review the open PRs in D:\repos\app and summarize them&quot;</code></td>
+<td align="left">It needs your local repositories, your CLI sign-in and as long as it takes.</td>
+</tr>
+<tr>
+<td align="left"><code>git pull</code> every repository under <code>D:\repos</code> each morning</td>
+<td align="left">Uses your Git credentials and SSH keys.</td>
+</tr>
+<tr>
+<td align="left">Back up a folder nightly with <code>robocopy</code> or <code>rclone</code> to OneDrive, Google Drive or a NAS</td>
+<td align="left">A backup must not depend on Cronsole being up.</td>
+</tr>
+<tr>
+<td align="left">Dump a local database nightly: <code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code></td>
+<td align="left">Runs on the machine the database is on, with your credentials.</td>
+</tr>
+<tr>
+<td align="left">A watchdog every 5 minutes that restarts a service or app that stopped, including Cronsole itself</td>
+<td align="left">Only a scheduler outside Cronsole can bring Cronsole back.</td>
+</tr>
+<tr>
+<td align="left">Kill leftover processes weekly, such as stray <code>python.exe</code> or <code>node.exe</code></td>
+<td align="left">Sees and stops your own processes.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Your PC, as your Windows user, reached through the local Cronsole agent.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">It is Windows&#39; own scheduler. Cronsole only reads and writes the entries.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Install the agent and run it <strong>elevated</strong>, then pick which folders to track. See <a href="#connecting">Connecting</a>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Cron is converted to a native trigger, and some expressions cannot be held exactly; Cronsole warns (<a href="#schedules-and-where-they-get-lossy">Schedules</a>). Logon, boot and event triggers are kept. <em>No schedule</em> makes a task on demand.</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">✅</td>
+<td align="left">Tracked folders: new tasks, changed schedules, enabled state, last result. Adopting a new folder is a separate step.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">✅</td>
+<td align="left">Signed per session (HMAC). Success means the agent started the task, not that the job worked.</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">✅</td>
+<td align="left">A real Task Scheduler entry, in <code>\Cronsole</code> by default. The action is <code>{executable, args[]}</code>, with no shell unless you name one.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">✅</td>
+<td align="left">The task&#39;s own enabled flag on the machine.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">✅</td>
+<td align="left">Rewrites the trigger.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Changes the action.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">✅</td>
+<td align="left">Removes the real task after writing a pre-delete archive. <em>Remove from Cronsole</em> stops tracking it and leaves it running.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Task Scheduler&#39;s own event log, grouped into runs, with exit codes. The job&#39;s output is not captured, and the log is switched off on some machines (<a href="#reading-run-history">Reading run history</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">✅</td>
+<td align="left">From each task&#39;s last result, plus whether the agent is connected.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">—</td>
+<td align="left">Cronsole stores none. The task uses your account&#39;s own logins.</td>
+</tr>
+<tr>
+<td align="left"><strong>Export and restore</strong></td>
+<td align="center">✅</td>
+<td align="left">Task Scheduler XML (exact) or a portable template. Restore previews before it writes.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">✅</td>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=windows">Gallery: Windows templates</a>.</td>
+</tr>
+</tbody></table></div>
+<p>Every verb needs the agent online: it is the only thing that can touch Task Scheduler.</p>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Work that should run while this PC is off or asleep</td>
+<td align="left">A cloud source: <a href="claude-code.html">Claude Code Scheduled Tasks</a>, <a href="gemini-triggers.html">Gemini API Triggers</a> or <a href="github-actions.html">GitHub Actions</a>.</td>
+</tr>
+<tr>
+<td align="left">A URL ping or health check whose output you want to read in Cronsole</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a>. A Windows run gives you an exit code, not the job&#39;s output.</td>
+</tr>
+<tr>
+<td align="left">A backend on macOS or Linux</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a> for now. A POSIX agent is on the <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md">roadmap</a>.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<p>There is nothing to paste. Windows connects when the agent dials in, which is why its card on
+<em>Available</em> has an explanation and no <strong>Connect</strong> button — nothing you could type would connect it.</p>
+<ol>
+<li>Install and register the agent — <a href="agent-setup.html"><strong>Windows Agent Setup Guide</strong></a>.</li>
+<li>Start it. It opens the WebSocket to the backend; the server never connects in.</li>
+<li>The Sources tab flips to <strong>Connected</strong> within a few seconds.</li>
+</ol>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Run the agent elevated.</strong> Started from an ordinary shell it cannot enumerate the ACL-protected
+folders — <code>\Microsoft\Windows\UpdateOrchestrator\</code>, <code>\TPM\</code>, <code>\Pluton\</code>, <code>\WindowsUpdate\</code> and a
+dozen more. On a real machine that is around 86 of 371 tasks, invisible with nothing erroring.
+Cronsole will not retire tasks it cannot see, so nothing breaks — but you are looking at a smaller
+machine than you have. <code>\Cronsole-Stack\CronsoleAgentKeeper</code> starts it at <code>RunLevel: Highest</code>;
+it is the only part of Cronsole that runs elevated.</p>
+</div>
+<hr>
+<h2 id="getting-your-tasks-in" tabindex="-1">Getting your tasks in</h2>
+<p>Windows is the one source with a discovery step, because a machine has hundreds of tasks and almost
+none of them are yours.</p>
+<p><strong>Dashboard → Add tasks from this machine.</strong> The agent enumerates every folder it can see and you
+pick which to track. A folder is the unit — pick <code>\AI-Maintenance\</code> and you get everything in it,
+now and later.</p>
+<p><strong>Sync afterwards</strong> refreshes what you already track. It creates rows for new tasks inside tracked
+folders, and it will not adopt a folder you never picked. Those are two different requests on
+purpose: naming a folder is the gesture that starts tracking it, and a routine refresh that quietly
+adopted new folders would undo a deliberate removal.</p>
+<hr>
+<h2 id="schedules-and-where-they-get-lossy" tabindex="-1">Schedules, and where they get lossy</h2>
+<p>Cronsole stores every schedule as <strong>5-field cron in UTC</strong>. Windows triggers are richer than cron in
+some places and poorer in others, so the conversion is where surprises live.</p>
+<ul>
+<li><strong>A cron Windows cannot express natively is replaced with an hourly trigger</strong> and Cronsole says so
+in a warning. It only ever runs <em>more</em> often than you asked — never less — but read the warning
+rather than the confidence score.</li>
+<li><strong>Monthly converts exactly</strong> <em>(since 2026-09-08)</em>. <code>0 9 1 * *</code> and a list or range of days
+(<code>0 9 1,15 * *</code>) build a real Windows monthly trigger; before this they hit the fallback above,
+which is ~8,760 runs a year for a schedule asking for 12. A day past the 28th converts too and
+warns that it skips the shorter months — the same as cron, which does not shorten February.</li>
+<li><strong>Two monthly shapes are refused rather than approximated.</strong> A <em>specific month</em> (<code>0 4 1 1 *</code>,
+once a year) still hits the hourly fallback: a Windows trigger can restrict its months but
+Cronsole&#39;s cron contract has nowhere to keep that, so it is not claimed. And a monthly time whose
+UTC form lands on a <strong>different local calendar date</strong> on this machine is rejected at create time
+with that reason — a Windows monthly trigger names a fixed day of the month, and shifting it
+across midnight would mean the 31st in January and the 28th in March. Pick a time that stays on
+the same local date.</li>
+<li><strong>Across a daylight-saving change a Windows task keeps its local clock time.</strong> A Cronsole-native
+task shifts by an hour, because Cronsole runs the stored UTC expression directly. Same cron, two
+behaviours, and the difference is real.</li>
+<li>Clock times in the app follow <strong>Settings → Behavior → Schedule timezone</strong>. Each cron field prints
+the stored UTC beside it, so you can always see both.</li>
+</ul>
+<hr>
+<h2 id="reading-run-history" tabindex="-1">Reading run history</h2>
+<p>Two lists, never summed:</p>
+<p><strong>Runs Cronsole performed</strong> — your <em>Run now</em> clicks. A Windows task firing on its own schedule writes
+nothing here, by design: this log means &quot;Cronsole did this&quot;.</p>
+<p><strong>Runs on the platform</strong> — read live from the machine&#39;s own event log, including every scheduled run
+Cronsole never triggered. Click one for its events and the action&#39;s exit code.</p>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>Task history is a machine-wide switch and it is off by default on some installs.</strong> A disabled log
+returns zero events — identical on screen to a task that has never run. Cronsole reports the
+difference as a third state rather than collapsing them, and says plainly that turning it on is
+<strong>not retroactive</strong>: the run you came to read is gone. Enable it in Task Scheduler → <em>Enable All
+Tasks History</em>.</p>
+</div>
+<p>A truncated oldest run is normal — the log is a ring buffer, so its opening event ages out. Cronsole
+groups those leftovers as <strong>one</strong> partial run rather than inventing three.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>A folder is a category.</strong> A task at <code>\Monitoring\Logs\Rotate</code> lands in <code>Monitoring</code>. Re-label the
+category in Cronsole and it stays re-labelled, but <strong>nothing moves on the machine</strong> — the two have
+then deliberately forked.</li>
+<li><strong>Renaming is a Cronsole label, not a rename on disk.</strong> The real name is the last path segment, and
+that path is how every command addresses the task. Once the two differ, the task modal keeps
+showing the real path underneath.</li>
+<li><strong>&quot;It ran successfully&quot; from a manual run means &quot;the agent accepted the start&quot;.</strong> Whether the work
+<em>worked</em> is in <code>lastTaskResult</code> and the platform run history, not in that toast. The task&#39;s
+<strong>Task health</strong> panel reads <code>lastTaskResult</code>, so use it, not <em>Runs Cronsole performed</em>, to answer
+<em>did it actually work?</em></li>
+<li><strong>Cronsole creates a folder only when you ask for one.</strong> Two carve-outs exist — restore&#39;s
+<code>createFolders</code> and create&#39;s <code>createFolder</code> — both off by default, both signed, both naming every
+folder they made. In the dashboard the opt-in is the <strong>New folder…</strong> row at the top of the
+<em>Task Scheduler folder</em> box on <strong>New Task</strong> and on <strong>Apply Template</strong>; type a path and Cronsole
+makes the chain as it creates the task. It will not remove them again — only its own <code>\Cronsole</code>
+is pruned when empty — and a folder the elevated agent creates carries an administrator ACE, so
+<em>you</em> will need admin rights to delete it. A folder you create in Task Scheduler yourself appears
+in the picker with no opt-in. <code>\Microsoft\</code> is refused outright, in the backend and independently
+in the agent — a name collision there would silently overwrite a real system task. The same goes
+for editing or deleting a task that already lives there; you can still run it and switch it on
+or off.</li>
+<li><strong>Windows&#39; own tasks are hidden by default.</strong> There are usually a few hundred under <code>\Microsoft\</code>,
+roughly 3:1 against yours. Every count that hides them says so.</li>
+<li><strong>Untracking is not deleting.</strong> <em>Remove from Cronsole</em> takes the row off your dashboard and writes
+an exclusion so the next sync does not bring it back. The task keeps running. <strong>Delete from
+Windows</strong> is the irreversible one and it is styled red.</li>
+<li><strong>Exported XML is UTF-16 LE with a BOM, always.</strong> That is what Task Scheduler accepts; it is not a
+quirk you should normalize away.</li>
+<li><strong>Bulk export reads the machine, not your tracked subset.</strong> <code>\Microsoft\</code> is excluded by default and
+<strong>counted out loud</strong>, so you can see what was left behind.</li>
+</ul>
+<hr>
+<h2 id="when-something-looks-wrong" tabindex="-1">When something looks wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Dozens of tasks flip to MISSING in one sync, agent healthy</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#74-dozens-of-windows-tasks-go-missing-in-one-sync-and-the-agent-is-healthy">#74 — the agent is unelevated</a></td>
+</tr>
+<tr>
+<td align="left">Run history shows more runs than happened, or no exit code</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#85-one-windows-task-shows-three-runs-that-never-happened-all-of-them-undated">#85 — ring buffer and localized messages</a></td>
+</tr>
+<tr>
+<td align="left">&quot;Agent connected but not responding&quot; over an agent that answers instantly</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#62-windows-reports-not-responding-15-seconds-after-every-successful-request">#62 — the timeout that never cancelled</a></td>
+</tr>
+<tr>
+<td align="left">Sidebar says online and synced while every request times out</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#40-the-sidebar-says-windows-is-online-and-synced-just-now-while-every-agent-request-times-out">#40 — a cached verdict</a></td>
+</tr>
+</tbody></table></div>
+<p>Before debugging your own setup, run <strong><code>/doctor</code></strong> or open <strong>Tools → System diagnostics</strong>. Three of
+the four agent-health incidents in this repo&#39;s history were the <em>readout</em> lying rather than the agent
+failing.</p>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=windows"><strong>Gallery: Windows templates</strong></a></td>
+<td align="left">The public catalog, already filtered to this source.</td>
+</tr>
+<tr>
+<td align="left"><strong>In the app</strong></td>
+<td align="left"><strong>Templates</strong> tab, then <strong>Apply</strong> and pick <em>Windows</em> as the target. The agent must be online.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"><strong>Task Scheduler (Microsoft Learn)</strong></a></td>
+<td align="left">How Task Scheduler works: tasks, folders, security contexts.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://learn.microsoft.com/en-us/windows/win32/taskschd/task-triggers"><strong>Task triggers</strong></a></td>
+<td align="left">Every trigger type Windows has, several of which cron cannot express.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks"><strong><code>schtasks</code> reference</strong></a></td>
+<td align="left">The command-line tool, for checking a task without Cronsole.</td>
+</tr>
+<tr>
+<td align="left"><a href="agent-setup.html"><strong>Windows Agent Setup Guide</strong></a></td>
+<td align="left">Installing the agent this source depends on.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="sources.html"><span>Previous</span>Sources overview</a><a class="next" href="cronsole-native.html"><span>Next</span>Cronsole native jobs</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#getting-your-tasks-in">Getting your tasks in</a></li>
+          <li><a href="#schedules-and-where-they-get-lossy">Schedules, and where they get lossy</a></li>
+          <li><a href="#reading-run-history">Reading run history</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#when-something-looks-wrong">When something looks wrong</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

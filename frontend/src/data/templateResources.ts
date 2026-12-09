@@ -29,7 +29,7 @@ export const TEMPLATE_RESOURCES: ResourceSection[] = [
       },
       {
         label: 'UI User Guide',
-        url: `${REPO}/docs/user-guides/guides/UI_User_Guide.md`,
+        url: `https://cronsole.ai-automation-tools.dev/docs/ui-guide.html`,
         description: 'Using the dashboard, templates, and platforms tabs.'
       },
       {
@@ -76,7 +76,7 @@ export const TEMPLATE_RESOURCES: ResourceSection[] = [
       },
       {
         label: 'Remote Access Guide',
-        url: `${REPO}/docs/user-guides/guides/Remote_Access_Guide.md`,
+        url: `https://cronsole.ai-automation-tools.dev/docs/remote-access.html`,
         description: 'Reach your local Cronsole from a phone or laptop via `tailscale serve`.'
       }
     ]

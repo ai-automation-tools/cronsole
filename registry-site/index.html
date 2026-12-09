@@ -611,6 +611,7 @@
       </div>
       <div class="nav-links" id="navlinks">
         <span class="nav-link" data-nav="#/">Home</span>
+        <a class="nav-link" href="docs/">Docs</a>
         <a class="nav-link" href="https://cronsole-demo.ai-automation-tools.dev/" target="_blank" rel="noopener">Demo</a>
         <span class="nav-link" data-nav="#/browse">Templates</span>
         <span class="nav-link" data-nav="#/collections">Collections</span>
@@ -735,6 +736,7 @@
       appRepo: "https://github.com/ai-automation-tools/cronsole",
       demo: "https://cronsole-demo.ai-automation-tools.dev/",
       quickStart: "https://github.com/ai-automation-tools/cronsole#-quick-start",
+      siteDocs: "https://cronsole.ai-automation-tools.dev/docs/",
       docs: "https://github.com/ai-automation-tools/cronsole/blob/main/docs/README.md",
       features: "https://github.com/ai-automation-tools/cronsole/blob/main/docs/FEATURES.md",
       changelog: "https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md",
@@ -1160,13 +1162,14 @@
           '<h2 style="margin-top:8px">Built in the open</h2>' +
           '<p>The app, the live demo, the registry that feeds it, and the docs.</p></div></div>' +
           '<div class="coll-grid">' +
+            repoCard("Docs", "User guides", "Set up the agent, use the dashboard, connect each source, and drive Cronsole from an assistant over MCP.", LINKS.siteDocs, "cronsole.ai-automation-tools.dev/docs") +
             repoCard("Try it", "Live demo", "The Cronsole dashboard in your browser — click around before you install anything.", LINKS.demo, "cronsole-demo.ai-automation-tools.dev") +
             repoCard("App · Source", "Cronsole app", "React dashboard, Node/Postgres backend, the .NET Windows agent, and the MCP server. Apache-2.0.", LINKS.appRepo, "github.com/ai-automation-tools/cronsole") +
             repoCard("Data · Registry", "Template registry", "The public, versioned catalog — index.json plus one file per template, content-addressed with sha256. Propose new templates here.", LINKS.registryRepo, "github.com/ai-automation-tools/cronsole/registry") +
             repoCard("Feedback", "Request a template", "Missing an automation you\'d use? Open an issue and describe it — the catalog grows from real requests.", LINKS.registryIssues, "Open an issue") +
           '</div>' +
           '<p class="mono" style="color:var(--ink-3);font-size:12px;margin-top:16px;line-height:2">' +
-            '<a href="' + LINKS.docs + '" target="_blank" rel="noopener">Documentation</a> · ' +
+            '<a href="' + LINKS.siteDocs + '">Documentation</a> · ' +
             '<a href="' + LINKS.features + '" target="_blank" rel="noopener">Features</a> · ' +
             '<a href="' + LINKS.quickStart + '" target="_blank" rel="noopener">Quick start</a> · ' +
             '<a href="' + LINKS.changelog + '" target="_blank" rel="noopener">Changelog</a> · ' +

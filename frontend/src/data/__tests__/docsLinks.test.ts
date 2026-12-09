@@ -5,27 +5,24 @@
 // It buys something beyond conformity: a doc that has been **deleted or moved**
 // fails the import, so existence is checked by the module graph and only the
 // anchors need asserting.
-import uiUserGuide from '../../../../docs/user-guides/guides/UI_User_Guide.md?raw';
-import agentSetupGuide from '../../../../docs/user-guides/guides/Agent_Setup_Guide.md?raw';
 import templatesDoc from '../../../../docs/reports/templates/Templates.md?raw';
 import troubleshooting from '../../../../docs/troubleshooting/README.md?raw';
 import adrPerJobSecrets from '../../../../docs/adr/0003-per-job-secrets.md?raw';
 import adrNativeRunPolicy from '../../../../docs/adr/0004-native-run-policy.md?raw';
-import remoteAccessGuide from '../../../../docs/user-guides/guides/Remote_Access_Guide.md?raw';
-import phoneShortcutsGuide from '../../../../docs/user-guides/guides/Phone_Shortcuts_Guide.md?raw';
 import addingASource from '../../../../docs/contributing/Adding_A_Source.md?raw';
-import sourceDocsIndexDoc from '../../../../docs/user-guides/sources/README.md?raw';
-import sourceWindows from '../../../../docs/user-guides/sources/Windows_Task_Scheduler.md?raw';
-import sourceNative from '../../../../docs/user-guides/sources/Cronsole_Native.md?raw';
-import sourceClaude from '../../../../docs/user-guides/sources/Claude_Code_Routines.md?raw';
-import sourceGemini from '../../../../docs/user-guides/sources/Gemini_API_Triggers.md?raw';
-import sourceGitHub from '../../../../docs/user-guides/sources/GitHub_Actions.md?raw';
-import sourceVercel from '../../../../docs/user-guides/sources/Vercel_Cron.md?raw';
-import sourceN8n from '../../../../docs/user-guides/sources/n8n.md?raw';
 import trustPage from '../../../../docs/TRUST.md?raw';
 
+// The user guides are HTML pages on the docs site (`registry-site/docs/`). Globbed
+// so a deleted or renamed page drops out of the map and the link fails with
+// "not imported", rather than the test passing over a page that is gone.
+const sitePages = import.meta.glob('../../../../registry-site/docs/*.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+}) as Record<string, string>;
+
 import { describe, it, expect } from 'vitest';
-import { DOCS_BASE, addingASourceDoc, sourceDoc, sourcesGuide } from '../docs';
+import { DOCS_BASE, SITE_DOCS, addingASourceDoc, sourceDoc, sourcesGuide } from '../docs';
 import { helpTopics } from '../help';
 import { GETTING_STARTED_STEPS, HELP_GUIDES } from '../onboarding';
 
@@ -48,25 +45,13 @@ import { GETTING_STARTED_STEPS, HELP_GUIDES } from '../onboarding';
  * the one link nobody remembered to wire up is exactly the one that rots.
  */
 
-/** The docs the app deep-links into, keyed by the repo-relative path in the URL. */
+/** The repo docs the app deep-links into, keyed by the repo-relative path in the URL. */
 const DOC_SOURCES: Record<string, string> = {
-  'docs/user-guides/guides/UI_User_Guide.md': uiUserGuide,
-  'docs/user-guides/guides/Agent_Setup_Guide.md': agentSetupGuide,
   'docs/reports/templates/Templates.md': templatesDoc,
   'docs/troubleshooting/README.md': troubleshooting,
   'docs/adr/0003-per-job-secrets.md': adrPerJobSecrets,
   'docs/adr/0004-native-run-policy.md': adrNativeRunPolicy,
-  'docs/user-guides/guides/Remote_Access_Guide.md': remoteAccessGuide,
-  'docs/user-guides/guides/Phone_Shortcuts_Guide.md': phoneShortcutsGuide,
   'docs/contributing/Adding_A_Source.md': addingASource,
-  'docs/user-guides/sources/README.md': sourceDocsIndexDoc,
-  'docs/user-guides/sources/Windows_Task_Scheduler.md': sourceWindows,
-  'docs/user-guides/sources/Cronsole_Native.md': sourceNative,
-  'docs/user-guides/sources/Claude_Code_Routines.md': sourceClaude,
-  'docs/user-guides/sources/Gemini_API_Triggers.md': sourceGemini,
-  'docs/user-guides/sources/GitHub_Actions.md': sourceGitHub,
-  'docs/user-guides/sources/Vercel_Cron.md': sourceVercel,
-  'docs/user-guides/sources/n8n.md': sourceN8n,
   'docs/TRUST.md': trustPage
 };
 
@@ -118,6 +103,13 @@ const anchorsIn = (markdown: string): string[] =>
     .filter((m): m is RegExpExecArray => m !== null)
     .map(m => slug(m[1]));
 
+/** The page for a docs-site URL (`…/docs/<page>.html`), and the heading ids it really has. */
+const sitePage = (page: string): string | undefined =>
+  Object.entries(sitePages).find(([path]) => path.endsWith(`/registry-site/docs/${page}.html`))?.[1];
+
+/** Every heading id on a docs page: the anchors a link may use. */
+const idsIn = (html: string): string[] => [...html.matchAll(/<h[1-6][^>]*\sid="([^"]+)"/g)].map(m => m[1]);
+
 /** Every link the app can send a user to, with where it came from. */
 const links: { from: string; label: string; url: string }[] = [
   ...helpTopics().flatMap(topic => [
@@ -156,6 +148,16 @@ describe('in-app documentation links', () => {
 
   it.each(links)('$from → $label', ({ url }) => {
     expect(url).toMatch(/^https:\/\//);
+
+    if (url.startsWith(`${SITE_DOCS}/`)) {
+      const [page, anchor] = url.slice(SITE_DOCS.length + 1).split('#');
+      const html = sitePage(page.replace(/\.html$/, ''));
+      expect(html, `${page} is linked from the app but is not a page in registry-site/docs/`).toBeDefined();
+      if (anchor) {
+        expect(idsIn(html!), `${page} has no heading whose id is #${anchor}`).toContain(anchor);
+      }
+      return;
+    }
 
     if (!url.startsWith(DOCS_BASE)) return; // external reference — not ours to resolve
 
@@ -213,7 +215,7 @@ describe('per-source guides', () => {
   it.each(DOCUMENTED_SOURCES)('%s has a guide', platform => {
     const url = sourceDoc(platform);
     expect(url, `${platform} has no per-source guide`).toBeTruthy();
-    expect(DOC_SOURCES[url!.slice(DOCS_BASE.length + 1)]).toBeDefined();
+    expect(sitePage(url!.slice(SITE_DOCS.length + 1).replace(/\.html$/, ''))).toBeDefined();
   });
 
   it('returns null for a platform with no connector, rather than a dead link', () => {
@@ -226,16 +228,17 @@ describe('per-source guides', () => {
   it('is linked from the index, so the set is reachable as a set', () => {
     // The sources overview is the only place all seven are listed together; a document
     // nothing links to is an orphan however good it is.
-    for (const file of [
-      'Windows_Task_Scheduler.md',
-      'Cronsole_Native.md',
-      'Claude_Code_Routines.md',
-      'Gemini_API_Triggers.md',
-      'GitHub_Actions.md',
-      'Vercel_Cron.md',
-      'n8n.md'
+    const overview = sitePage('sources')!;
+    for (const page of [
+      'windows-task-scheduler',
+      'cronsole-native',
+      'claude-code',
+      'gemini-triggers',
+      'github-actions',
+      'vercel-cron',
+      'n8n'
     ]) {
-      expect(sourceDocsIndexDoc, `sources/README.md does not link to ${file}`).toContain(`(${file})`);
+      expect(overview, `sources.html does not link to ${page}`).toContain(`href="${page}.html`);
     }
   });
 });

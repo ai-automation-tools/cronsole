@@ -12,6 +12,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+- **The stack's own tasks no longer catch up missed runs** (2026-12-08). `Register-CronsoleStack.ps1` and
+  `Register-RebuildTask.ps1` drop `-StartWhenAvailable`: their repeating triggers fire again within
+  minutes anyway, and catch-up after downtime only adds to the burst of missed runs at wake.
+
 - **The template gallery lists the Agent Skills catalog** (2026-12-07, report fix). `https://agent-skills.ai-automation-tools.dev/registry/` publishes one template, `agent-skills-update`, and its pack, which *Front door drift* found unlisted from 2026-12-03 (issue #507). It is now a seventh `EXTERNAL_SOURCES` entry, import-only like the others.
 
 - **Diagrams re-read against current code** (2026-12-05, org upkeep). `AgentService.cs` (event handlers now wrapped in `Safe`), `NativeTaskExecutor.ts`, `bundled.ts`, the gallery and the registry changed since the pin. Line ranges moved on the Windows tasks, catalog and gallery nodes, and the template-catalogs card notes that the gallery now lists six external catalogs. Both rebuilt with `--pin-head`.

@@ -90,7 +90,7 @@ $agentPrincipal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERN
     -LogonType Interactive -RunLevel Highest
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) `
-    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 # --- \Cronsole-Stack\CronsoleStack: recurring self-heal via the no-flash shim ---------
 # Argument: "run-hidden.vbs" "cronsole.ps1" up  (the shim launches PowerShell hidden).

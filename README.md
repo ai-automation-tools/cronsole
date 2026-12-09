@@ -58,18 +58,18 @@ platform it already runs on.
 
 ## 🔌 What it connects to
 
-Each source links to its own guide: how to connect it, what Cronsole can do there, and what catches people out. [**Sources**](docs/user-guides/sources/README.md) compares all of them in one table.
+Each source links to its own guide: how to connect it, what Cronsole can do there, and what catches people out. [**Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) compares all of them in one table.
 
 | Source | How it connects | Status |
 |:---|:---|:---|
-| [**⚡ Cronsole-native**](docs/user-guides/sources/Cronsole_Native.md) | Four kinds of job that Cronsole schedules and runs itself, with no OS task involved: **HTTP** calls, an **existing program**, a **script you write in Cronsole**, and **checks** that assert something is true. Each can retry a failed run, run for up to 24 hours, catch up after downtime, start when another task finishes, and post to Discord, Slack or ntfy. | ✅ Functional |
-| [**🪟 Windows Task Scheduler**](docs/user-guides/sources/Windows_Task_Scheduler.md) | A lightweight local agent on your machine — outbound-only, never accepts incoming connections. | ✅ Functional |
-| [**🤖 Claude Code Scheduled Tasks**](docs/user-guides/sources/Claude_Code_Routines.md) | Natural-language scheduled tasks (formerly routines) through the Anthropic API. With a readable Claude Code session Cronsole lists, creates, reschedules, pauses and fires them; without one it can fire the ones you declared. **Deleting always happens in claude.ai** — no API exposes it. | 🧪 Experimental |
-| [**✨ Gemini API Triggers**](docs/user-guides/sources/Gemini_API_Triggers.md) | Scheduled prompts on Google's managed agents. One API key, and Cronsole can run, pause, create and delete them, and read how their runs actually went. A trigger's schedule and prompt are fixed once it exists, so changing either means **Recreate with changes**. | 🧪 Experimental |
-| [**🔀 n8n**](docs/user-guides/sources/n8n.md) | Workflows on your own n8n instance, through its API key: every one with a Schedule Trigger, and by default the ones started some other way too. Cronsole reads real run outcomes and each run's steps, and can **Run now** through n8n's MCP server. You state the instance's time zone, because its API does not. | ✅ Functional |
-| [**🐙 GitHub Actions**](docs/user-guides/sources/GitHub_Actions.md) | Scheduled workflows in the repositories you watch, read through a PAT. **Read-only by design** — Cronsole shows their crons and real run outcomes, and changes nothing. | 👁️ Observer |
-| [**▲ Vercel Cron**](docs/user-guides/sources/Vercel_Cron.md) | Cron jobs declared by the projects you watch. **Read-only by design**, and Vercel publishes no run history, so their health stays honestly unknown. | 👁️ Observer |
-| [**💬 ChatGPT · Grok · Jules · Open Claw · Hermes**](docs/user-guides/sources/README.md#-quick-links--schedulers-with-no-connector) | Quick links straight to their native scheduling screens — none of them exposes a public scheduled-task API to build on. Add your own, too. | 🔗 Quick links |
+| [**⚡ Cronsole-native**](https://cronsole.ai-automation-tools.dev/docs/cronsole-native.html) | Four kinds of job that Cronsole schedules and runs itself, with no OS task involved: **HTTP** calls, an **existing program**, a **script you write in Cronsole**, and **checks** that assert something is true. Each can retry a failed run, run for up to 24 hours, catch up after downtime, start when another task finishes, and post to Discord, Slack or ntfy. | ✅ Functional |
+| [**🪟 Windows Task Scheduler**](https://cronsole.ai-automation-tools.dev/docs/windows-task-scheduler.html) | A lightweight local agent on your machine — outbound-only, never accepts incoming connections. | ✅ Functional |
+| [**🤖 Claude Code Scheduled Tasks**](https://cronsole.ai-automation-tools.dev/docs/claude-code.html) | Natural-language scheduled tasks (formerly routines) through the Anthropic API. With a readable Claude Code session Cronsole lists, creates, reschedules, pauses and fires them; without one it can fire the ones you declared. **Deleting always happens in claude.ai** — no API exposes it. | 🧪 Experimental |
+| [**✨ Gemini API Triggers**](https://cronsole.ai-automation-tools.dev/docs/gemini-triggers.html) | Scheduled prompts on Google's managed agents. One API key, and Cronsole can run, pause, create and delete them, and read how their runs actually went. A trigger's schedule and prompt are fixed once it exists, so changing either means **Recreate with changes**. | 🧪 Experimental |
+| [**🔀 n8n**](https://cronsole.ai-automation-tools.dev/docs/n8n.html) | Workflows on your own n8n instance, through its API key: every one with a Schedule Trigger, and by default the ones started some other way too. Cronsole reads real run outcomes and each run's steps, and can **Run now** through n8n's MCP server. You state the instance's time zone, because its API does not. | ✅ Functional |
+| [**🐙 GitHub Actions**](https://cronsole.ai-automation-tools.dev/docs/github-actions.html) | Scheduled workflows in the repositories you watch, read through a PAT. **Read-only by design** — Cronsole shows their crons and real run outcomes, and changes nothing. | 👁️ Observer |
+| [**▲ Vercel Cron**](https://cronsole.ai-automation-tools.dev/docs/vercel-cron.html) | Cron jobs declared by the projects you watch. **Read-only by design**, and Vercel publishes no run history, so their health stays honestly unknown. | 👁️ Observer |
+| [**💬 ChatGPT · Grok · Jules · Open Claw · Hermes**](https://cronsole.ai-automation-tools.dev/docs/sources.html#quick-links-schedulers-with-no-connector) | Quick links straight to their native scheduling screens — none of them exposes a public scheduled-task API to build on. Add your own, too. | 🔗 Quick links |
 
 ## 🎨 Screenshots
 
@@ -154,8 +154,8 @@ Full documentation lives in **[`docs/`](docs/README.md)**. The main sections:
 | [**🔒 Privacy**](docs/PRIVACY.md) | Every outbound connection Cronsole can make — and how to verify that a default install makes none. |
 | [**⬇️ Installation**](docs/install/README.md) | Install Cronsole on Windows or macOS, or clone the repo. |
 | [**⚙️ Setup & Configuration**](docs/setup/README.md) | Environment variables, Docker vs. manual, agent pairing. |
-| [**🖥️ User Guides**](docs/user-guides/README.md) | Day-to-day guides for using Cronsole once it's running. |
-| [**🔌 Sources**](docs/user-guides/sources/README.md) | Every source in one table, with a guide for each: connecting it, what Cronsole can do there, and the traps. |
+| [**🖥️ User Guides**](https://cronsole.ai-automation-tools.dev/docs/) | Day-to-day guides for using Cronsole once it's running. |
+| [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) | Every source in one table, with a guide for each: connecting it, what Cronsole can do there, and the traps. |
 | [**💬 Prompt Library**](prompts/README.md) | Copy-paste prompts for driving Cronsole in plain English — scheduled scripts, headless coding-agent runs, HTTP jobs, audits. |
 | [**🧯 Troubleshooting**](docs/troubleshooting/README.md) | Symptom → cause → fix for problems we've actually hit. |
 | [**🧪 Testing**](docs/testing/README.md) | What to test and how to run it — functional, integration, regression, and UAT, plus step-by-step manual runbooks. |
@@ -168,15 +168,15 @@ And the key guides, one click away:
 | [**📦 Clone the Repo**](docs/install/guides/Clone_Repo_Guide.md) | The first step for every install path, plus common prerequisites. |
 | [**🪟 Windows Install**](docs/install/guides/Windows_Install_Guide.md) | The full experience — stack, agent, and auto-start at logon. |
 | [**🍎 macOS Install**](docs/install/guides/macOS_Install_Guide.md) | Dashboard + backend on macOS (no Windows agent yet). |
-| [**🖥️ UI User Guide**](docs/user-guides/guides/UI_User_Guide.md) | Navigating the dashboard, categorizing tasks, applying templates. |
-| [**🤖 Windows Agent Setup**](docs/user-guides/guides/Agent_Setup_Guide.md) | Installing, verifying, and troubleshooting the local agent. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | Navigating the dashboard, categorizing tasks, applying templates. |
+| [**🤖 Windows Agent Setup**](https://cronsole.ai-automation-tools.dev/docs/agent-setup.html) | Installing, verifying, and troubleshooting the local agent. |
 | [**🔌 MCP Server Setup**](docs/mcp-server.md) | The install line for each client, its environment, and every tool. |
-| [**🧩 MCP Server**](docs/user-guides/guides/MCP_Server_Guide.md) | Wiring Cronsole into Claude / Codex / Cursor to manage tasks in natural language. |
-| [**🌐 Remote Access**](docs/user-guides/guides/Remote_Access_Guide.md) <sub>· optional</sub> | Reaching your own instance from your phone — one HTTPS origin behind Tailscale or a Cloudflare Tunnel, with nothing on the public internet. |
-| [**📱 Phone Shortcuts**](docs/user-guides/guides/Phone_Shortcuts_Guide.md) <sub>· optional</sub> | A home-screen icon that runs one task — with a token that can do nothing else. |
+| [**🧩 MCP Server**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) | Wiring Cronsole into Claude / Codex / Cursor to manage tasks in natural language. |
+| [**🌐 Remote Access**](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) <sub>· optional</sub> | Reaching your own instance from your phone — one HTTPS origin behind Tailscale or a Cloudflare Tunnel, with nothing on the public internet. |
+| [**📱 Phone Shortcuts**](https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html) <sub>· optional</sub> | A home-screen icon that runs one task — with a token that can do nothing else. |
 | [**🍳 Ready-made recipes**](https://github.com/ai-automation-tools/ai-automation-recipes) | Scheduled Claude Code automations (stories, digests, images, audio) packaged as Cronsole templates, with [live samples](https://ai-automation-recipes-demo.ai-automation-tools.dev) of what they make. |
 | [**💬 Prompts to start with**](prompts/mcp-server/README.md) | What to actually say once the MCP server is connected, grouped by what you're trying to do. |
-| [**💾 Backup & Restore**](docs/user-guides/guides/Backup_Restore_Guide.md) | Backing up the database, scheduling it as a Cronsole job, and testing the restore — which is the part that makes it real. |
+| [**💾 Backup & Restore**](https://cronsole.ai-automation-tools.dev/docs/backup-restore.html) | Backing up the database, scheduling it as a Cronsole job, and testing the restore — which is the part that makes it real. |
 | [**🔥 Smoke Test**](docs/testing/manual-testing/runbooks/Smoke_Test.md) | Verifying your stack is actually alive and the agent is talking — in about 10 minutes. |
 
 ## 🗂️ What's in the repo
@@ -195,7 +195,7 @@ And the key guides, one click away:
 | [**🔧 scripts/**](scripts/README.md) | The `cronsole` stack control script, the logon auto-start tasks and the CI checks. |
 | [**🖼️ images/**](images/README.md) | Logos, icons and the screenshots above. |
 
-`proxy/` holds one Caddyfile for the opt-in [remote access](docs/user-guides/guides/Remote_Access_Guide.md) proxy; nothing runs from it by default.
+`proxy/` holds one Caddyfile for the opt-in [remote access](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) proxy; nothing runs from it by default.
 
 ## 🧠 The Cronsole Skill
 
@@ -228,7 +228,7 @@ The same setup script links them.
 
 > [!NOTE]
 > **Skill vs. MCP server** — easy to conflate. The [**skill**](skills/README.md) teaches an
-> agent to *work on* Cronsole's codebase. The [**MCP server**](docs/user-guides/guides/MCP_Server_Guide.md)
+> agent to *work on* Cronsole's codebase. The [**MCP server**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html)
 > lets an agent *use* a running Cronsole — list, run, and create tasks in natural language.
 
 ## 🤝 Contributing

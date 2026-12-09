@@ -73,17 +73,18 @@ import { executionHost, type ExecutionHost } from './runtimeContext.js';
  * can resolve every one back to a real file and a real heading, which it does for
  * any repo-doc path written as a literal in tracked source.
  *
- * Repo-relative, with the GitHub slug after `#`. The frontend prepends
- * `DOCS_BASE`; the backend never builds an absolute URL, so the deploy branch and
+ * Repo-relative, with the GitHub slug after `#`, or an absolute docs-site URL for
+ * a user guide. The frontend prepends `DOCS_BASE` to the first kind only; the backend never builds
+ * a *repo* URL, so the deploy branch and
  * repo name stay defined in exactly one place.
  */
 export const DIAGNOSTIC_DOCS = {
   slowDatabase: 'docs/troubleshooting/README.md#23-network-error-after-a-reboot--the-database-system-is-starting-up',
-  agentSetup: 'docs/user-guides/guides/Agent_Setup_Guide.md',
+  agentSetup: 'https://cronsole.ai-automation-tools.dev/docs/agent-setup.html',
   staleSync: 'docs/troubleshooting/README.md#42-the-dashboard-says-synced-7m-ago-over-a-task-list-from-yesterday',
   catalogSync: 'docs/troubleshooting/README.md#21-templates-never-update-catalog-sync-failed--p2002-on-every-boot',
   expiredToken: 'docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token',
-  remoteAccess: 'docs/user-guides/guides/Remote_Access_Guide.md',
+  remoteAccess: 'https://cronsole.ai-automation-tools.dev/docs/remote-access.html',
   cors: 'docs/troubleshooting/README.md#31-the-dashboard-loads-but-every-api-call-fails-with-a-cors-error'
 } as const;
 

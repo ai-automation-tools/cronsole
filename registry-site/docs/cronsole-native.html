@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cronsole native jobs · Cronsole docs</title>
+  <meta name="description" content="Jobs Cronsole schedules and runs itself — no operating system entry, no agent." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/cronsole-native.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Cronsole native jobs · Cronsole docs" />
+  <meta property="og:description" content="Jobs Cronsole schedules and runs itself — no operating system entry, no agent." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/cronsole-native.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page aria-current="page">Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Sources</p>
+    <h1>Cronsole native jobs</h1>
+    <p class="lede">Jobs Cronsole schedules and runs itself — no operating system entry, no agent.</p>
+    <div class="prose">
+<p>A native task <strong>is</strong> a row in Cronsole&#39;s database. Nothing is registered with an operating system, so
+there is no agent to install and nothing to go stale — and the flip side is the thing to understand
+before you use it: <strong>when Cronsole is down, a native task does not run.</strong> For work that must survive
+that, use <a href="windows-task-scheduler.html">Windows Task Scheduler</a>.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Jobs that only matter <strong>while Cronsole is running</strong>, where you want every run&#39;s output and a real pass or fail.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Check a website or API every 5 minutes: status 200, and the body contains <code>&quot;status&quot;:&quot;ok&quot;</code></td>
+<td align="left">An Endpoint <a href="#checks-measure-something-and-compare-it">check</a> fails on an error page that still answers 200.</td>
+</tr>
+<tr>
+<td align="left">Check that last night&#39;s backup file is less than 26 hours old</td>
+<td align="left">A File freshness check. A missing file fails too.</td>
+</tr>
+<tr>
+<td align="left">Check that <code>C:</code> has at least 20 GB free</td>
+<td align="left">A Disk space check, with the measurement in the log.</td>
+</tr>
+<tr>
+<td align="left">Check that a local database or app port answers: Postgres on 5432, a web UI on 8765</td>
+<td align="left">A Port check, no script needed.</td>
+</tr>
+<tr>
+<td align="left">Post to a deploy hook or an n8n webhook every night</td>
+<td align="left">An HTTP job: method, headers and body, with the URL kept as a secret.</td>
+</tr>
+<tr>
+<td align="left">Send a daily Discord, Slack or ntfy message, or one only when another task fails</td>
+<td align="left"><a href="#sending-a-message">Send a message</a> fills in the request, and <a href="#chaining-tasks">chaining</a> sends it on failure.</td>
+</tr>
+<tr>
+<td align="left">Run a short Node or Python script stored in the task: call an API, write a CSV, print a summary</td>
+<td align="left">The script lives in the task, so nothing on disk can go missing.</td>
+</tr>
+<tr>
+<td align="left">Run an existing PowerShell script and keep its output, such as an app health check that exits non-zero on a problem</td>
+<td align="left">A <a href="#the-four-job-types">program</a> task records the exit code, duration and output. Task Scheduler records only the exit code.</td>
+</tr>
+<tr>
+<td align="left">Run <code>gh</code> commands on a schedule: list stale PRs, close old issues, export a report</td>
+<td align="left"><a href="#passing-a-variable-through">Pass <code>GH_TOKEN</code> through</a> by name, kept out of the database and the log.</td>
+</tr>
+<tr>
+<td align="left">SSH to a server and check something: <code>ssh host &quot;docker ps&quot;</code>, a cron file, a backup&#39;s age</td>
+<td align="left">Works with your SSH keys when Cronsole runs on the host (the default).</td>
+</tr>
+<tr>
+<td align="left">Run a backup script, then check the file it wrote, then post to Slack if either failed</td>
+<td align="left">Three native tasks <a href="#chaining-tasks">chained</a> on success and on failure.</td>
+</tr>
+<tr>
+<td align="left">Retry a flaky API call up to 3 times, 5 minutes apart</td>
+<td align="left"><a href="#run-settings">Retries</a> are a setting, and every attempt is in the history.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Inside Cronsole&#39;s backend, as the account that runs it. On a Dockerized stack that is inside the container.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">❌</td>
+<td align="left">A native task is a database row. <em>Catch up</em> runs a missed one once, when Cronsole is back.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">✅</td>
+<td align="left">None. Native is up whenever the backend is.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">✅</td>
+<td align="left">5-field cron in UTC, used as written and checked every 30 seconds. Or none: run on demand, or after another task. Shifts by an hour across daylight saving.</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">—</td>
+<td align="left">Nothing to sync: the row is the task.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">✅</td>
+<td align="left">Runs inside the request, and is refused while the task is already running.</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">✅</td>
+<td align="left">Four job types: <a href="#the-four-job-types">HTTP, program, script and check</a>, plus a <a href="#sending-a-message"><em>Send a message</em></a> preset.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">✅</td>
+<td align="left">Disabling clears the next run; enabling schedules it again.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">✅</td>
+<td align="left">Including <em>No schedule</em> for a task that runs on demand or after another.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Replaces the whole job. Switching type discards the old type&#39;s fields, and the form says which.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">✅</td>
+<td align="left">After a pre-delete archive, so it can be restored.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">✅</td>
+<td align="left">Every run, with its start time, duration, attempt and output (<a href="#run-history">Run history</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">✅</td>
+<td align="left">From real run outcomes. A failing check is a finding about your system, not a broken source.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left"><a href="#secrets-store-a-reference-never-the-value"><code>${secret.NAME}</code></a>, encrypted per task and hidden in the log, or <a href="#passing-a-variable-through">passed through</a> by name.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">✅</td>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=cronsole-native">Gallery: Cronsole-native templates</a>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Time limit</strong></td>
+<td align="center">✅</td>
+<td align="left">Up to 24 hours for a program or script; 5 minutes by default (<a href="#run-settings">Run settings</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Retries</strong></td>
+<td align="center">✅</td>
+<td align="left">A failed scheduled run is tried again, up to 5 more times, 1 to 60 minutes apart. Never a check, never Run now.</td>
+</tr>
+<tr>
+<td align="left"><strong>Overlap</strong></td>
+<td align="center">✅</td>
+<td align="left">If a run is still going when the next is due: skip it, or queue one behind it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Side by side</strong></td>
+<td align="center">✅</td>
+<td align="left">Every due task starts on its own, so a slow job never holds up another.</td>
+</tr>
+<tr>
+<td align="left"><strong>Chaining</strong></td>
+<td align="center">✅</td>
+<td align="left">Start when another native task succeeds, fails, or either (<a href="#chaining-tasks">Chaining tasks</a>).</td>
+</tr>
+</tbody></table></div>
+<p>The last five rows are native&#39;s own <a href="#run-settings">run settings</a>; no other source has them.</p>
+<p>Everything here is also reachable over MCP: the <code>create_native_*</code> tools and <code>update_native_job</code> take
+the run settings (<code>timeoutMs</code>, <code>retries</code>, <code>retryDelayMinutes</code>, <code>overlap</code>, <code>catchUp</code>), chaining
+(<code>runAfterTaskId</code>, <code>runAfterWhen</code>), <code>passEnv</code> and a <code>description</code>, shown as the task&#39;s Description
+(on <code>update_native_job</code>, an omitted description is kept). In the app it is the <strong>Description</strong> field
+under the job in <strong>New Task</strong>, and under <strong>What it runs</strong> in Edit.</p>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<p>Native is the easiest source to start with, which makes it the easiest to over-use. Four facts
+decide almost every case: it runs <strong>only while Cronsole is running</strong>, it runs <strong>on the backend&#39;s
+host as the backend&#39;s account</strong>, it has <strong>no administrator rights</strong>, and it starts <strong>on a cron clock or when another native task
+finishes</strong>, never on a logon, an idle machine or a system event.</p>
+<p><strong>The rule of thumb:</strong> if it would matter that the job did not run while Cronsole was stopped, it is
+not a native job.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">If the job…</th>
+<th align="left">Use instead</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Must run while Cronsole is stopped, updating or crashed (backups, nightly cleanup)</td>
+<td align="left"><a href="windows-task-scheduler.html">Windows Task Scheduler</a></td>
+<td align="left">A native task is a database row. Nothing runs it when the backend is down.</td>
+</tr>
+<tr>
+<td align="left">Must run on time even while Cronsole is down</td>
+<td align="left">Windows Task Scheduler</td>
+<td align="left"><a href="#run-settings">Catch up</a> runs a missed job <strong>once Cronsole is back</strong>, which is late. A run that must happen at 3:00 sharp belongs in Windows.</td>
+</tr>
+<tr>
+<td align="left">Needs administrator rights: starting or stopping a service, writing under <code>C:\Windows</code> or <code>C:\Program Files</code>, <code>Dism</code>, <code>cleanmgr</code>, changing a firewall rule</td>
+<td align="left">Windows Task Scheduler, with <em>Run with highest privileges</em></td>
+<td align="left"><strong>Native jobs never run as administrator.</strong> Cronsole&#39;s backend runs as an ordinary user on purpose, because it runs whatever a native job says. Only the Windows agent is elevated, and it only creates and manages Task Scheduler tasks. On macOS or Linux the same rule points at that system&#39;s own scheduler (<code>cron</code>, a systemd timer, <code>launchd</code>); Cronsole has no agent for those yet.</td>
+</tr>
+<tr>
+<td align="left">Needs your Windows user: your profile, mapped drives, a desktop app, a window</td>
+<td align="left">Windows Task Scheduler</td>
+<td align="left">Native runs as whatever account runs the backend, and never in your desktop session.</td>
+</tr>
+<tr>
+<td align="left">Reads or writes files on your desktop while the backend runs in Docker</td>
+<td align="left">Windows Task Scheduler, or run the backend on the host</td>
+<td align="left">Inside a container, <code>D:\</code> is not your <code>D:\</code>.</td>
+</tr>
+<tr>
+<td align="left">Must fire at the same local time across a daylight-saving change</td>
+<td align="left">Windows Task Scheduler</td>
+<td align="left">Native runs the stored UTC cron, so it shifts by an hour.</td>
+</tr>
+<tr>
+<td align="left">Runs for more than a day</td>
+<td align="left">Windows Task Scheduler</td>
+<td align="left">A program or script can run for up to <strong>24 hours</strong> (set on the task; the default is 5 minutes).</td>
+</tr>
+<tr>
+<td align="left">Is a prompt for an AI agent to work on by itself</td>
+<td align="left"><a href="claude-code.html">Claude Code Scheduled Tasks</a> or <a href="gemini-triggers.html">Gemini API Triggers</a></td>
+<td align="left">They run in the vendor&#39;s cloud with the model, tools and sandbox, and keep going when your machine is off.</td>
+</tr>
+<tr>
+<td align="left">Builds or tests code in a repository</td>
+<td align="left"><a href="github-actions.html">GitHub Actions</a></td>
+<td align="left">Runners, checkouts and logs are GitHub&#39;s job. Cronsole shows the schedule and the outcome.</td>
+</tr>
+<tr>
+<td align="left">Strings several services together with stored credentials</td>
+<td align="left"><a href="n8n.html">n8n</a></td>
+<td align="left">A workflow graph belongs in n8n. Cronsole reads it and can start it.</td>
+</tr>
+</tbody></table></div>
+<p>Timing is to the half minute: Cronsole checks for due native tasks every 30 seconds. Each run starts
+on its own, so a long job never delays another task. How long a run may take, whether a failed run
+is retried, and what happens to a missed one are <a href="#run-settings">run settings</a> on each task.</p>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<p>Nothing to connect. Native is up whenever the backend is, which is why its card has a sentence and no
+button. It is one of the two sources a fresh install starts with.</p>
+<hr>
+<h2 id="the-four-job-types" tabindex="-1">The four job types</h2>
+<p>A type is a permanent rail row, so the bar for adding one is &quot;a different <em>kind</em> of thing&quot;, not
+&quot;useful&quot;. These are the four, and the fourth is the one people miss.</p>
+<h3 id="http-call-a-url" tabindex="-1">HTTP — call a URL</h3>
+<p>A request on a schedule. Method, URL, headers, body. The most common shape is a webhook you want
+poked nightly, or a health endpoint you want exercised.</p>
+<p>Success is the HTTP status. A 500 is a failed run; a 200 is a successful one.</p>
+<p>Created with <strong>New Task › Cronsole › HTTP request</strong>, or from a <strong>Cronsole Native</strong> template
+(<em>Uptime Check</em> ships built in; <em>Monitor Heartbeat</em> is in the gallery). A template applied here
+always makes a <code>GET</code> — a job that needs a method, headers or a body is a full spec, so use New Task.</p>
+<p><strong>You can change the URL later.</strong> <em>Edit</em> on the Action panel of the task modal rewrites the whole
+job: URL, method, headers and body. Headers can be pasted as <code>Name: value</code> lines straight out of an
+API&#39;s docs, or as JSON.</p>
+<h4 id="sending-a-message" tabindex="-1">Sending a message</h4>
+<p>An empty HTTP job offers <strong>Send a message to: Discord · Slack · ntfy · Other webhook</strong>. Each one
+fills in a <code>POST</code> with a sample message in the shape that service expects, so you only edit the text:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Preset</th>
+<th align="left">URL</th>
+<th align="left">Body</th>
+<th align="left">Secret to set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Discord</strong></td>
+<td align="left"><code>${secret.DISCORD_WEBHOOK_URL}</code></td>
+<td align="left"><code>{&quot;content&quot;: &quot;…&quot;}</code></td>
+<td align="left">The channel&#39;s webhook URL</td>
+</tr>
+<tr>
+<td align="left"><strong>Slack</strong></td>
+<td align="left"><code>${secret.SLACK_WEBHOOK_URL}</code></td>
+<td align="left"><code>{&quot;text&quot;: &quot;…&quot;}</code></td>
+<td align="left">The incoming-webhook URL</td>
+</tr>
+<tr>
+<td align="left"><strong>ntfy</strong></td>
+<td align="left"><code>https://ntfy.sh/${secret.NTFY_TOPIC}</code></td>
+<td align="left">Plain text, with a <code>Title</code> header</td>
+<td align="left">The topic name</td>
+</tr>
+<tr>
+<td align="left"><strong>Other webhook</strong></td>
+<td align="left"><code>${secret.WEBHOOK_URL}</code></td>
+<td align="left"><code>{&quot;message&quot;: &quot;…&quot;}</code></td>
+<td align="left">The URL</td>
+</tr>
+</tbody></table></div>
+<p>The address goes in a secret because for these services <strong>the address is the password</strong>: anyone
+holding a Discord or Slack webhook URL can post to the channel. Set it under <strong>Secrets</strong> on the same
+form. Pair a message with <a href="#chaining-tasks">chaining</a> to say something when another task fails.</p>
+<h3 id="programs-exec-run-something-already-on-the-host" tabindex="-1">Programs (EXEC) — run something already on the host</h3>
+<p>Structured <code>{executable, args[]}</code>, <strong>no shell</strong>. Pipes, redirection and <code>&amp;&amp;</code> are not implied — invoke
+a shell explicitly (<code>cmd.exe /c &quot;...&quot;</code> or <code>/bin/sh -c &quot;...&quot;</code>) if you need them. That is a deliberate
+opt-in, not an oversight: a shell that appears by accident is how an argument becomes a command.</p>
+<p>Its exit code, duration and output are recorded. Created with <strong>New Task › Cronsole › Run a
+program</strong>, or from a <strong>Cronsole Native</strong> template — <em>Run a Program</em> ships built in, with Node, Python
+and <code>git pull</code> starters in the gallery.</p>
+<p><strong>Use a Windows task instead</strong> for anything that must run as your logged-in user, needs your user&#39;s
+privileges, or has to keep running while Cronsole is down. The agent is the thing that unambiguously
+means <em>your machine</em>; the backend is not.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>A native job runs where the <em>backend</em> runs.</strong> On a Dockerized stack that is inside the container —
+a different filesystem from your desktop. The same spec then fails as &quot;executable not found&quot; for a
+file you can plainly see. The New Task form tells you which host you are targeting; read it before
+typing a <code>D:\</code> path.</p>
+</div>
+<h3 id="scripts-write-the-body-in-cronsole" tabindex="-1">Scripts — write the body in Cronsole</h3>
+<p>The script itself lives in the task, so there is no file to keep in sync and nothing to lose track
+of. A fixed interpreter allowlist decides what can run it. This is the type to reach for when the
+work is five lines and inventing a file on disk is the annoying part.</p>
+<p>Created with <strong>New Task › Cronsole › Write a script</strong>. The interpreters are a fixed list:
+PowerShell, PowerShell 7, Bash, sh, Python and Node.</p>
+<ul>
+<li><strong>This is the one job type where a shell is expected.</strong> You picked the interpreter and wrote the
+body, so <code>|</code>, <code>&amp;&amp;</code> and redirection all behave normally. That is not a hole in the no-shell rule —
+that rule bans an <em>implicit</em> shell wrapped around a command you typed. Here nothing is re-parsed,
+and <strong>the interpreter is a fixed list, never a path you type</strong>.</li>
+<li><strong>The interpreter has to exist where the backend runs.</strong> <code>node</code> always does — Cronsole itself runs
+on it — which makes it the safe choice inside a container. PowerShell and Python may not be there,
+and the run log says so by name rather than reporting a missing file.</li>
+<li><strong>The script travels with the task.</strong> You can read and edit it in the app, it is included in an
+export and in the pre-delete archive, and a template carrying one works on a fresh install. None of
+that is true of a program job pointing at a path.</li>
+<li><strong>Whitespace is preserved exactly.</strong> The body is not trimmed the way a form field is — leading
+indentation matters in Python, and a trailing newline is what makes a shell script&#39;s last line run.</li>
+<li><strong>The temporary file is deleted afterwards</strong>, including when the script times out and is killed,
+and it is written so only the account running the backend can read it.</li>
+</ul>
+<h3 id="checks-measure-something-and-compare-it" tabindex="-1">Checks — measure something and compare it</h3>
+<p>The only type whose <strong>failure is a fact about your system rather than a bug in your script</strong>. A check
+measures something — a file&#39;s age, a URL&#39;s response, a disk threshold — and compares it to what you
+expect.</p>
+<p>That distinction is load-bearing. A check that correctly finds a problem is the check <strong>working</strong>:
+it returns HTTP 200 with <code>success: false</code>, not a 502, and it does not mark the platform broken. Only
+&quot;could not start at all&quot; is a failure of the verb. It is also why these are the runs worth pointing
+failure notifications at, and the ones whose history is worth reading.</p>
+<p>Created with <strong>New Task › Cronsole › Check something</strong>. Four kinds:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Check</th>
+<th align="left">What it measures</th>
+<th align="left">Fails when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Endpoint</strong></td>
+<td align="left">An HTTP request</td>
+<td align="left">Status outside the range you set, or the body missing text / a JSON field you require</td>
+</tr>
+<tr>
+<td align="left"><strong>Port</strong></td>
+<td align="left">A TCP connection</td>
+<td align="left">Nothing accepts a connection within 15s</td>
+</tr>
+<tr>
+<td align="left"><strong>File freshness</strong></td>
+<td align="left">A file&#39;s last-modified time</td>
+<td align="left">Older than your limit — <strong>or missing</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Disk space</strong></td>
+<td align="left">Free space on a volume</td>
+<td align="left">Below your floor</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>A 200 is not the same as healthy</strong>, which is why an endpoint check is not just an HTTP job. It
+can require the response body to contain a string, or a dotted JSON path (<code>status.db</code>) to equal a
+value. An HTTP <em>job</em> only asks whether the request was accepted — the right test for firing a
+webhook, the wrong one for monitoring.</li>
+<li><strong>A missing field and a changed field are reported differently.</strong> <code>status.db is &quot;up&quot;, expected &quot;down&quot;</code> and <code>status.cache is not present</code> are different facts about an API, and the run log says
+which.</li>
+<li><strong>File and disk checks measure the <em>backend&#39;s</em> filesystem</strong> — the container&#39;s, on a Dockerized
+stack, not yours. The form names the execution host before you save, because a check that passes
+against the wrong disk is worse than no check at all.</li>
+<li><strong>A missing file fails the freshness check</strong> rather than being skipped. The check exists to notice
+that a backup stopped being written; a backup that was never written is the same problem in its
+worst form.</li>
+<li><strong>The log always states the measurement</strong>, not just a verdict: <code>D:\backups\nightly.zip last modified 3.0h ago (limit 60m)</code>. The number is the reason you ran the check.</li>
+</ul>
+<hr>
+<h2 id="run-settings" tabindex="-1">Run settings</h2>
+<p>Every native task has these, under <strong>Run settings</strong> on the New Task and Edit forms, or as arguments
+on the MCP create tools. All are optional, and a task that sets none behaves as it always did.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Setting</th>
+<th align="left">What it does</th>
+<th align="left">Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Time limit</strong></td>
+<td align="left">Stops a program or script that runs longer than this. Up to 24 hours.</td>
+<td align="left">5 minutes</td>
+</tr>
+<tr>
+<td align="left"><strong>If still running when due</strong></td>
+<td align="left"><em>Skip that run</em>, or <em>Run it after this one</em>. Queuing holds one run, never a backlog.</td>
+<td align="left">Skip</td>
+</tr>
+<tr>
+<td align="left"><strong>Retries after a failure</strong></td>
+<td align="left">Runs a scheduled job again, up to 5 more times, 1 to 60 minutes apart, when it ran and failed.</td>
+<td align="left">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Catch up a missed run</strong></td>
+<td align="left">If Cronsole was down when the task was due, runs it once when Cronsole is back, however many due times were missed.</td>
+<td align="left">Off</td>
+</tr>
+<tr>
+<td align="left"><strong>Also run after</strong></td>
+<td align="left">Starts this task when another native task finishes: when it succeeds, when it fails, or either way. See <a href="#chaining-tasks">Chaining tasks</a>.</td>
+<td align="left">None</td>
+</tr>
+</tbody></table></div>
+<p>Three rules decide when a retry happens, and each one is there to stop a retry from hiding a real
+problem:</p>
+<ul>
+<li><strong>Only a run that ran and failed is retried.</strong> A run that could not start, such as one with a
+missing secret, would fail the same way every time.</li>
+<li><strong>A check never retries.</strong> Its failure is a measurement, and measuring again until it passes would
+make a real outage look fine. The form leaves the field out on a check.</li>
+<li><strong>Run now is never retried</strong>, and is refused while the task is already running. You are watching
+it, so you decide what happens next.</li>
+</ul>
+<p>Each attempt is its own line in the run history (<em>attempt 2 of 3</em>). Only the last one sends a
+notification, so one failure is one alert. A retry that is waiting when the backend restarts is
+dropped; the next scheduled run still happens.</p>
+<p>The reasoning is in <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/adr/0004-native-run-policy.md">ADR 0004</a>.</p>
+<hr>
+<h2 id="chaining-tasks" tabindex="-1">Chaining tasks</h2>
+<p>A native task can start when another one finishes. Build the report, then mail it. Take the backup,
+then check the file it wrote. If the sync fails, post to Slack.</p>
+<ol>
+<li>Open the second task&#39;s <strong>Run settings</strong> and pick the first task under <strong>Also run after</strong>.</li>
+<li>Choose when: <strong>Succeeds</strong>, <strong>Fails</strong>, or <strong>Finishes either way</strong>.</li>
+<li>Keep its own schedule, or tick <strong>No schedule of its own</strong> on New Task (or <em>No schedule (run on
+demand)</em> on Edit) so the first task is the only thing that starts it.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Rule</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Only a native task can be waited on.</strong></td>
+<td align="left">Its runs are the only ones Cronsole sees finish. A Windows task that runs on its own schedule tells Cronsole nothing.</td>
+</tr>
+<tr>
+<td align="left"><strong>The chain moves on the final verdict.</strong></td>
+<td align="left">With retries, a run that fails and then succeeds on its second attempt counts as a success.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now counts.</strong></td>
+<td align="left">Clicking Run now on the first task starts its followers too, the same as a scheduled run.</td>
+</tr>
+<tr>
+<td align="left"><strong>A loop is refused when you save.</strong></td>
+<td align="left">A → B → A would run forever. So would a task that runs after itself.</td>
+</tr>
+<tr>
+<td align="left"><strong>Each link keeps its own history, retries and secrets.</strong></td>
+<td align="left">A chain is several tasks, not one job with steps, so each one can be read, retried and edited on its own.</td>
+</tr>
+</tbody></table></div>
+<p>If the first task is deleted, its followers stay but nothing starts them: the form shows <em>A task that
+no longer exists</em> until you pick another or clear it.</p>
+<p>Over MCP, pass <code>runAfterTaskId</code> (the first task&#39;s id) and <code>runAfterWhen</code> (<code>success</code>, <code>failure</code> or
+<code>always</code>) to a <code>create_native_*</code> tool, and leave out <code>schedule</code> for a task with none of its own.</p>
+<hr>
+<h2 id="secrets-store-a-reference-never-the-value" tabindex="-1">Secrets — store a reference, never the value</h2>
+<p>A scheduled job usually needs a credential. Native tasks hold a <strong>reference</strong> to one, never the
+credential itself.</p>
+<ol>
+<li>Open the task → <strong>Edit</strong> → <strong>Secrets</strong>.</li>
+<li>Give the value a name (<code>API_TOKEN</code>) and paste it.</li>
+<li>Refer to it from the job as <code>${secret.API_TOKEN}</code>.</li>
+</ol>
+<p>Legal in a <strong>url</strong>, a <strong>header value</strong>, a <strong>body</strong>, an <strong>arg</strong> and an <strong>env value</strong>. Refused by name
+in an <code>executable</code>, an <code>interpreter</code> or a check&#39;s assertion — those decide <em>what runs</em>, and a secret
+that could redirect them is a different kind of thing.</p>
+<p>The value is AES-256-GCM encrypted in its own table. <strong>No route returns it</strong> — that is the absence of
+a read path rather than a filter someone could forget. It is not in the job spec (a job edit replaces
+that), not in the export, not in the archive, and it cascades away with the task.</p>
+<p><strong>Optional references — <code>${secret.NAME?}</code>.</strong> A trailing <code>?</code> marks a credential the job can do
+without (an image key that only adds a cover image). Unset, it resolves to an <strong>empty string</strong> and
+the run goes ahead; set, it is substituted and redacted like any other. The Secrets section shows it
+as <em>Optional · not set</em> rather than as a problem, and it is never listed as missing. Use it only for
+a credential that <em>enables</em> something — a required one should fail loudly, because a blank
+<code>Authorization</code> header comes back as a 401 that reads like an expired token.</p>
+<p><strong>A reference with nothing behind it fails at run time, not create time</strong> — <code>ran: false</code>, with the
+name in the message. Import, restore and template-apply all legitimately produce that state, so every
+write reports which secrets are missing rather than refusing the whole thing (template-apply returns
+<code>missingSecrets</code> and the new <code>taskId</code>).</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Save-as-template refuses a secret-bearing job outright.</strong> A template is for sharing; a job that
+references <code>${secret.X}</code> would arrive somewhere with nothing behind the name.</p>
+</div>
+<hr>
+<h2 id="environment-variables" tabindex="-1">Environment variables</h2>
+<p>Programs and Scripts both take an <strong>Environment</strong> field — one <code>NAME=value</code> per line, or JSON. <code>#</code>
+comments and blank lines are dropped, so pasting a <code>.env</code> block works.</p>
+<p><strong>A native child gets an allowlist, never the backend&#39;s own environment.</strong> This process holds the key
+that encrypts every stored platform credential; an inheriting script could read it out through the
+same UI that created the task.</p>
+<p><code>${secret.NAME}</code> is legal in a value and <strong>unrepresentable in a name</strong> — the parser will not let you
+type the illegal case, rather than accepting it and refusing at 3am.</p>
+<h3 id="passing-a-variable-through" tabindex="-1">Passing a variable through</h3>
+<p>Some tools read a credential that is already set on the machine, such as <code>GH_TOKEN</code> for the GitHub
+CLI. Instead of copying its value into a secret, name it under <strong>Pass through from Cronsole</strong>
+(<code>GH_TOKEN, OPENAI_API_KEY</code>), and the job gets that variable from the environment Cronsole itself runs
+in.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Rule</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Only the names you list are passed.</strong></td>
+<td align="left">The rest of Cronsole&#39;s environment still never reaches the job.</td>
+</tr>
+<tr>
+<td align="left"><strong>Cronsole&#39;s own settings are refused by name.</strong></td>
+<td align="left"><code>ENCRYPTION_KEY</code>, <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, anything starting <code>CRONSOLE_</code>, and every other setting in <code>backend/.env.example</code>. Passing the encryption key would hand over every stored credential.</td>
+</tr>
+<tr>
+<td align="left"><strong>The values are hidden in the run log</strong>, shown as <code>${env.NAME}</code>.</td>
+<td align="left">The same protection secrets get.</td>
+</tr>
+<tr>
+<td align="left"><strong>A name that is not set stops the run before it starts</strong>, and the log says which.</td>
+<td align="left">A job told it has <code>GH_TOKEN</code> should not run without it and fail somewhere confusing.</td>
+</tr>
+<tr>
+<td align="left"><strong>The job&#39;s own Environment wins</strong> over a passed value with the same name.</td>
+<td align="left">It is the more specific instruction.</td>
+</tr>
+</tbody></table></div>
+<p>The variable has to be set <strong>where the backend runs</strong>. Under the default stack that is your Windows
+user, so a user environment variable works after Cronsole restarts; inside Docker it is the
+container&#39;s environment.</p>
+<hr>
+<h2 id="schedules" tabindex="-1">Schedules</h2>
+<p>Stored as 5-field cron in UTC, like every source. Native is the one that runs that expression
+directly, which produces the one asymmetry worth remembering: <strong>across a daylight-saving change a
+native task shifts by an hour</strong> while a Windows task keeps its local clock time.</p>
+<hr>
+<h2 id="run-history" tabindex="-1">Run history</h2>
+<p>Native is the source where <code>ExecutionLog</code> is complete: Cronsole performs every run, so every run is
+recorded — scheduled ones included. Because Cronsole makes the call itself, the status and duration
+describe the actual run, unlike a Windows manual run. Output is stored, and <code>${secret.NAME}</code> values are <strong>redacted out
+of the log</strong> at the single point every job type funnels through, as are passed-through variables
+(shown as <code>${env.NAME}</code>).</p>
+<p>The time on each row is <strong>when the run started</strong>, and the duration says how long it took. Each log
+line starts with what started it:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Label</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>[scheduled]</code></td>
+<td align="left">Its cron time came due</td>
+</tr>
+<tr>
+<td align="left"><code>[scheduled · attempt 2 of 3]</code></td>
+<td align="left">A retry after a failed attempt. Every attempt is its own row.</td>
+</tr>
+<tr>
+<td align="left"><code>[queued]</code></td>
+<td align="left">It came due while the last run was still going, and the task is set to queue</td>
+</tr>
+<tr>
+<td align="left"><code>[catch-up]</code></td>
+<td align="left">Cronsole was down at a due time and the task is set to catch up</td>
+</tr>
+<tr>
+<td align="left"><code>[after &quot;Backup&quot;]</code></td>
+<td align="left">Another task finished and this one is chained to it</td>
+</tr>
+<tr>
+<td align="left"><em>(no label)</em></td>
+<td align="left">Run now</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>The row used to be called Scripts and now says Programs.</strong> It never took a script — it runs a
+program that must already exist on the host. The type that actually carries a script is Scripts.
+Presentation only (renamed 2026-08-15): no stored job changed.</li>
+<li><strong>Changing a job&#39;s type replaces the job, it does not patch it.</strong> Switching an HTTP job to a script
+discards the URL, method, headers and body — the two kinds share no fields, and a leftover <code>url</code>
+inside a script job is something nothing reads and nobody can explain later. The form says exactly
+what will be discarded <em>before</em> you click. The task keeps its name, schedule, category and run
+history either way.</li>
+<li><strong>A check that fails is not an outage.</strong> See above. If the Sources tab ever blames the platform for
+your own missing file, that is <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#77-the-sources-tab-says-a-verb-failed-and-names-your-own-broken-file">#77</a>.</li>
+<li><strong>Delete really deletes.</strong> There is no machine to leave it running on, so the task modal&#39;s button
+is just <strong>Delete</strong> — it removes the task and its run history. A pre-delete archive is written first.</li>
+<li><strong>Export gives you a portable bundle, not an OS artifact.</strong> Native has no XML equivalent; the
+export is Cronsole&#39;s own format, and <strong>Tools → Import a task</strong> is what reads it back.</li>
+</ul>
+<hr>
+<h2 id="when-something-looks-wrong" tabindex="-1">When something looks wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A check that correctly finds a problem is reported as &quot;could not run&quot;</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#59-a-check-that-correctly-finds-a-problem-is-reported-as-could-not-run-the-check">#59</a></td>
+</tr>
+<tr>
+<td align="left">Save blocked on a script or check over a command field that is not there</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#76-save-is-blocked-on-a-script-task-over-a-command-field-that-does-not-exist">#76</a></td>
+</tr>
+<tr>
+<td align="left">A task refuses to start and names a secret</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#71-a-native-task-refuses-to-start-and-names-a-secret">#71</a></td>
+</tr>
+<tr>
+<td align="left">A task refuses to start and names a variable it <em>passes through</em></td>
+<td align="left">The variable is not set where the backend runs. Set it there and restart Cronsole, or remove the name. See <a href="#passing-a-variable-through">Passing a variable through</a>.</td>
+</tr>
+<tr>
+<td align="left">Run now says the task <em>is already running</em></td>
+<td align="left">It is. Wait for that run to finish; the refused click is not recorded.</td>
+</tr>
+<tr>
+<td align="left">A failed Run now was not retried</td>
+<td align="left">Retries apply to scheduled runs only. See <a href="#run-settings">Run settings</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>ssh</code> (or <code>git</code> over SSH) exits 255 with no output</td>
+<td align="left">The job&#39;s environment lacked <code>PROGRAMDATA</code>. Fixed 2026-11-07; on an older backend, pass it through. <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#104-a-native-job-that-runs-ssh-exits-255-and-prints-nothing">#104</a></td>
+</tr>
+<tr>
+<td align="left">MCP <code>run_task</code> says <em>Still running</em></td>
+<td align="left">The job outlasted the 2-minute wait. Its verdict lands in the run history when it ends. <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#105-mcp-run_task-says-the-backend-is-unreachable-and-the-job-ran-fine">#105</a></td>
+</tr>
+<tr>
+<td align="left">A chained task did not run</td>
+<td align="left">Check the first task&#39;s verdict against <strong>when</strong> (success, failure, either), and that the chained task is enabled. The chain moves on the final attempt.</td>
+</tr>
+<tr>
+<td align="left">Runs in the history appear later than they started</td>
+<td align="left">Fixed 2026-11-07: rows written before then show when the run <em>finished</em>.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<p>Templates for this source are prebuilt HTTP calls, programs, scripts and checks. Applying one makes a
+native task you can edit afterwards.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=cronsole-native"><strong>Gallery: Cronsole-native templates</strong></a></td>
+<td align="left">The public catalog, already filtered to this source.</td>
+</tr>
+<tr>
+<td align="left"><strong>In the app</strong></td>
+<td align="left"><strong>Templates</strong> tab, then <strong>Apply</strong> and pick <em>Cronsole</em> as the target.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="references" tabindex="-1">References</h2>
+<p>Native has no vendor of its own. These are the documents behind it.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/adr/0002-native-job-types.md"><strong>ADR 0002: native job types</strong></a></td>
+<td align="left">Why there are four job types, and what it takes to add a fifth.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/adr/0004-native-run-policy.md"><strong>ADR 0004: how a native task runs</strong></a></td>
+<td align="left">Time limits, retries, overlap and catch-up, and why checks never retry.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/adr/0003-per-job-secrets.md"><strong>ADR 0003: per-job secrets</strong></a></td>
+<td align="left">How <code>${secret.NAME}</code> is stored, substituted and redacted.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://crontab.guru/"><strong>crontab.guru</strong></a></td>
+<td align="left">Checking what a 5-field cron expression means. Remember Cronsole stores it in UTC.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="windows-task-scheduler.html"><span>Previous</span>Windows Task Scheduler</a><a class="next" href="claude-code.html"><span>Next</span>Claude Code scheduled tasks</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#the-four-job-types">The four job types</a></li>
+          <li class="sub"><a href="#http-call-a-url">HTTP — call a URL</a></li>
+          <li class="sub"><a href="#programs-exec-run-something-already-on-the-host">Programs (EXEC) — run something already on the host</a></li>
+          <li class="sub"><a href="#scripts-write-the-body-in-cronsole">Scripts — write the body in Cronsole</a></li>
+          <li class="sub"><a href="#checks-measure-something-and-compare-it">Checks — measure something and compare it</a></li>
+          <li><a href="#run-settings">Run settings</a></li>
+          <li><a href="#chaining-tasks">Chaining tasks</a></li>
+          <li><a href="#secrets-store-a-reference-never-the-value">Secrets — store a reference, never the value</a></li>
+          <li><a href="#environment-variables">Environment variables</a></li>
+          <li class="sub"><a href="#passing-a-variable-through">Passing a variable through</a></li>
+          <li><a href="#schedules">Schedules</a></li>
+          <li><a href="#run-history">Run history</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#when-something-looks-wrong">When something looks wrong</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#references">References</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

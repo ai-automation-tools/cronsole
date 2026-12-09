@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>n8n · Cronsole docs</title>
+  <meta name="description" content="The workflows on your n8n instance — read with real run outcomes, and started on request through n8n's MCP server." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/n8n.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="n8n · Cronsole docs" />
+  <meta property="og:description" content="The workflows on your n8n instance — read with real run outcomes, and started on request through n8n's MCP server." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/n8n.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page aria-current="page">n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Hosted sources</p>
+    <h1>n8n</h1>
+    <p class="lede">The workflows on your n8n instance — read with real run outcomes, and started on request through n8n&#39;s MCP server.</p>
+    <div class="prose">
+<p>Cronsole reads every workflow on your n8n instance that has an enabled trigger. A <strong>Schedule
+Trigger</strong> gives it a schedule, converted to UTC; a form, webhook, chat or manual trigger makes it an
+<strong>on-demand</strong> task with no schedule. Either way Cronsole reads its executions, so you get a real
+health score and each run&#39;s steps on the same dashboard as everything else.</p>
+<p><strong>Reading is the default and running is opt-in.</strong> Like <a href="github-actions.html">GitHub Actions</a> and
+<a href="vercel-cron.html">Vercel Cron</a> Cronsole changes nothing in n8n by default; unlike Vercel, n8n
+publishes how every run went. With an MCP access token on the connection, <strong>Run now</strong> starts a
+workflow through its own Schedule Trigger — see <a href="#run-now">Run now</a> below.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Workflows that <strong>connect several services</strong>, with their credentials kept in n8n.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Every morning: pull calendar events and the weather, then send a Telegram or Slack briefing</td>
+<td align="left">Several services in one workflow, each with its own credential in n8n.</td>
+</tr>
+<tr>
+<td align="left">RSS feeds, summarized by an LLM node, sent as an email digest</td>
+<td align="left">n8n has a node for each step.</td>
+</tr>
+<tr>
+<td align="left">Every 15 minutes: copy new rows from a Google Sheet into a CRM</td>
+<td align="left">A polling sync between two apps is what n8n is built for.</td>
+</tr>
+<tr>
+<td align="left">Nightly: sync Stripe payments into Airtable or a database</td>
+<td align="left">Retries, mapping and credentials stay inside n8n.</td>
+</tr>
+<tr>
+<td align="left">A form or webhook workflow you also want to start by hand from Cronsole</td>
+<td align="left">It arrives as an on-demand task, and Run now can start it.</td>
+</tr>
+<tr>
+<td align="left">Workflows you already run in n8n</td>
+<td align="left">Connect once and they all appear with real run outcomes, and the nodes that ran.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Your n8n instance, self-hosted or n8n Cloud.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">n8n runs it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">⚠️</td>
+<td align="left">An API key and the instance&#39;s <strong>time zone</strong>. Add an MCP access token for Run now, and optionally a read-only database role for folders.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Schedule Triggers converted to UTC using the time zone you declare. A rule with no cron equivalent shows its reason instead (<a href="#schedules-with-no-cron">Schedules with no cron</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">✅</td>
+<td align="left">Every workflow with an enabled trigger, scheduled or on demand.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Needs the MCP access token. Runs the published workflow through its own Schedule Trigger (<a href="#run-now">Run now</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">❌</td>
+<td align="left">Build it in n8n, publish it, sync.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">❌</td>
+<td align="left">n8n switches a whole workflow, webhooks and forms included (<a href="#the-two-refusals">why</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">❌</td>
+<td align="left">n8n&#39;s update replaces the whole workflow.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">❌</td>
+<td align="left">Edit it in n8n.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">❌</td>
+<td align="left"><em>Remove from Cronsole</em> stops tracking one workflow.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">✅</td>
+<td align="left">The nodes that ran, where it stopped, n8n&#39;s error, and a link to the execution.</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">✅</td>
+<td align="left">From real run outcomes.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left">The API key and MCP token are stored encrypted and never shown again. Workflow credentials stay in n8n.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">❌</td>
+<td align="left">Cronsole creates nothing here.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Pausing, editing or creating a workflow from Cronsole</td>
+<td align="left">n8n itself. Cronsole can only <strong>Run now</strong> (<a href="#the-two-refusals">why</a>).</td>
+</tr>
+<tr>
+<td align="left">A single URL call or a short script</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a>. A one-node workflow is more to keep running than a native task.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<ol>
+<li><strong>Create an API key</strong> in n8n: <em>Settings › n8n API</em>. A scoped key needs <code>workflow:read</code> and
+<code>execution:read</code>.</li>
+<li>Sources tab → <strong>n8n</strong> → <strong>Connect</strong>. Paste the address you open n8n at (a pasted <code>/api/v1</code> or
+<code>/home/workflows</code> is trimmed off) and the key. Cronsole verifies both before storing them, so a
+bad paste fails at the click. The key is stored encrypted and never shown again.</li>
+<li><strong>Set the instance time zone</strong> — see below. The panel offers your browser&#39;s zone as a one-click
+fill, but a cloud instance often runs in a zone that is not yours.</li>
+<li><strong>Sync.</strong></li>
+<li><em>(Optional)</em> <strong>Paste an MCP access token</strong> under <em>Run now</em> on the card, so Run now works — see
+<a href="#run-now">Run now</a>.</li>
+</ol>
+<p>Self-hosted and n8n Cloud both work. One key reaches one instance, so there is nothing to pick:
+every workflow lands under <strong>n8n</strong>, nested by how it starts or by its real folder (see
+<a href="#folders">Folders</a>).</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>A <code>401</code> on connect almost always means the key was not copied in full.</strong> n8n keys are long and
+shown once; generate a new one and use n8n&#39;s copy button. Cronsole&#39;s error says whether n8n
+rejected the key (<code>unauthorized</code>) or never received it (<code>header required</code> — a proxy in the way).</p>
+</div>
+<hr>
+<h2 id="the-time-zone-and-why-cronsole-asks-for-it" tabindex="-1">The time zone, and why Cronsole asks for it</h2>
+<p>n8n runs a Schedule Trigger in the instance&#39;s time zone (<code>GENERIC_TIMEZONE</code>, or the workflow&#39;s own
+<em>Timezone</em> setting if it has one). <strong>Its API reports the workflow setting but not the instance
+default.</strong> A weekly trigger at &quot;6am&quot; is stored by n8n as an hour and nothing else.</p>
+<p>Cronsole stores every schedule as a 5-field cron in UTC, so it needs the zone to convert. Without it,
+the schedule is shown as <strong>unavailable, with that reason</strong> — never read as 06:00 UTC, which would put
+it hours off with nothing on screen to say so. Changing the zone takes effect on the next sync.</p>
+<p><strong>Don&#39;t know your instance&#39;s zone?</strong> Read it off a run. A workflow with no Timezone setting of its
+own, scheduled for Friday 9:00, whose executions start at <code>14:00Z</code> in October is running at UTC−5 —
+<code>America/Chicago</code>. (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#97-one-n8n-workflow-shows-no-schedule-while-the-others-convert-fine">Troubleshooting #97</a>)</p>
+<hr>
+<h2 id="run-now" tabindex="-1">Run now</h2>
+<p>n8n&#39;s public REST API has no endpoint that starts a workflow, and calling one of its webhooks would
+start a <em>different</em> run than the scheduled one (another trigger node, other input, recorded by n8n as
+a webhook run). So Run now goes through the one door that does start the scheduled one: <strong>n8n&#39;s
+instance-level MCP server</strong> (n8n 1.121 or newer). Its <code>execute_workflow</code> tool runs the <strong>published</strong>
+version of the workflow through its <strong>Schedule Trigger</strong>, and n8n records it on the workflow&#39;s own
+execution list, where Cronsole&#39;s <em>Runs on the platform</em> reads it back.</p>
+<p>To turn it on:</p>
+<ol>
+<li>In n8n, <strong>Settings › MCP access → Enable MCP Access</strong>, and copy the access token it shows (once).</li>
+<li>Mark the workflows <strong>Available in MCP</strong>. The quick way is the project&#39;s <strong>Workflows</strong> tab
+(<em>Personal › Workflows</em>): a folder&#39;s menu enables MCP for <strong>every workflow inside it</strong> at once,
+and a single workflow&#39;s menu does the same for one. The <em>Enable workflows</em> picker on the
+Instance-level MCP page is a searchable multi-select, and each workflow&#39;s own settings has the
+switch too. n8n refuses to run a workflow that is not marked — Cronsole shows that refusal as is.</li>
+<li>Sources tab → the n8n card → <strong>Run now (optional)</strong> → paste the token → <strong>Verify and save</strong>.
+Cronsole checks the handshake and that <code>execute_workflow</code> is actually served before storing it.</li>
+</ol>
+<p>Without a token, Run now refuses and names these three steps. The token is a credential: stored
+encrypted beside the API key, never shown again, removable with <strong>Remove token</strong>.</p>
+<p>Four things to know:</p>
+<ul>
+<li><strong>It is the scheduled run.</strong> Same published graph, same trigger node — not a webhook lookalike.
+n8n lists it as a <em>trigger</em> run, so it scores like one.</li>
+<li><strong>A workflow with a webhook or form beside its schedule still runs the schedule.</strong> Cronsole names
+the Schedule Trigger node when n8n would otherwise have to choose (n8n 2.36 or newer accepts the
+name; older instances run the one eligible trigger on their own).</li>
+<li><strong>A workflow with only a Manual Trigger runs too, in n8n&#39;s manual mode.</strong> It has nothing to
+publish — a manual trigger is not a production trigger — so Cronsole runs its <strong>current</strong> version,
+which is exactly what the editor&#39;s <em>Execute workflow</em> button does and the only way such a workflow
+ever runs. n8n lists it as a <em>manual</em> run. The agent-runner launchers are this shape.</li>
+<li><strong>A form, webhook or chat workflow cannot be started this way.</strong> Its trigger needs input — a form
+submission, a webhook payload, a chat message — and n8n says so. Start it where its input comes from.</li>
+</ul>
+<hr>
+<h2 id="the-two-refusals" tabindex="-1">The two refusals</h2>
+<ul>
+<li><strong>Enable / disable</strong> — publishing and unpublishing switch a <strong>whole workflow</strong>: its webhooks,
+forms and chat triggers go dark with its schedule. A per-task toggle that silently took down a form
+somebody shares would be a control n8n does not have.</li>
+<li><strong>Create</strong> — a workflow is a graph of nodes and credentials. Build it in n8n with a Schedule
+Trigger, publish it, and sync.</li>
+</ul>
+<p>Editing a schedule is absent too: n8n&#39;s update replaces the whole workflow and collides with its
+draft/publish model, so it is not a safe edit to make from outside.</p>
+<blockquote>
+<p>Until 2026-10-05 Run now was the third refusal, on the grounds above about the REST API. The REST
+half is still true; the MCP server is what changed.</p>
+</blockquote>
+<hr>
+<h2 id="what-becomes-a-task" tabindex="-1">What becomes a task</h2>
+<p>Every workflow that is not archived and has an <strong>enabled trigger</strong> becomes a task:</p>
+<ul>
+<li><strong>Scheduled</strong> — an enabled <code>Schedule Trigger</code> (or the legacy <code>Cron</code> node). Its schedule is
+converted to UTC.</li>
+<li><strong>On demand</strong> — started by a form, webhook, chat, another workflow, an error, or by hand in the
+editor. It has no schedule (the card says <em>On demand (form)</em>), no place on the calendar, and the
+same run history and health score as a scheduled one. A never-used on-demand workflow is not
+flagged as unhealthy.</li>
+</ul>
+<p>Turn <strong>Include on-demand workflows</strong> off on the n8n card to track scheduled workflows only. Turning
+it off removes the on-demand rows from the dashboard right away (nothing changes in n8n). Workflows
+with no trigger at all are skipped. The sync note says what it read — <em>&quot;read 89 workflows, 24 with a
+schedule and 65 on demand&quot;</em>.</p>
+<ul>
+<li><strong>Published</strong> → Active. <strong>Unpublished</strong> → Disabled, since it fires nothing — except a workflow
+whose only trigger is manual: n8n cannot publish one, and it runs from the editor either way, so
+it stays Active.</li>
+<li>Cronsole reads the <strong>published</strong> version. If you have unpublished edits and n8n does not return the
+published version, the schedule is shown as unavailable rather than read off a draft that may not
+be live.</li>
+</ul>
+<h3 id="schedules-with-no-cron" tabindex="-1">Schedules with no cron</h3>
+<p>These are kept on the task (the rules, in n8n&#39;s own zone) and shown as unavailable with the reason:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">n8n rule</th>
+<th align="left">Why there is no cron</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Every <em>N</em> seconds</td>
+<td align="left">Cron&#39;s smallest unit is a minute.</td>
+</tr>
+<tr>
+<td align="left">Every <em>N</em> days / weeks / months, <em>N</em> &gt; 1</td>
+<td align="left">n8n counts from the previous run, not the calendar — when it fires depends on when the workflow was published.</td>
+</tr>
+<tr>
+<td align="left">Every <em>N</em> hours where <em>N</em> does not divide 24</td>
+<td align="left">Same counting; <em>every 5 hours</em> skips the midnight run a cron would report.</td>
+</tr>
+<tr>
+<td align="left">Several rules, or several Schedule Triggers</td>
+<td align="left">Cronsole stores one cron per task.</td>
+</tr>
+<tr>
+<td align="left">A value set by an expression (<code>={{ … }}</code>)</td>
+<td align="left">Evaluated by n8n at publish time; Cronsole cannot know it.</td>
+</tr>
+<tr>
+<td align="left">The legacy Cron node</td>
+<td align="left">Not read yet — n8n recommends replacing it with a Schedule Trigger.</td>
+</tr>
+</tbody></table></div>
+<p>A Custom (Cron) rule with a seconds field is read with the seconds dropped when they are a single
+value — they only move the run within its minute.</p>
+<p><strong>Every 2, 3, 4, 6, 8 or 12 hours does convert.</strong> Its UTC form lists the hours — <em>every 6 hours</em>
+in New York is stored as <code>0 4,10,16,22 * * *</code> — and the card still reads <em>Every 6 hours</em>.</p>
+<hr>
+<h2 id="folders" tabindex="-1">Folders</h2>
+<p><strong>By default, workflows nest under n8n by how they start</strong> — <em>Scheduled</em>, <em>Forms</em>, <em>Webhooks</em>,
+<em>Manual</em>, <em>Error handlers</em>… — because that is readable on every instance. Change it with <strong>Group in
+the sidebar</strong> on the n8n card (<em>Not grouped</em> puts them all directly under n8n). Your real n8n folders
+replace it whenever they can be read, as below.</p>
+<p><strong>n8n&#39;s public API does not say which folder a workflow is in</strong>: a workflow&#39;s <code>parentFolderId</code> is write-only, <code>/workflows</code> takes no folder filter,
+and the package export that does carry folders needs a licensed feature. The editor&#39;s internal API
+carries it but refuses API keys.
+(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#96-your-n8n-folders-do-not-appear-in-cronsole">Troubleshooting #96</a>)</p>
+<p><strong>On a self-hosted instance, Cronsole can read folders from n8n&#39;s Postgres database instead.</strong> It
+is optional, and it needs less access than the API key: a role that can read five columns and
+nothing else — no workflow nodes, no credentials, no executions.</p>
+<ol>
+<li><p>On the n8n database, create the role (pick your own password):</p>
+<div class="code"><div class="code-bar"><span>sql</span><button type="button" class="copy" aria-label="Copy sql code">Copy</button></div><pre tabindex="0"><code>CREATE ROLE cronsole_reader LOGIN PASSWORD &#39;change-me&#39;;
+GRANT CONNECT ON DATABASE n8n TO cronsole_reader;
+GRANT USAGE ON SCHEMA public TO cronsole_reader;
+GRANT SELECT (id, &quot;parentFolderId&quot;) ON workflow_entity TO cronsole_reader;
+GRANT SELECT (id, name, &quot;parentFolderId&quot;) ON folder TO cronsole_reader;
+</code></pre></div>
+</li>
+<li><p>Make Postgres reachable from the machine Cronsole runs on (a published port, a VPN such as
+Tailscale, or an SSH tunnel). Prefer not to expose it to the internet.</p>
+</li>
+<li><p>Sources tab → <strong>n8n</strong> → <strong>Folders (optional)</strong>: paste
+<code>postgresql://cronsole_reader:change-me@host:5432/n8n</code> and <strong>Verify and save</strong>. Cronsole runs the
+real folder query before storing anything, and says how many workflows it found in a folder.</p>
+</li>
+<li><p><strong>Sync.</strong> Workflows nest under <strong>n8n</strong> in the sidebar by folder, e.g. <em>n8n › AI-Library › News</em>.</p>
+</li>
+</ol>
+<p>The URL is encrypted like the API key and never shown again — the panel shows only <code>host:port/db</code>.</p>
+<ul>
+<li><strong>The folder is refreshed on every sync</strong>, so moving a workflow in n8n moves it in Cronsole — its
+id, history and favorites stay put.</li>
+<li><strong>A failed folder read never fails the sync.</strong> The tasks still arrive, without their folders,
+and the sync says why.</li>
+<li><strong>Not on n8n Cloud</strong> — its database is not reachable. Recategorize in Cronsole instead; sync
+never overwrites a category. An instance with <code>DB_TABLE_PREFIX</code> set is
+not supported yet.</li>
+</ul>
+<hr>
+<h2 id="health-and-run-history" tabindex="-1">Health and run history</h2>
+<p>Each sync reads the workflow&#39;s recent executions. The health score uses n8n&#39;s own words: <code>success</code>
+is clean; <code>error</code> and <code>crashed</code> are failures; <code>canceled</code> is a warning; <code>running</code> and <code>waiting</code> are not
+outcomes yet. Three failed runs in a row is critical.</p>
+<p><strong>Run History → Runs on the platform</strong> lists the executions live. Opening one shows:</p>
+<ul>
+<li>the nodes that ran, in order,</li>
+<li>how it was started (<em>Schedule or other trigger</em>, <em>Manual run in the editor</em>, <em>Webhook</em>, …), how long
+it took, and where a failed run stopped,</li>
+<li>n8n&#39;s error message, and a link to the execution&#39;s page in n8n.</li>
+</ul>
+<p><strong>The data each node produced is not shown</strong> — it stays in n8n, one click away. An instance prunes
+old executions, so an old run can age out of the list while the workflow is perfectly healthy.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>There is no next-run time.</strong> n8n does not report one, and a time computed from the cron would
+disagree with n8n&#39;s own scheduler.</li>
+<li><strong>The UTC schedule uses today&#39;s offset.</strong> Across a daylight-saving change the stored cron is an
+hour out until the next sync — the same as Gemini.</li>
+<li><strong>Health comes from your syncs, not a probe.</strong> <code>getHealth</code> runs every 45 seconds per open tab;
+probing would load your instance to answer a question sync already answers.</li>
+<li><strong>Disconnecting removes the tracked rows and changes nothing in n8n.</strong></li>
+</ul>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<p>There are none for n8n. Cronsole does not create n8n workflows, so a template would have nowhere to
+go. Build the workflow in n8n, or start from <a href="https://n8n.io/workflows/">n8n&#39;s own template library</a>.</p>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/"><strong>Schedule Trigger node</strong></a></td>
+<td align="left">The rules Cronsole converts to cron.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.n8n.io/api/"><strong>n8n public API</strong></a> and <a href="https://docs.n8n.io/api/authentication/"><strong>API keys</strong></a></td>
+<td align="left">The key Cronsole reads workflows and executions with.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/"><strong>Instance-level MCP server</strong></a></td>
+<td align="left">The token and the per-workflow switch that <strong>Run now</strong> needs.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.n8n.io/hosting/configuration/environment-variables/timezone-localization/"><strong>Time zone settings</strong></a></td>
+<td align="left"><code>GENERIC_TIMEZONE</code>, the value Cronsole asks you for.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="vercel-cron.html"><span>Previous</span>Vercel Cron</a><a class="next" href="mcp-server.html"><span>Next</span>MCP server</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#the-time-zone-and-why-cronsole-asks-for-it">The time zone, and why Cronsole asks for it</a></li>
+          <li><a href="#run-now">Run now</a></li>
+          <li><a href="#the-two-refusals">The two refusals</a></li>
+          <li><a href="#what-becomes-a-task">What becomes a task</a></li>
+          <li class="sub"><a href="#schedules-with-no-cron">Schedules with no cron</a></li>
+          <li><a href="#folders">Folders</a></li>
+          <li><a href="#health-and-run-history">Health and run history</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

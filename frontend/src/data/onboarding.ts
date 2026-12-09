@@ -32,7 +32,7 @@ export const GETTING_STARTED_STEPS: OnboardingStep[] = [
       "The source list on the left has a dot beside each connected source; hover it for the state. " +
       "Explore sources, at the bottom of that list, adds GitHub Actions, n8n, Claude and the rest. " +
       "On Windows and the dot is not green? Start the agent.",
-    link: { label: 'Windows Agent Setup Guide', url: `${DOCS_BASE}/docs/user-guides/guides/Agent_Setup_Guide.md` }
+    link: { label: 'Windows Agent Setup Guide', url: `https://cronsole.ai-automation-tools.dev/docs/agent-setup.html` }
   },
   {
     icon: '📥',
@@ -73,17 +73,17 @@ export const HELP_GUIDES: HelpLink[] = [
   {
     label: 'UI User Guide',
     description: 'Every screen in order — dashboard, task details, categories, templates, sources',
-    url: `${DOCS_BASE}/docs/user-guides/guides/UI_User_Guide.md`
+    url: `https://cronsole.ai-automation-tools.dev/docs/ui-guide.html`
   },
   {
     label: 'Sources',
     description: 'Every source in one table, with a guide for each: what Cronsole can do there, and what it will not',
-    url: `${DOCS_BASE}/docs/user-guides/sources/README.md`
+    url: `https://cronsole.ai-automation-tools.dev/docs/sources.html`
   },
   {
     label: 'Windows Agent Setup Guide',
     description: 'Install, verify, and troubleshoot the local agent',
-    url: `${DOCS_BASE}/docs/user-guides/guides/Agent_Setup_Guide.md`
+    url: `https://cronsole.ai-automation-tools.dev/docs/agent-setup.html`
   },
   {
     label: 'Template Catalog',

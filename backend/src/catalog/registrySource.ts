@@ -22,6 +22,9 @@ import type { TemplateCatalogSource } from './source.js';
 
 type FetchImpl = typeof fetch;
 
+// A registry host that accepts the connection and never answers must not hang a sync.
+const FETCH_TIMEOUT_MS = 10_000;
+
 export interface RegistrySourceOptions {
   /** Base URL of the registry, e.g. https://cdn.example.com/cronsole-registry */
   baseUrl: string;
@@ -87,7 +90,7 @@ export class RegistryCatalogSource implements TemplateCatalogSource {
   }
 
   private async fetchAll(): Promise<RegistryTemplate[]> {
-    const indexRes = await this.fetchImpl(joinUrl(this.baseUrl, 'index.json'));
+    const indexRes = await this.fetchImpl(joinUrl(this.baseUrl, 'index.json'), { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!indexRes.ok) {
       throw new Error(`index.json HTTP ${indexRes.status}`);
     }
@@ -95,7 +98,9 @@ export class RegistryCatalogSource implements TemplateCatalogSource {
 
     const templates: RegistryTemplate[] = [];
     for (const entry of index.templates) {
-      const res = await this.fetchImpl(joinUrl(this.baseUrl, entry.path));
+      const res = await this.fetchImpl(joinUrl(this.baseUrl, entry.path), {
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
       if (!res.ok) {
         throw new Error(`${entry.path} HTTP ${res.status}`);
       }

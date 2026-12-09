@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MCP server · Cronsole docs</title>
+  <meta name="description" content="Drive Cronsole in natural language from Claude, Codex, Cursor, or any MCP host —
+  list, run, and create scheduled tasks without leaving your assistant." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/mcp-server.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="MCP server · Cronsole docs" />
+  <meta property="og:description" content="Drive Cronsole in natural language from Claude, Codex, Cursor, or any MCP host —
+  list, run, and create scheduled tasks without leaving your assistant." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/mcp-server.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page aria-current="page">MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Guides</p>
+    <h1>MCP server</h1>
+    <p class="lede">Drive Cronsole in natural language from Claude, Codex, Cursor, or any MCP host —
+  list, run, and create scheduled tasks without leaving your assistant.</p>
+    <div class="prose">
+<h2 id="what-it-is" tabindex="-1">What it is</h2>
+<p>The <strong>Cronsole MCP server</strong> (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/mcp-server/README.md"><code>mcp-server/</code></a>) is a
+<a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that exposes Cronsole&#39;s REST
+API as a set of tools an AI assistant can call. Ask Claude <em>&quot;what scheduled tasks do I have
+that failed recently?&quot;</em> or <em>&quot;create a daily database backup from the backup template at 2am&quot;</em>
+and it calls straight through to your running Cronsole backend.</p>
+<p>It&#39;s a <strong>thin wrapper</strong> — it holds no logic of its own. Every tool is a call to a backend
+route, so all of Cronsole&#39;s guarantees (per-user scoping, no-shell command structuring, signed
+agent commands, cron→trigger conversion) stay server-side where they&#39;re already tested. It
+speaks MCP over <strong>stdio</strong> and authenticates as <strong>one user</strong> via a token you provide.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> This is the same &quot;single pane of glass&quot; you get in the dashboard, reached through your AI
+assistant instead of the browser. Anything the MCP server can do, your Cronsole user account
+can do.</p>
+</div>
+<p>This guide is the <strong>user guide</strong>: setup, every host, and what each tool is for. For the package
+itself (each tool&#39;s exact behavior, build, tests, design), see the
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/mcp-server/README.md">mcp-server README</a>; for a one-page card with every tool name, see
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/mcp-server.md"><code>docs/mcp-server.md</code></a>.</p>
+<h2 id="the-tools" tabindex="-1">The tools</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">What you&#39;d ask for</th>
+<th align="left">Backend route</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>list_tasks</code></strong></td>
+<td align="left">&quot;List my Windows tasks&quot;, &quot;which tasks failed?&quot;, &quot;show tasks in the Backup category&quot;</td>
+<td align="left"><code>GET /api/tasks</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>run_task</code></strong></td>
+<td align="left">&quot;Run the nightly backup now&quot;, &quot;run my disk check and tell me what it found&quot;</td>
+<td align="left"><code>POST /api/tasks/:id/run</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_templates</code></strong></td>
+<td align="left">&quot;What backup templates are there?&quot;, &quot;show AI agent templates&quot;</td>
+<td align="left"><code>GET /api/templates</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_folders</code></strong></td>
+<td align="left">&quot;Which Task Scheduler folders can I create a task in?&quot;</td>
+<td align="left"><code>GET /api/tasks/folders</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_task</code></strong></td>
+<td align="left">&quot;Run <code>C:\jobs\nightly.ps1</code> every weekday at 6am&quot; — any command you already know</td>
+<td align="left"><code>POST /api/tasks</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_task_from_template</code></strong></td>
+<td align="left">&quot;Create a daily repo digest from the Claude Code template at 7am, in the Dev folder&quot;</td>
+<td align="left"><code>POST /api/templates/:id/apply</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_native_task</code></strong></td>
+<td align="left">&quot;Ping my health endpoint every 15 minutes and POST this JSON to the webhook&quot;</td>
+<td align="left"><code>POST /api/tasks/native</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_native_program_task</code></strong></td>
+<td align="left">&quot;Run my cleanup script every night at 2am, retry twice if it fails, and let it run up to 3 hours&quot;</td>
+<td align="left"><code>POST /api/tasks/native</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_native_script_task</code></strong></td>
+<td align="left">&quot;Write me a script that prunes old logs and run it nightly&quot;</td>
+<td align="left"><code>POST /api/tasks/native</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_native_check_task</code></strong></td>
+<td align="left">&quot;Check every 5 minutes that my API returns healthy, and alert me if not&quot;</td>
+<td align="left"><code>POST /api/tasks/native</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>convert_schedule</code></strong></td>
+<td align="left">&quot;Will <code>0 9 * * 1</code> convert cleanly to a Windows trigger?&quot;, &quot;when will this actually run?&quot;</td>
+<td align="left"><code>POST /api/tasks/preview</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>get_task_history</code></strong></td>
+<td align="left">&quot;Did last night&#39;s backup work?&quot; — runs <strong>Cronsole</strong> performed</td>
+<td align="left"><code>GET /api/tasks/:id/executions</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_gemini_trigger</code></strong></td>
+<td align="left">&quot;Every Monday, summarise my repos and email me&quot; — creates a scheduled Gemini agent; reports back anything Cronsole&#39;s prompt preflight noticed</td>
+<td align="left"><code>POST /api/tasks</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_platform_runs</code></strong></td>
+<td align="left">&quot;Why did my scheduled task fail?&quot; — runs the <strong>platform</strong> recorded, which on Gemini, GitHub, Vercel and Windows is where they all are</td>
+<td align="left"><code>GET /api/tasks/:id/platform-runs</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>get_run_output</code></strong></td>
+<td align="left">&quot;What did that run actually do?&quot; — the output and the <strong>step list</strong>, one run at a time</td>
+<td align="left"><code>GET /api/tasks/:id/platform-runs/:runId/output</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>export_task</code></strong></td>
+<td align="left">&quot;Show me exactly what that task is registered to run&quot;, &quot;back this task up&quot; — or <strong>&quot;set this task up on my other machine&quot;</strong>, which asks for the <em>portable</em> format instead. Two formats: <code>native</code> (default — Task Scheduler XML, or Cronsole JSON) is the faithful backup; <code>format: &#39;template&#39;</code> is portable, <strong>drops platform-specific settings so it is not a backup</strong>, and is the only one that works with the agent offline or on a <strong>Claude routine</strong></td>
+<td align="left"><code>GET /api/tasks/:id/export[?format=]</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>import_task</code></strong></td>
+<td align="left">&quot;Set that task up on this machine too&quot; — recreates a <strong>Cronsole-native</strong> task from a <code>.json</code> you exported. Windows tasks are <code>.xml</code> and go through Tools → Restore in the app</td>
+<td align="left"><code>POST /api/tasks/import</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_task_archives</code></strong></td>
+<td align="left">&quot;What have I deleted recently?&quot; — the definitions Cronsole kept when tasks were deleted, and whether each can be rebuilt</td>
+<td align="left"><code>GET /api/tools/task-archives</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>restore_task_archive</code></strong></td>
+<td align="left">&quot;Bring back the nightly digest I deleted&quot; — rebuilds it as a <strong>new</strong> task on its old schedule. The old run history does not come back</td>
+<td align="left"><code>POST /api/tools/task-archives/:id/restore</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_task_secrets</code></strong></td>
+<td align="left">&quot;Why won&#39;t that task run?&quot; — which secrets a Cronsole-native job needs and which are actually set, <strong>by name only</strong>. No Cronsole API returns a secret&#39;s value, and no MCP tool can set one</td>
+<td align="left"><code>GET /api/tasks/:id/secrets</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>set_task_status</code></strong></td>
+<td align="left">&quot;Disable the nightly backup for now&quot;, &quot;turn it back on&quot;</td>
+<td align="left"><code>PATCH /api/tasks/:id/status</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>update_task_schedule</code></strong></td>
+<td align="left">&quot;Move the digest to 7am on weekdays&quot; · &quot;Make the backup on-demand only&quot; (<code>schedule: null</code>, native/Windows)</td>
+<td align="left"><code>PATCH /api/tasks/:id/schedule</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>update_task_action</code></strong></td>
+<td align="left">&quot;Point that task at the new script path&quot;</td>
+<td align="left"><code>PATCH /api/tasks/:id/actions</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>update_native_job</code></strong></td>
+<td align="left">&quot;Point that Cronsole-native task at the new URL&quot;, &quot;make it run my script instead&quot; — for native tasks; Windows uses <code>update_task_action</code></td>
+<td align="left"><code>PATCH /api/tasks/:id/job</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>rename_task</code></strong></td>
+<td align="left">&quot;Call that one &#39;Nightly report&#39; instead&quot; — renames it <strong>in Cronsole only</strong>; Task Scheduler still shows the original name. Refused for GitHub Actions, Vercel, n8n, Gemini and Claude scheduled tasks, whose names come from the platform — the answer says where to rename it</td>
+<td align="left"><code>PATCH /api/tasks/:id</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>untrack_task</code></strong></td>
+<td align="left">&quot;Stop showing all those Microsoft tasks&quot;, &quot;I imported that folder by mistake&quot; — removes it from Cronsole, <strong>leaves the scheduled task running</strong>. For a <em>declared</em> Claude scheduled task, disconnect that instead — an OAuth-discovered one works here</td>
+<td align="left"><code>POST /api/tasks/:id/untrack</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_platforms</code></strong></td>
+<td align="left">&quot;What can Cronsole actually do with Windows?&quot; — per platform, whether it is a <strong>controller</strong> or a read-only <strong>observer</strong>, then which actions work here, which are untested, and which are impossible</td>
+<td align="left"><code>GET /api/tools/platforms</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_claude_routines</code></strong></td>
+<td align="left">&quot;Can you manage my Claude scheduled tasks?&quot; — reports whether this install can reach the full scheduled-tasks API, plus any connected with their own token</td>
+<td align="left"><code>GET /api/tools/platforms/claude/routines</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>create_claude_routine</code></strong></td>
+<td align="left">&quot;Every weekday at 7am, review yesterday&#39;s PRs in my repo and post a summary&quot; — creates a real Claude Code scheduled task. Needs you signed into the Claude Code CLI on the machine running Cronsole</td>
+<td align="left"><code>POST /api/tasks</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>connect_claude_routine</code></strong></td>
+<td align="left">&quot;Add my nightly PR review scheduled task&quot; — stores its id and token so you can trigger it. For ones that already exist, and the only path when Cronsole can&#39;t read your Claude Code session</td>
+<td align="left"><code>POST /api/tools/platforms/claude/routines</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>edit_claude_routine</code></strong></td>
+<td align="left">&quot;I pasted the wrong scheduled task id&quot; — fixes it <strong>without asking for the token again</strong></td>
+<td align="left"><code>PATCH /api/tools/platforms/claude/routines/:id</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>disconnect_claude_routine</code></strong></td>
+<td align="left">&quot;Forget that scheduled task&quot; — removes it and its task from Cronsole; <strong>it keeps running at claude.ai</strong>. The way to take a <em>declared</em> Claude task off the dashboard — one discovered via OAuth uses <code>untrack_task</code> instead</td>
+<td align="left"><code>DELETE /api/tools/platforms/claude/routines/:id</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>sync_tasks</code></strong></td>
+<td align="left">&quot;Import my Backups folder&quot;, &quot;refresh everything&quot; — importing needs the category named; a bare refresh adds nothing new. The result says what the sync <strong>covered</strong>, not only what it kept, so &quot;nothing imported&quot; can be told apart from &quot;nothing seen&quot;. The <em>missing</em> figure is how many rows are <code>MISSING</code> now, not only how many this pass newly flagged</td>
+<td align="left"><code>POST /api/tasks/sync</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>get_diagnostics</code></strong></td>
+<td align="left">&quot;Why isn&#39;t this working?&quot; — checks Cronsole itself: the agent, the database, the scheduler, the catalog, token expiry. Ask before <code>get_task_health</code>, which assumes Cronsole can see your tasks at all</td>
+<td align="left"><code>GET /api/tools/diagnostics</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>get_task_health</code></strong></td>
+<td align="left">&quot;What&#39;s broken?&quot; — every task scored and ranked worst-first, with the evidence for each verdict</td>
+<td align="left"><code>GET /api/tools/task-health</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>list_run_history</code></strong></td>
+<td align="left">&quot;What failed this month?&quot; — across all tasks, unlike the per-task history</td>
+<td align="left"><code>GET /api/tools/history</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>delete_task</code></strong> ⚠️</td>
+<td align="left">&quot;Delete the old test task&quot; — <strong>Cronsole-native tasks only</strong>, backed up first, and <strong>off by default</strong>; see below</td>
+<td align="left"><code>DELETE /api/tasks/:id/native</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>delete_template</code></strong> ⚠️</td>
+<td align="left">&quot;Delete that test template I imported&quot; — only templates you <strong>imported or saved from a task</strong>; one synced from the built-in catalog is refused (it would come back on the next sync). Tasks made from it keep running. <strong>Off by default</strong>, same switch as <code>delete_task</code></td>
+<td align="left"><code>DELETE /api/templates/:id</code></td>
+</tr>
+</tbody></table></div>
+<p><strong><code>run_task</code> reports two different kinds of bad news, and they mean opposite things.</strong> A
+Cronsole-native job runs <em>inside</em> the request, so if it executes and fails — a check whose endpoint
+is down, a script that exits non-zero — that comes back as a <strong>normal result</strong> saying the run
+failed, with the measurement that failed it. That is a finding about your system, and re-running it
+will not change anything. A <strong>tool error</strong> means the run could not be started at all: the agent is
+offline, the scheduled task is paused, the id is wrong. Only the second one is worth retrying, and only the
+first one means the thing you were monitoring is actually broken. (Windows and Claude tasks can only
+produce the second kind — Cronsole hands the task to them and does not wait, so what it reports is
+whether the handoff worked. Use <code>get_task_history</code> for what a Windows task actually did.)</p>
+<p><strong><code>create_task</code> vs. <code>create_task_from_template</code>:</strong> use <code>create_task</code> when you already know the
+command to run — it&#39;s the direct path, and it&#39;s what the dashboard&#39;s New Task modal has always
+done. Use the template version when you want a <em>tested recipe</em> for a known use case (database
+backup, git fetch, webhook ping), including a sane default schedule and declared parameters.
+Asking for &quot;a task that runs this script&quot; through a template means inventing a template to fit,
+which is backwards.</p>
+<p><strong>Filing a task in a folder that doesn&#39;t exist yet.</strong> By default Cronsole refuses: it creates only
+its own <code>\Cronsole</code> folder, because the agent runs <strong>elevated</strong> and a folder it creates needs
+administrator rights to delete again. If you genuinely want a new folder, <code>create_task</code> and
+<code>create_task_from_template</code> both take <strong><code>createFolder: true</code></strong>, and the reply names every folder it
+made — as does the <strong>New folder…</strong> row in the dashboard&#39;s <em>Task Scheduler folder</em> box, which is the
+same opt-in. Two things worth knowing before
+you ask for it: a <strong>misspelled folder name becomes a real, permanent folder</strong> (Cronsole never
+removes it for you), and it does <strong>not</strong> let a task be filed under <code>\Microsoft\</code> — that stays
+refused either way, so Windows&#39; own scheduled tasks can&#39;t be overwritten. Ask your assistant to
+list folders first if you&#39;re not sure what already exists.</p>
+<p><strong><code>platform</code> accepts <code>GITHUB_ACTIONS</code></strong> (2026-08-23) and <strong><code>VERCEL_CRON</code></strong> (2026-08-24) — two
+<strong>read-only</strong> sources. Their tasks list, filter and report health like any other, and every verb
+that would change one is refused with a <code>400</code>. <code>list_platforms</code> is the authority on that, as it is
+for every platform; do not infer a capability from a task being listed.</p>
+<p><strong><code>VERCEL_CRON</code> never reports a last run result</strong>, and that is permanent rather than pending:
+Vercel publishes no run history for a cron job, so its tasks show a schedule and stay at <code>unknown</code>
+health however well they are running. Read that as <em>no evidence</em>, not as a problem — and do not
+suggest a sync or a reconnect to &quot;fix&quot; it, because nothing will.</p>
+<p><strong><code>platform</code> also accepts <code>N8N</code></strong> (2026-10-04) — workflows on one n8n instance. It reads like the two
+above but <strong>does</strong> report run outcomes, so its tasks get real health and
+<code>run_task</code> works once an MCP access token is stored on the n8n card (2026-10-05; without one it
+refuses and names the setup), and
+<code>list_platform_runs</code> / <code>get_run_output</code> return the platform&#39;s executions (the nodes that ran, the
+error, and a link to the run in n8n). An <code>N8N</code> task with no schedule usually means the instance time
+zone is not set on the connection — n8n&#39;s API does not report it — or the rule (every 2 weeks,
+seconds, several rules) has no cron equivalent; the task&#39;s metadata says which.</p>
+<p><strong><code>platform</code> also accepts <code>GEMINI_TRIGGERS</code></strong> (2026-08-24), and it is the opposite case in every
+respect — the <strong>only hosted source that is not read-only</strong>. Run, pause, create and delete all reach
+real endpoints there, so an assistant that has learned &quot;hosted means read-only&quot; from the two above
+will be wrong about this one. It reports real run outcomes too.</p>
+<p>Three things about it are worth an assistant knowing before it explains a screen:</p>
+<ul>
+<li><strong>A <code>DISABLED</code> Gemini trigger may not have been disabled by a person.</strong> Gemini pauses a trigger
+itself after repeated consecutive failures. <code>get_task_health</code> says which, and resuming it with
+<code>set_task_status</code> clears the pause and not the cause.</li>
+<li><strong>A trigger cannot be changed once it exists.</strong> <code>update_task_schedule</code> and <code>update_task_action</code>
+are both refused with a 400: the preview API&#39;s update endpoint takes a trigger&#39;s status and
+display name and nothing else, so a schedule is fixed at the moment of creation. Over MCP the
+only path is a fresh <code>create_gemini_trigger</code> plus <code>delete_task</code>, which produces a <strong>new</strong> task.
+In the app, <strong>Recreate with changes</strong> rebuilds the trigger and keeps the task. Say that plainly
+rather than quietly recreating.</li>
+<li><strong>Creating one takes a prompt, not a command</strong>, through <code>create_gemini_trigger</code> (not
+<code>create_task</code>). Its sandbox reaches only the domains you pass in <code>allowlist</code>; with none, the agent
+can reach nothing outside it, so say so rather than letting someone assume it can reach their
+repository.</li>
+</ul>
+<p><code>list_tasks</code> and <code>list_templates</code> accept optional filters (<code>platform</code>, <code>status</code>, <code>category</code>,
+<code>search</code>) and are bounded (default 50 results, with an honest &quot;showing N of M&quot; note). A task&#39;s
+<code>status</code> can be <strong><code>MISSING</code></strong> — tracked by Cronsole but gone from the platform on the last sync
+(a native delete, or an offline agent / unreadable folder — the same from here); it self-heals
+to ACTIVE/DISABLED when the task reappears, so <code>list_tasks(status: &quot;MISSING&quot;)</code> answers &quot;what did
+I lose?&quot;.
+<code>create_task_from_template</code> fills the template&#39;s <code>{{placeholder}}</code> parameters from the values
+you pass. <code>create_task</code> is gated to the platforms a <strong>command line</strong> can be scheduled on
+(<strong>Windows Task Scheduler</strong> + <strong>Cronsole-native</strong>); <code>create_task_from_template</code> also accepts
+<strong><code>CLAUDE_CODE</code></strong> and <strong><code>GEMINI_TRIGGERS</code></strong>, because on both a template&#39;s &quot;command&quot; is a
+<em>prompt</em>. Applying a Claude one creates a real Claude Code scheduled task, with optional
+<strong><code>repositoryUrls</code></strong> for the repositories it may check out. That one needs a Claude Code session
+on the machine running the backend; without one the call returns a <code>400</code> saying so, so ask your
+assistant to check <code>list_claude_routines</code> → <code>session.mode</code> first.
+A <strong>Gemini</strong> template is a prompt <em>plus a grant</em>: it carries <strong><code>agentTools</code></strong>, the reach the
+created trigger keeps for as long as it exists, and <code>list_templates</code> returns it so your assistant
+can tell you what it will be able to do before it creates anything. Where a tool names a
+<strong>saved MCP server</strong> (<code>preset</code>), the credential lives on your Gemini connection and is sent to
+Google at create time — the template never holds one, and a name you have not saved is refused
+with the list of the ones you have rather than creating a trigger that cannot authenticate. A
+Gemini trigger cannot be edited afterwards; changing its prompt or schedule is <strong>Recreate with
+changes</strong> on the task. Their optional <strong><code>folder</code></strong> chooses the
+real Task Scheduler folder the task lands in — default <code>\Cronsole</code>, and it becomes the task&#39;s
+category in Cronsole. Any <em>other</em> folder must already exist: removing a Task Scheduler folder
+needs elevation, so Cronsole won&#39;t leave behind one you&#39;d have to delete by hand. <strong><code>list_folders</code>
+is how your assistant finds one</strong> — it shows every real folder, its task count, and whether a
+task can be created there. Folders it can&#39;t use (like <code>\Microsoft\…</code>) are shown as <em>not
+writable</em> rather than hidden, so you get &quot;that one&#39;s refused&quot; instead of a confusing silence.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Stopping a task: disable it, don&#39;t re-schedule it.</strong> If your assistant offers to &quot;pause&quot; a
+task by giving it a rare cron (once a year, Feb 30), don&#39;t let it — a cron Cronsole can&#39;t
+express natively is replaced with an <strong>hourly</strong> trigger, so that makes it run <em>more</em>, not
+less. <code>set_task_status</code> with <code>DISABLED</code> is the honest way, and it&#39;s fully reversible.</p>
+</div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>What you still can&#39;t do over MCP.</strong> Importing <em>templates</em>, saving a task as a template, and
+pairing an agent are dashboard/REST only. Task <strong>management</strong> — sync, enable/disable,
+re-schedule, edit, history, export, delete — is covered by the tools above.</p>
+</div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong><code>\Microsoft\</code> and its descendants are refused.</strong> Windows keeps its own scheduled tasks
+there, and registering a same-named task in the same folder <strong>silently overwrites</strong> the
+existing one — so a plausible-sounding request could destroy a real system task with no
+error. The refusal is enforced in the backend <em>and</em> independently in the agent, which is the
+process that holds the elevation.</p>
+</div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>No AI tool can set a secret, and that is deliberate.</strong>
+A Cronsole-native job keeps its credentials in an encrypted per-task store and refers to them by
+name — <code>${secret.API_TOKEN}</code> in a URL, a header value, a request body, a program argument or an
+environment value. Your assistant can <strong>write the reference</strong> when it creates a task, and can ask
+<code>list_task_secrets</code> which ones are still unset. It cannot store the value: a tool call goes through
+the model&#39;s context and into your AI host&#39;s history file, which is exactly where a credential
+should not be. <strong>Enter values in Cronsole</strong> — open the task → Edit → Secrets. Until one is set the
+task refuses to start rather than running with a blank credential, and every create, import,
+restore and template apply says so by name. A reference written <code>${secret.NAME?}</code> is optional: left
+unset it becomes an empty string and never blocks a run. See <a href="ui-guide.html#secrets">Secrets</a>.</p>
+</div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>What&#39;s safe, what&#39;s real, and what&#39;s off by default.</strong></p>
+<ul>
+<li><strong>Read-only, call freely:</strong> <code>list_*</code>, <code>get_task_history</code>, <code>list_platform_runs</code>, <code>get_run_output</code>, <code>export_task</code>, <code>convert_schedule</code>.</li>
+<li><strong><code>import_task</code> and <code>restore_task_archive</code> create a task, and both are on by default.</strong> That is
+the mirror of the rule below: deleting is behind a flag, undoing a delete is not — a switch that
+protects you from a bad delete should not also stop you fixing one. Each makes a <strong>new</strong> task
+rather than reviving the old one, so nothing is overwritten and importing the same file twice
+leaves you with two tasks.</li>
+<li><strong>Real effects on your machine:</strong> <code>run_task</code>, <code>create_task</code>, <code>create_native_task</code>, <code>create_native_program_task</code>, <code>create_native_script_task</code>, <code>create_native_check_task</code>,
+<code>create_task_from_template</code> (running / registering tasks) and <code>set_task_status</code>,
+<code>update_task_schedule</code>, <code>update_task_action</code> (changing them). Same guardrails as clicking
+<strong>Run Now</strong>, <strong>Apply</strong>, or <strong>Edit</strong> in the dashboard — and all of them are reversible.</li>
+<li><strong><code>untrack_task</code> removes a task from Cronsole but not from your machine.</strong> The scheduled task
+stays where it is and keeps running; Cronsole just stops tracking it (and forgets its Cronsole
+run history). Use this to tidy a cluttered dashboard or undo an import you didn&#39;t mean to do
+— importing that folder again brings it back.</li>
+<li><strong><code>delete_task</code> cannot touch a Windows task at all.</strong> It deletes <strong>Cronsole-native</strong> tasks
+only — the HTTP and script jobs Cronsole itself runs — and refuses anything else. So your
+assistant can never destroy a scheduled task on your machine, no matter how it&#39;s asked. To get
+a Windows task off the dashboard it has <code>untrack_task</code> (which leaves it running); to genuinely
+delete one, you do it yourself in the Cronsole UI.</li>
+<li><strong>And what it <em>can</em> delete, it backs up first.</strong> Cronsole saves the task&#39;s full definition and
+its last 20 runs before deleting, and <strong>refuses to delete at all if that backup fails</strong> —
+leaving the task untouched. You can list and read those backups later, so a native task deleted
+by mistake can be rebuilt.</li>
+<li><strong><code>delete_task</code> and <code>delete_template</code> are still OFF unless you turn them on.</strong> Set
+<code>CRONSOLE_MCP_ALLOW_DESTRUCTIVE=true</code> in your host&#39;s environment to expose them; otherwise your
+assistant won&#39;t even see the tools. That switch is deliberately <em>yours</em> — a tool parameter
+like &quot;confirm: true&quot; would just be the assistant reassuring itself.</li>
+</ul>
+</div>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>By default this server lets the assistant run programs on your machine.</strong> <code>create_task</code>,
+<code>update_task_action</code>, the native script and program creators and <code>run_task</code> are always
+available. A Windows task can be created with <code>runLevel: highest</code>, which runs it as
+administrator. The native creators never do: native jobs run inside the backend, which has no
+administrator rights. Only the two delete tools are behind a switch. That is deliberate: a scheduler
+you cannot schedule with is not much use. If you only want the assistant to look, set
+<code>CRONSOLE_MCP_READONLY=true</code> and it gets the reading tools and nothing else.</p>
+</div>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>A <code>SUCCESS</code> in <code>get_task_history</code> means &quot;Cronsole dispatched it and it reported success&quot;</strong> —
+a task that hangs forever reports exactly the same thing. If you suspect a hang, check
+Windows&#39; own <code>LastTaskResult</code> rather than trusting Cronsole&#39;s report of itself. Equally, an
+<strong>empty</strong> history doesn&#39;t mean the task never ran: Cronsole records manual runs and native
+fires, while a Windows task firing on its own trigger is recorded by Windows.</p>
+</div>
+<h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+<ul>
+<li>A <strong>running Cronsole backend</strong> reachable over HTTP (local dev default <code>http://localhost:3000</code>).
+See <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/setup/README.md">Setup</a> or the <a href="https://github.com/ai-automation-tools/cronsole/blob/main/README.md#-quick-start">Quick Start</a>.</li>
+<li><strong>Node.js</strong> (the same LTS the backend uses) to run the server.</li>
+<li>A <strong>user JWT</strong> for the account whose tasks you want to manage (below).</li>
+</ul>
+<h2 id="configure-build" tabindex="-1">Configure &amp; build</h2>
+<p>From the repo root:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>cd mcp-server
+npm install
+npm run build      # tsc → dist/
+</code></pre></div>
+<p>Configuration is via environment variables (see <a href="https://github.com/ai-automation-tools/cronsole/blob/main/mcp-server/.env.example"><code>mcp-server/.env.example</code></a>):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Variable</th>
+<th align="center">Required</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>CRONSOLE_TOKEN</code></td>
+<td align="center">✅</td>
+<td align="left">—</td>
+<td align="left">A user JWT sent as <code>Authorization: Bearer &lt;token&gt;</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>CRONSOLE_API_URL</code></td>
+<td align="center"></td>
+<td align="left"><code>http://localhost:3000/api</code></td>
+<td align="left">Backend REST base URL (include <code>/api</code>). Plain <code>http://</code> to a non-loopback host logs a stderr warning: the token would cross the network in clear.</td>
+</tr>
+<tr>
+<td align="left"><code>CRONSOLE_TIMEOUT_MS</code></td>
+<td align="center"></td>
+<td align="left"><code>15000</code></td>
+<td align="left">Per-request timeout. <code>run_task</code> waits at least 2 minutes, because a native Run now answers when the job ends; past that it answers <em>Still running</em>.</td>
+</tr>
+<tr>
+<td align="left"><code>CRONSOLE_MCP_ALLOW_DESTRUCTIVE</code></td>
+<td align="center"></td>
+<td align="left"><code>false</code></td>
+<td align="left">Expose the <strong><code>delete_task</code></strong> and <strong><code>delete_template</code></strong> tools (the second deletes only templates you imported or saved, never the built-in catalog). It deletes <strong>Cronsole-native tasks only</strong> and backs each one up first, so it can&#39;t reach a Windows task — but both stay off unless you set this to <code>true</code> or <code>1</code> (anything else, including a typo, leaves them off). When off, your assistant doesn&#39;t see either tool at all. Prefer disabling a task to deleting it.</td>
+</tr>
+<tr>
+<td align="left"><code>CRONSOLE_MCP_READONLY</code></td>
+<td align="center"></td>
+<td align="left">off</td>
+<td align="left">Expose <strong>only the tools that read</strong> (list, history, health, export, diagnostics). Create, run, modify and delete tools are absent from <code>tools/list</code>, whatever <code>CRONSOLE_MCP_ALLOW_DESTRUCTIVE</code> says. Any value except empty, <code>false</code> or <code>0</code> turns it on. It hides tools; the token itself can still do everything, so keep the token private.</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> The server reads its <strong>process environment</strong> (<code>CRONSOLE_TOKEN</code> alone also falls back to the Windows User environment, then a <code>.env</code> in <code>mcp-server/</code> or the repo root), so copying
+<code>.env.example</code> to <code>.env.local</code> does nothing by itself. Either set the vars in your host&#39;s
+<code>env</code> block (below), or export <code>CRONSOLE_TOKEN</code> in the environment you launch the host from:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>[Environment]::SetEnvironmentVariable(&#39;CRONSOLE_TOKEN&#39;, &#39;&lt;jwt&gt;&#39;, &#39;User&#39;)   # Windows, persistent
+</code></pre></div>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>export CRONSOLE_TOKEN=&#39;&lt;jwt&gt;&#39;                                              # POSIX
+</code></pre></div>
+<p><strong>On Windows, a fresh terminal is required</strong> — a process inherits its environment from its
+parent, so an already-open terminal keeps handing the <em>old</em> environment to everything it
+launches. Restarting your MCP host inside that terminal won&#39;t pick up a newly set variable.</p>
+</div>
+<h3 id="getting-a-token" tabindex="-1">Getting a token</h3>
+<p>The MCP server acts as one Cronsole user, authenticating with a JWT. Issue one from the dashboard —
+no signing secret, no database lookup, no Node.</p>
+<p><strong>1. Open Settings → Account → API tokens</strong> and click <strong>New API token</strong>.</p>
+<p><strong>2. Name it, pick a lifetime, confirm with your password.</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="left">Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Name</strong></td>
+<td align="left">What it is for — <em>&quot;Claude Code on my desktop&quot;</em>. It is how you will recognise it later when deciding what to revoke.</td>
+</tr>
+<tr>
+<td align="left"><strong>Expires</strong></td>
+<td align="left"><strong>30 / 60 / 90 days, or never.</strong> 30 days is the default.</td>
+</tr>
+<tr>
+<td align="left"><strong>Password</strong></td>
+<td align="left">Required even though you are already signed in. This mints a credential that can outlive every session, so a borrowed open tab must not be enough to create one.</td>
+</tr>
+</tbody></table></div>
+<p><strong>3. Copy the token immediately.</strong> It is shown <strong>once</strong>. Nothing stores it — only its <code>jti</code>, which
+is what makes revocation possible — so there is no reveal endpoint and cannot be one.</p>
+<p><strong>4. Export it</strong> as <code>CRONSOLE_TOKEN</code> in the environment your MCP host launches from. On Windows a
+newly-set variable needs a <strong>fresh terminal</strong> — a process inherits its parent&#39;s environment.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>Prefer &quot;never expires&quot; for a machine you control, and revoke rather than rotate.</strong> An expired
+token makes the MCP server <em>refuse to start</em>, so its tools go <strong>missing</strong> rather than erroring —
+which reads as &quot;the integration is broken&quot; rather than &quot;my credential lapsed&quot;
+(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token">troubleshooting #8</a>).
+A never-expiring token removes that failure mode entirely, and is only safe to offer <em>because</em>
+you can revoke it: <strong>Settings → Account → API tokens → Revoke</strong> kills one token immediately,
+without touching any other client.</p>
+</div>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> The token is a real credential — keep it in your environment or your host&#39;s env block, never in a
+committed file. The list shows each token&#39;s last-used date, so an unfamiliar one that is being
+used is worth revoking.</p>
+</div>
+<p><strong>These are separate from your browser session</strong>, which stays at 24h (<code>JWT_EXPIRES_IN</code>) regardless.
+That separation is the point: a long-lived credential for a client that cannot re-authenticate, and
+a short one for a tab that can.</p>
+<details>
+<summary>Alternative: a long-lived login token via <code>JWT_EXPIRES_IN</code></summary><p><code>JWT_EXPIRES_IN</code> in <code>backend/.env</code> sets how long a <strong>login</strong> token lasts (default <code>24h</code>, accepts a
+duration or a plain number of seconds). Raising it also works for the MCP server — log in with
+<code>curl</code> and use the returned <code>token</code> — but it lengthens <em>every</em> browser session too, including on a
+phone if you use <a href="remote-access.html">remote access</a>, and those tokens carry no <code>jti</code> so they
+<strong>cannot be revoked</strong> individually. Prefer an API token.</p>
+</details><details>
+<summary>Previously: hand-minting with <code>jsonwebtoken.sign</code></summary><p>Until 2026-08-15 this guide told you to run:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>node -e &quot;console.log(require(&#39;jsonwebtoken&#39;).sign({id:&#39;&lt;userId&gt;&#39;,email:&#39;&lt;email&gt;&#39;}, process.env.JWT_SECRET, {expiresIn:&#39;30d&#39;}))&quot;
+</code></pre></div>
+<p>That required the <strong>signing secret</strong>, a <code>userId</code> read out of the database, Node, and a shell — and
+it produced a token the product itself could not issue. Such tokens keep working until they expire
+and <strong>nothing tracks or revokes them</strong>, so replace one with an API token above; the only way to kill
+a hand-minted token is rotating <code>JWT_SECRET</code>, which signs out every client at once.</p>
+</details><h2 id="wire-it-into-your-assistant" tabindex="-1">Wire it into your assistant</h2>
+<p>The backend must be running and reachable at <code>CRONSOLE_API_URL</code>.</p>
+<h3 id="claude-code" tabindex="-1">Claude Code</h3>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>claude mcp add cronsole \
+  --env CRONSOLE_TOKEN=&lt;your-jwt&gt; \
+  --env CRONSOLE_API_URL=http://localhost:3000/api \
+  -- node /absolute/path/to/cronsole/mcp-server/dist/index.js
+</code></pre></div>
+<h3 id="claude-desktop-any-json-config-host" tabindex="-1">Claude Desktop / any JSON-config host</h3>
+<p>Add to <code>claude_desktop_config.json</code> (or the host&#39;s MCP config):</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;cronsole&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/to/cronsole/mcp-server/dist/index.js&quot;],
+      &quot;env&quot;: {
+        &quot;CRONSOLE_TOKEN&quot;: &quot;&lt;your-jwt&gt;&quot;,
+        &quot;CRONSOLE_API_URL&quot;: &quot;http://localhost:3000/api&quot;
+      }
+    }
+  }
+}
+</code></pre></div>
+<h3 id="codex" tabindex="-1">Codex</h3>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>codex mcp add cronsole \
+  --env CRONSOLE_TOKEN=&lt;your-jwt&gt; \
+  --env CRONSOLE_API_URL=http://localhost:3000/api \
+  -- node /absolute/path/to/cronsole/mcp-server/dist/index.js
+</code></pre></div>
+<h3 id="opencode" tabindex="-1">opencode</h3>
+<p>In <code>opencode.json</code>:</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;mcp&quot;: {
+    &quot;cronsole&quot;: {
+      &quot;type&quot;: &quot;local&quot;,
+      &quot;command&quot;: [&quot;node&quot;, &quot;/absolute/path/to/cronsole/mcp-server/dist/index.js&quot;],
+      &quot;environment&quot;: {
+        &quot;CRONSOLE_TOKEN&quot;: &quot;&lt;your-jwt&gt;&quot;,
+        &quot;CRONSOLE_API_URL&quot;: &quot;http://localhost:3000/api&quot;
+      }
+    }
+  }
+}
+</code></pre></div>
+<h3 id="antigravity" tabindex="-1">Antigravity</h3>
+<p>Open <strong>Manage MCP servers › View raw config</strong> and add the same <code>mcpServers.cronsole</code> block shown
+for Claude Desktop (<code>command</code>, <code>args</code>, <code>env</code>). That opens Antigravity&#39;s <code>mcp_config.json</code> under
+<code>~/.gemini/</code>. Go through the menu rather than a path, because Google&#39;s own docs name two different
+locations for the file. Then refresh the installed servers (or run <code>/mcp</code> in the CLI).</p>
+<h3 id="cursor-and-other-mcp-hosts" tabindex="-1">Cursor and other MCP hosts</h3>
+<p>Any host that launches a stdio MCP server works — point it at
+<code>node .../mcp-server/dist/index.js</code> with the same two env vars. The tools appear under the
+<code>cronsole</code> server once it connects.</p>
+<h3 id="working-inside-the-cronsole-repo" tabindex="-1">Working inside the Cronsole repo</h3>
+<p>If you&#39;re developing Cronsole itself, the root <code>.mcp.json</code> (seeded from
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/.mcp.json.example"><code>.mcp.json.example</code></a>) already carries a <code>cronsole</code> entry pointing at
+<code>./mcp-server/dist/index.js</code>, with <code>CRONSOLE_TOKEN</code> referenced as <code>${CRONSOLE_TOKEN}</code> so the
+committed config never holds the secret. Build the server, export the variable, and open a
+<strong>fresh terminal</strong> — then the tools appear automatically.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> That file mixes two different MCP surfaces. The other servers (context7, playwright, …) are
+<strong>dev tooling</strong> for <em>building</em> Cronsole. <code>cronsole</code> is a <strong>product component</strong> for <em>using</em> it —
+the only entry that needs a running backend and a token, and so the only one that can fail
+to start.</p>
+</div>
+<h2 id="try-it" tabindex="-1">Try it</h2>
+<p>Once connected, natural-language prompts map onto the tools:</p>
+<ul>
+<li><em>&quot;List my scheduled tasks that are disabled.&quot;</em> → <code>list_tasks(status: &quot;DISABLED&quot;)</code></li>
+<li><em>&quot;Which of my tasks last failed?&quot;</em> → <code>list_tasks</code> then filters on the last-run status.</li>
+<li><em>&quot;Show me the Developer Pack templates.&quot;</em> → <code>list_templates(search: &quot;dev&quot;)</code></li>
+<li><em>&quot;Does <code>*/15 9-17 * * 1-5</code> convert cleanly for Windows?&quot;</em> → <code>convert_schedule(...)</code></li>
+<li><em>&quot;Run <code>C:\jobs\nightly.ps1</code> every weekday at 6am.&quot;</em> →
+<code>create_task(name: &quot;Nightly&quot;, command: &quot;powershell.exe -NoProfile -ExecutionPolicy Bypass -File \&quot;C:\\jobs\\nightly.ps1\&quot;&quot;, schedule: &quot;0 13 * * 1-5&quot;)</code>
+— note the cron is <strong>UTC</strong>; 6am local is a different number.</li>
+<li><em>&quot;Create a task from <code>dev-git-fetch-prune</code> for <code>C:\repos\cronsole</code>, hourly.&quot;</em> →
+<code>create_task_from_template(templateId: &quot;dev-git-fetch-prune&quot;, parameters: { repoPath: &quot;C:\\repos\\cronsole&quot; }, schedule: &quot;0 * * * *&quot;)</code></li>
+</ul>
+<p>The assistant discovers a template&#39;s required parameters from <code>list_templates</code> (each template
+lists its params, required ones marked) before calling <code>create_task_from_template</code>.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>Ask it to check the schedule first.</strong> <code>convert_schedule</code> shows the trigger your cron
+actually becomes — <em>&quot;Weekly at 09:00 on Monday, Tuesday, …&quot;</em> — which is worth reading, not
+just the confidence number next to it. A cron Cronsole can&#39;t express as a native Windows
+trigger is <strong>replaced</strong> with an hourly one rather than rejected, and that arrives as a
+mild-sounding warning. Rare schedules are the ones this bites.</p>
+<p>Since 2026-07-31 it also prints <strong>the actual run times</strong>, and both lists when they disagree
+(<em>&quot;You asked for: 2027-01-01… / It will ACTUALLY run: 2026-07-31T13:00, 14:00, 15:00…&quot;</em>).
+That is the version nobody misreads. The same comparison is available in the app without an
+agent host — <strong>Tools → Schedule tester</strong>.</p>
+</div>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Likely cause / fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>CRONSOLE_TOKEN is not set</code> on startup</td>
+<td align="left">The env var is missing in the host&#39;s config for this server.</td>
+</tr>
+<tr>
+<td align="left"><code>CRONSOLE_TOKEN was passed through unexpanded as the literal &quot;${CRONSOLE_TOKEN}&quot;</code></td>
+<td align="left">Your host resolved <code>${CRONSOLE_TOKEN}</code> against an environment where it isn&#39;t set, so it forwarded the raw text. Export it and start the host from a <strong>fresh terminal</strong>. See <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token">troubleshooting #8</a>.</td>
+</tr>
+<tr>
+<td align="left"><strong>The <code>cronsole</code> tools don&#39;t appear at all</strong></td>
+<td align="left">The server exited on startup — almost always the unexpanded-token case above. A host drops a server that fails to boot, so the symptom is <em>absence</em>, not an error. Check your host&#39;s MCP status (<code>/mcp</code> in Claude Code) for the message.</td>
+</tr>
+<tr>
+<td align="left"><code>HTTP 403: Invalid or expired token</code></td>
+<td align="left">Check the token is <em>real</em> before assuming it expired: an unexpanded <code>${CRONSOLE_TOKEN}</code> literal produces this same 403. If it is a real JWT, it&#39;s wrong, expired, or signed with a different <code>JWT_SECRET</code> than the running backend — re-mint.</td>
+</tr>
+<tr>
+<td align="left"><code>HTTP 403: This account no longer exists</code></td>
+<td align="left">A <strong>different</strong> failure with a different fix. The signature verified — <code>JWT_SECRET</code> is fine — and the user the token names is not in the backend&#39;s database. Either the backend is pointed at a different database than the one the token was minted against, or the account was deleted. Re-mint against a <code>User.id</code> that exists.</td>
+</tr>
+<tr>
+<td align="left"><code>Could not reach the Cronsole backend … ECONNREFUSED</code></td>
+<td align="left">The backend isn&#39;t running, or <code>CRONSOLE_API_URL</code> is wrong (remember the <code>/api</code> suffix).</td>
+</tr>
+<tr>
+<td align="left"><code>HTTP 409</code> when creating</td>
+<td align="left">A Windows task with that name already exists — pass a different <code>name</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>HTTP 400: Schedule cannot be converted…</code></td>
+<td align="left">The cron isn&#39;t Windows-convertible; check it with <code>convert_schedule</code> first.</td>
+</tr>
+<tr>
+<td align="left">Tool returns an error but nothing crashes</td>
+<td align="left">By design — every tool returns a readable error (<code>isError</code>) instead of throwing.</td>
+</tr>
+</tbody></table></div>
+<h2 id="how-it-fits-together" tabindex="-1">How it fits together</h2>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>Your AI assistant  ──MCP/stdio──►  cronsole mcp-server  ──HTTP(Bearer JWT)──►  Cronsole backend
+   (Claude/Codex/…)                 (list/run/create/convert)                  (routes → agent / native scheduler)
+</code></pre></div>
+<p>For the package internals (source layout, design notes, <code>npm run inspect</code>), see the
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/mcp-server/README.md"><strong>mcp-server README</strong></a>.</p>
+<h2 id="related" tabindex="-1">Related</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">Why you&#39;d go there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/prompts/mcp-server/README.md"><strong>MCP prompt library</strong></a></td>
+<td align="left">What to actually say once it&#39;s connected — grouped by what you&#39;re trying to do.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/mcp-server/README.md"><strong>mcp-server README</strong></a></td>
+<td align="left">Package internals, tool source, and the MCP Inspector.</td>
+</tr>
+<tr>
+<td align="left"><a href="ui-guide.html"><strong>UI User Guide</strong></a></td>
+<td align="left">The same actions in the dashboard.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/reports/templates/README.md"><strong>Templates</strong></a></td>
+<td align="left">The catalog <code>create_task_from_template</code> draws on.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md"><strong>Roadmap</strong></a></td>
+<td align="left">Where the MCP server sits (P3) and what&#39;s next.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="n8n.html"><span>Previous</span>n8n</a><a class="next" href="backup-restore.html"><span>Next</span>Backup and restore</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#what-it-is">What it is</a></li>
+          <li><a href="#the-tools">The tools</a></li>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#configure-build">Configure &amp; build</a></li>
+          <li class="sub"><a href="#getting-a-token">Getting a token</a></li>
+          <li><a href="#wire-it-into-your-assistant">Wire it into your assistant</a></li>
+          <li class="sub"><a href="#claude-code">Claude Code</a></li>
+          <li class="sub"><a href="#claude-desktop-any-json-config-host">Claude Desktop / any JSON-config host</a></li>
+          <li class="sub"><a href="#codex">Codex</a></li>
+          <li class="sub"><a href="#opencode">opencode</a></li>
+          <li class="sub"><a href="#antigravity">Antigravity</a></li>
+          <li class="sub"><a href="#cursor-and-other-mcp-hosts">Cursor and other MCP hosts</a></li>
+          <li class="sub"><a href="#working-inside-the-cronsole-repo">Working inside the Cronsole repo</a></li>
+          <li><a href="#try-it">Try it</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#how-it-fits-together">How it fits together</a></li>
+          <li><a href="#related">Related</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

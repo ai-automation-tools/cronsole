@@ -6,7 +6,7 @@
     "",
     "cronsole: this repo's own MCP server (mcp-server/). Needs `cd mcp-server && npm run build`",
     "first, a running backend, and CRONSOLE_TOKEN set in your environment.",
-    "See docs/user-guides/guides/MCP_Server_Guide.md and mcp-server/.env.example."
+    "See https://cronsole.ai-automation-tools.dev/docs/mcp-server.html and mcp-server/.env.example."
   ],
   "mcpServers": {
     "cronsole": {

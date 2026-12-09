@@ -2,7 +2,7 @@
 
 The one-page card for Cronsole's MCP server: where it lives, how it connects, and the name of every
 tool. **For setup** (token, environment, every host) see the
-[MCP Server Guide](user-guides/guides/MCP_Server_Guide.md). **For the package** (each tool's route
+[MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html). **For the package** (each tool's route
 and behavior, build, test, design) see [`mcp-server/README.md`](../mcp-server/README.md).
 
 | | |
@@ -29,7 +29,7 @@ Build once (`cd mcp-server && npm install && npm run build`), with the backend r
 | Antigravity | A `cronsole` entry under `mcpServers` in its `mcp_config.json`, same shape as Claude Desktop's |
 
 Full blocks, `CRONSOLE_API_URL`, and the fresh-terminal rule are in
-[Wire it into your assistant](user-guides/guides/MCP_Server_Guide.md#wire-it-into-your-assistant).
+[Wire it into your assistant](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html#wire-it-into-your-assistant).
 
 ## Tools
 
@@ -90,7 +90,7 @@ updates this page too ([AGENTS.md §11a](../AGENTS.md)).
 
 | Doc | What's inside |
 |:---|:---|
-| [MCP Server Guide](user-guides/guides/MCP_Server_Guide.md) | Setup, token, environment, every host, troubleshooting |
+| [MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) | Setup, token, environment, every host, troubleshooting |
 | [`mcp-server/README.md`](../mcp-server/README.md) | Each tool's route and behavior, gating rationale, build and test |
 | [MCP prompts](../prompts/mcp-server/README.md) | What to say to an assistant once it's connected |
 

@@ -4,7 +4,7 @@
 - **Deciders:** Mike
 - **Related:** [ADR 0002](0002-native-job-types.md) · [ADR 0003](0003-per-job-secrets.md) ·
   [ROADMAP › Native scheduler reliability](../ROADMAP.md#native-run-policy) ·
-  [Cronsole-native guide](../user-guides/sources/Cronsole_Native.md)
+  [Cronsole-native guide](https://cronsole.ai-automation-tools.dev/docs/cronsole-native.html)
 
 ## Context
 

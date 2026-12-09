@@ -63,7 +63,7 @@ missing task mean anything.
 **Only the agent is elevated.** The backend, the dashboard and the database run as an ordinary
 user, started by a scheduled task with no administrator rights
 (`\Cronsole-Stack\CronsoleStack`). That matters because the backend runs
-[Cronsole-native jobs](user-guides/sources/Cronsole_Native.md), which are commands and scripts
+[Cronsole-native jobs](https://cronsole.ai-automation-tools.dev/docs/cronsole-native.html), which are commands and scripts
 you (or an assistant) typed: launched from an elevated process, each of them would be an
 administrator. So the rule is one sentence. **A job that needs administrator rights is a
 Windows Task Scheduler task; a native job never has them.** The backend checks its own rights at
@@ -162,7 +162,7 @@ Each of these is enforced in code, not by convention.
 
 ## 4. What an AI assistant can do through Cronsole
 
-Cronsole ships an [MCP server](user-guides/guides/MCP_Server_Guide.md) so an assistant like Claude
+Cronsole ships an [MCP server](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) so an assistant like Claude
 can drive it. The boundary there is deliberately **tighter** than the dashboard's:
 
 - **No MCP verb can destroy anything on your machine.** `delete_task` only ever reaches
@@ -194,7 +194,7 @@ A complete inventory, so nothing is a surprise later:
 | `\Cronsole\…` | Scheduled Tasks | **Tasks you created.** Ordinary Windows tasks |
 
 Nothing here is reachable from outside your machine unless you deliberately turn on
-[remote access](user-guides/guides/Remote_Access_Guide.md), which is opt-in, binds to loopback, and
+[remote access](https://cronsole.ai-automation-tools.dev/docs/remote-access.html), which is opt-in, binds to loopback, and
 expects an access-gated tunnel in front of it.
 
 ---

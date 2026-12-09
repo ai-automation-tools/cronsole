@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Phone shortcuts · Cronsole docs</title>
+  <meta name="description" content="One tap on your phone's home screen runs one Cronsole task, using a token that can
+  do nothing else." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Phone shortcuts · Cronsole docs" />
+  <meta property="og:description" content="One tap on your phone's home screen runs one Cronsole task, using a token that can
+  do nothing else." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page aria-current="page">Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Guides</p>
+    <h1>Phone shortcuts</h1>
+    <p class="lede">One tap on your phone&#39;s home screen runs one Cronsole task, using a token that can
+  do nothing else.</p>
+    <div class="prose">
+<p>A phone shortcut is a home-screen icon (or a widget) that sends one request to Cronsole: <em>run
+this task now</em>. It is the same thing as pressing <strong>Run Now</strong> in the dashboard, without opening
+the dashboard, signing in, or finding the task.</p>
+<p>It uses apps your phone already has — <strong>Shortcuts</strong> on iPhone, <strong>HTTP Shortcuts</strong> on Android —
+so Cronsole ships no mobile app. What Cronsole provides is the part that has to be safe: a token
+that can run that one task and is refused for everything else.</p>
+<h2 id="contents" tabindex="-1">Contents</h2>
+<ul>
+<li><a href="#before-you-start">Before you start</a></li>
+<li><a href="#create-the-token">Create the token</a></li>
+<li><a href="#iphone-shortcuts">iPhone — Shortcuts</a></li>
+<li><a href="#android-http-shortcuts">Android — HTTP Shortcuts</a></li>
+<li><a href="#what-the-response-means">What the response means</a></li>
+<li><a href="#what-the-token-can-and-cannot-do">What the token can and cannot do</a></li>
+<li><a href="#revoking-a-shortcut">Revoking a shortcut</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#why-it-works-this-way">Why it works this way</a></li>
+</ul>
+<h2 id="before-you-start" tabindex="-1">Before you start</h2>
+<ul>
+<li><strong>Your phone must be able to reach Cronsole.</strong> Cronsole is local-first, so this means setting up
+<a href="remote-access.html">Remote Access</a> first: Tailscale (recommended) or a Cloudflare Tunnel
+behind Access. If you can open the dashboard in your phone&#39;s browser, you are ready.</li>
+<li><strong>The task must be runnable.</strong> The <strong>Phone shortcut</strong> button only appears on tasks that have a
+working <strong>Run Now</strong>. A source that cannot start runs (GitHub Actions, Vercel Cron) has no
+button.</li>
+</ul>
+<h2 id="create-the-token" tabindex="-1">Create the token</h2>
+<ol>
+<li>Open the task in the dashboard and click <strong>Phone shortcut</strong> in the footer.</li>
+<li><strong>Address your phone uses to reach Cronsole</strong> — set this to your Tailscale or tunnel URL, such
+as <code>https://my-pc.tailnet-name.ts.net</code>. If you are on the desktop it starts as <code>localhost</code>,
+and the dialog warns you until you change it: on your phone, <code>localhost</code> is the phone.</li>
+<li>Choose a lifetime (30, 60 or 90 days, or never) and enter your password.</li>
+<li>Click <strong>Create shortcut token</strong>. The dialog shows two values with copy buttons:<ul>
+<li><strong>URL</strong> — <code>https://&lt;your address&gt;/api/tasks/&lt;task id&gt;/run</code></li>
+<li><strong>Authorization header</strong> — <code>Bearer &lt;token&gt;</code></li>
+</ul>
+</li>
+</ol>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>The token is shown once.</strong> Cronsole stores only its ID, so it cannot show it again. If
+you lose it, revoke it and create another.</p>
+</div>
+<p>The easiest way to get the values onto your phone is to create the token <strong>on the phone</strong>: open
+the dashboard there, open the task, and the copy buttons put each value straight onto the
+phone&#39;s clipboard.</p>
+<h2 id="iphone-shortcuts" tabindex="-1">iPhone — Shortcuts</h2>
+<ol>
+<li>Open <strong>Shortcuts</strong> → <strong>+</strong> (new shortcut). Name it after the task.</li>
+<li>Add <strong>Get Contents of URL</strong>. Paste the <strong>URL</strong>.</li>
+<li>Tap the arrow to expand it:<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Headers:</strong> add one — key <code>Authorization</code>, value the <strong>Authorization header</strong> you copied
+(including <code>Bearer </code>).</li>
+</ul>
+</li>
+<li>Add <strong>Get Dictionary Value</strong> → key <code>message</code> (from <em>Contents of URL</em>).</li>
+<li>Add <strong>Show Notification</strong> with that value.</li>
+<li>Optional: add <strong>Ask Before Running</strong> at the top if an accidental tap would cost you something.</li>
+<li>Tap the shortcut&#39;s name → <strong>Add to Home Screen</strong>, pick an icon, and you&#39;re done. You can also
+add the Shortcuts widget to your home screen and put the shortcut in it.</li>
+</ol>
+<h2 id="android-http-shortcuts" tabindex="-1">Android — HTTP Shortcuts</h2>
+<p><a href="https://http-shortcuts.rmy.ch/">HTTP Shortcuts</a> is free and open source.</p>
+<ol>
+<li><strong>+</strong> → <strong>Regular shortcut</strong>. Name it after the task.</li>
+<li><strong>Basic request settings:</strong> method <code>POST</code>, URL the <strong>URL</strong> you copied.</li>
+<li><strong>Request headers:</strong> add <code>Authorization</code> with the <strong>Authorization header</strong> value.</li>
+<li><strong>Response handling:</strong> show the response as a toast (or a window).</li>
+<li>Optional: <strong>Trigger &amp; execution settings</strong> → require confirmation.</li>
+<li>Long-press the shortcut → <strong>Place on home screen</strong>. The app also offers a widget.</li>
+</ol>
+<h2 id="what-the-response-means" tabindex="-1">What the response means</h2>
+<p>The response is the same one <strong>Run Now</strong> gets, as JSON. Its <code>message</code> is the line to show.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Response</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>200</code>, a message like <em>Task run command sent</em></td>
+<td align="left">Cronsole started the run.</td>
+</tr>
+<tr>
+<td align="left"><code>200</code>, a failing message</td>
+<td align="left">The task ran and reported failure — for example a Cronsole-native <strong>check</strong> that found a problem. The shortcut worked; the news is about your system.</td>
+</tr>
+<tr>
+<td align="left"><code>502</code></td>
+<td align="left">The platform would not start it: the agent is offline, a Claude scheduled task is paused, and so on. The <code>error</code> says which.</td>
+</tr>
+<tr>
+<td align="left"><code>403</code> <em>This token can only run one task</em></td>
+<td align="left">The URL names a different task from the one the token was issued for.</td>
+</tr>
+<tr>
+<td align="left"><code>403</code> <em>This API token has been revoked</em></td>
+<td align="left">You revoked it. Create a new one.</td>
+</tr>
+<tr>
+<td align="left"><code>404</code> <em>Task not found</em></td>
+<td align="left">The task was deleted, or untracked and re-imported (which gives it a new ID). Create a new shortcut for the new task.</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>For a Windows task, success means the agent <em>started</em> it.</strong> Task Scheduler runs it from
+there. Whether it did its job shows up later in Cronsole as the task&#39;s last result — the
+same as Run Now on the dashboard.</p>
+</div>
+<h2 id="what-the-token-can-and-cannot-do" tabindex="-1">What the token can and cannot do</h2>
+<p>A phone can be lost, so the credential on it is as small as it can be.</p>
+<ul>
+<li><strong>It can:</strong> send <code>POST /api/tasks/&lt;that task&gt;/run</code>. Nothing else.</li>
+<li><strong>It cannot:</strong> list or read tasks (even its own), change or delete anything, run any other task,
+open the live-update connection the dashboard uses, or create another token. All of these are
+refused with <code>403</code>.</li>
+<li><strong>It is yours:</strong> it runs the task as you, and the run is recorded in the task&#39;s history like
+any other manual run.</li>
+</ul>
+<p>The restriction is enforced in the one place every request is authenticated, not in the run
+route, so a route added later is covered automatically.</p>
+<div class="callout callout-caution" role="note"><p><strong>Caution.</strong> <strong>Don&#39;t put a full API token in a shortcut.</strong> A token from <strong>Settings › API tokens › New API
+token</strong> can do everything your account can, including deleting tasks. Use the task&#39;s
+<strong>Phone shortcut</strong> button instead.</p>
+</div>
+<h2 id="revoking-a-shortcut" tabindex="-1">Revoking a shortcut</h2>
+<p>Phone shortcut tokens are listed under <strong>Settings › API tokens</strong> with a second line, <em>Runs
+only: &lt;task name&gt;</em>, alongside when they were last used. <strong>Revoke</strong> stops the shortcut at once.
+If the task has since been deleted, the line says so, and the token stays listed so you can see
+it existed.</p>
+<p>If a phone is lost, revoke every <em>Runs only</em> token issued for it. Then change your password if the
+dashboard was signed in on that phone too: a password change signs out every other device.</p>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Cause and fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">The shortcut times out or says it can&#39;t connect</td>
+<td align="left">The phone can&#39;t reach Cronsole. Open the same address in the phone&#39;s browser. On Tailscale, check the app is connected; see <a href="remote-access.html#troubleshooting">Remote Access › Troubleshooting</a>.</td>
+</tr>
+<tr>
+<td align="left">It worked at home and fails elsewhere</td>
+<td align="left">The URL is a LAN address (<code>192.168.…</code>) or <code>localhost</code>. Use your Tailscale or tunnel address, which works from anywhere.</td>
+</tr>
+<tr>
+<td align="left">Behind Cloudflare Access, it gets an HTML login page</td>
+<td align="left">A shortcut cannot complete Access&#39;s browser login. Create an Access <a href="https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/">service token</a>, add a <em>Service Auth</em> policy for it, and add its <code>CF-Access-Client-Id</code> and <code>CF-Access-Client-Secret</code> headers to the shortcut alongside <code>Authorization</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>403</code> <em>This token can only run one task</em></td>
+<td align="left">The URL and the token are for different tasks. Copy both again from one dialog.</td>
+</tr>
+<tr>
+<td align="left"><code>401</code> <em>Access token required</em></td>
+<td align="left">The <code>Authorization</code> header is missing or misspelled. The value must start with <code>Bearer </code> (with the space).</td>
+</tr>
+<tr>
+<td align="left">It stopped working after months</td>
+<td align="left">The token reached its lifetime. Create a new one; the list in Settings shows the expiry.</td>
+</tr>
+</tbody></table></div>
+<h2 id="why-it-works-this-way" tabindex="-1">Why it works this way</h2>
+<ul>
+<li><strong>A <code>POST</code>, never a link.</strong> A URL that runs a task when it is opened gets opened by things you
+didn&#39;t ask — chat-app link previews, browser prefetching, a security scanner. A run needs a
+<code>POST</code> with a header.</li>
+<li><strong>No mobile app.</strong> iOS Shortcuts and Android HTTP Shortcuts already give you icons, widgets, a
+confirmation step and a notification. A Cronsole app would be a second codebase for that.</li>
+<li><strong>Not the PWA manifest&#39;s shortcuts.</strong> Those are fixed when the app is built, are Android-only,
+and iOS ignores them.</li>
+<li><strong>Deleting a task cannot widen its token.</strong> The token records which task it may run as a plain
+ID. If that task is deleted the token keeps its restriction and gets <code>404</code>; it never falls back
+to full access. (The full reasoning is in AGENTS.md §9, <em>A credential on a phone can do one
+thing</em>.)</li>
+</ul>
+<h2 id="related" tabindex="-1">Related</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">Why you&#39;d go there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="remote-access.html"><strong>Remote Access Guide</strong></a></td>
+<td align="left">Making Cronsole reachable from your phone — required first.</td>
+</tr>
+<tr>
+<td align="left"><a href="ui-guide.html"><strong>UI User Guide</strong></a></td>
+<td align="left">The task modal, Run Now, and Settings › API tokens.</td>
+</tr>
+<tr>
+<td align="left"><a href="mcp-server.html"><strong>MCP Server Guide</strong></a></td>
+<td align="left">The other long-lived token: a full-account one for AI tools on your desktop.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="remote-access.html"><span>Previous</span>Remote access</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#contents">Contents</a></li>
+          <li><a href="#before-you-start">Before you start</a></li>
+          <li><a href="#create-the-token">Create the token</a></li>
+          <li><a href="#iphone-shortcuts">iPhone — Shortcuts</a></li>
+          <li><a href="#android-http-shortcuts">Android — HTTP Shortcuts</a></li>
+          <li><a href="#what-the-response-means">What the response means</a></li>
+          <li><a href="#what-the-token-can-and-cannot-do">What the token can and cannot do</a></li>
+          <li><a href="#revoking-a-shortcut">Revoking a shortcut</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#why-it-works-this-way">Why it works this way</a></li>
+          <li><a href="#related">Related</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

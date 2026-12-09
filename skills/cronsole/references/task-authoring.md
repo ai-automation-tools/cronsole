@@ -46,7 +46,7 @@ backup section. The pack copy is the one users download, so it is the one that s
 
 | Topic | Doc |
 |:---|:---|
-| MCP tools, wiring, tokens | [`docs/user-guides/guides/MCP_Server_Guide.md`](../../../docs/user-guides/guides/MCP_Server_Guide.md) |
+| MCP tools, wiring, tokens | [`https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) |
 | Routes, data model, agent protocol | [architecture.md](architecture.md) |
 | The catalog / registry | [templates.md](templates.md) |
 | Traps in full | [`docs/troubleshooting/README.md`](../../../docs/troubleshooting/README.md) |

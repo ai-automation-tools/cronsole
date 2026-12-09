@@ -47,8 +47,8 @@ npm run build        # what the reverse proxy serves from dist/
 
 | Resource | Why you'd go there |
 |:---|:---|
-| [**🖥️ UI User Guide**](../docs/user-guides/guides/UI_User_Guide.md) | What every screen does, from the user's side. |
-| [**🌐 Remote Access Guide**](../docs/user-guides/guides/Remote_Access_Guide.md) | Serving a built bundle through the opt-in proxy. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | What every screen does, from the user's side. |
+| [**🌐 Remote Access Guide**](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) | Serving a built bundle through the opt-in proxy. |
 | [**🤖 AGENTS.md**](../AGENTS.md) | §9 › Frontend lists the rules this code keeps. |
 
 ---

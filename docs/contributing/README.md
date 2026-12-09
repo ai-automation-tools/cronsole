@@ -47,5 +47,5 @@ breaking somebody's install.
 <p align="center">
   <a href="../README.md">← Docs home</a> ·
   <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a> ·
-  <a href="../user-guides/sources/README.md">Sources →</a>
+  <a href="https://cronsole.ai-automation-tools.dev/docs/sources.html">Sources →</a>
 </p>

@@ -62,7 +62,7 @@ exposure.
   server are separate and revocable), and no per-user agent pairing. **Do not expose
   Cronsole directly to the public internet.** If you access it from another device, put it
   behind a private network layer (e.g. Tailscale) or an access-gated tunnel — see the
-  [Remote Access Guide](docs/user-guides/guides/Remote_Access_Guide.md).
+  [Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html).
 - The agent runs with your Windows privileges, elevated, and is the only part of Cronsole that
   is. A Windows task you create runs as you (or elevated, if you configure it to); a
   Cronsole-native job runs inside the backend, which is never elevated. Treat template/command content you didn't author with the same

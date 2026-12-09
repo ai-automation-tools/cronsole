@@ -1,6 +1,6 @@
 /**
  * Same-origin API mode — the single-origin reverse-proxy deployment
- * (docs/user-guides/guides/Remote_Access_Guide.md): Caddy serves the built
+ * (https://cronsole.ai-automation-tools.dev/docs/remote-access.html): Caddy serves the built
  * frontend at `/` and forwards `/api` + `/socket.io` to the backend, so ONE
  * build is correct at every address it is served from, with nothing stored
  * per device.

@@ -233,7 +233,7 @@ const CheckRow = ({ check }: { check: DiagnosticCheck }) => {
 
           {check.doc && (
             <a
-              href={`${DOCS_BASE}/${check.doc}`}
+              href={check.doc.startsWith('https://') ? check.doc : `${DOCS_BASE}/${check.doc}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"

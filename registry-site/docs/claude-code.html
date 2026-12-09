@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Claude Code scheduled tasks · Cronsole docs</title>
+  <meta name="description" content="Prompts Anthropic runs on a schedule, in the cloud, against the repositories you attach." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/claude-code.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Claude Code scheduled tasks · Cronsole docs" />
+  <meta property="og:description" content="Prompts Anthropic runs on a schedule, in the cloud, against the repositories you attach." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/claude-code.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page aria-current="page">Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Hosted sources</p>
+    <h1>Claude Code scheduled tasks</h1>
+    <p class="lede">Prompts Anthropic runs on a schedule, in the cloud, against the repositories you attach.</p>
+    <div class="prose">
+<p>A Claude Code scheduled task (formerly a routine) is a prompt Anthropic runs for you on a schedule.
+Cronsole shows them beside your Windows tasks and cron jobs, and — depending on your install — can create, pause and run them.</p>
+<p><strong>This is the one source whose capabilities depend on your machine</strong>, because there are two different
+doors into it and Cronsole keeps both.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Agent work on <strong>a GitHub repository</strong>, run in Anthropic&#39;s cloud whether or not your PC is on.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Every weekday: &quot;Review the pull requests opened since yesterday and leave review comments&quot;</td>
+<td align="left">It gets a fresh checkout and GitHub access, with no machine of yours involved.</td>
+</tr>
+<tr>
+<td align="left">Every Monday: &quot;Bump patch-level dependencies, run the tests, and open a PR if they pass&quot;</td>
+<td align="left">Repository work an agent can do alone, delivered as a PR to review.</td>
+</tr>
+<tr>
+<td align="left">Every Friday: &quot;Update the README and docs to match the code merged this week&quot;</td>
+<td align="left">It reads the diff and the docs in the same checkout.</td>
+</tr>
+<tr>
+<td align="left">Every morning: &quot;Triage new issues: label them, ask for missing details, close duplicates&quot;</td>
+<td align="left">Runs on a schedule without anyone at a keyboard.</td>
+</tr>
+<tr>
+<td align="left">Weekly: &quot;Write a status summary of merged PRs into docs/STATUS.md and open a PR&quot;</td>
+<td align="left">It reads the repository&#39;s history and writes the summary.</td>
+</tr>
+<tr>
+<td align="left">Monthly: &quot;Find TODOs and dead code and open a cleanup PR&quot;</td>
+<td align="left">A long, unattended pass over the whole codebase.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Anthropic&#39;s cloud, against the repositories you attach.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">Cronsole only reads and controls it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Full control needs the Claude Code CLI signed in on the machine running Cronsole. Otherwise each task is connected by hand with its own API token. See <a href="#the-two-doors">The two doors</a>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Read and edited from Cronsole only when signed in.</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Signed in: everything on the account. Not signed in: only the tasks you connected.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">✅</td>
+<td align="left">On both doors.</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Signed in only, including from a template. Otherwise create at claude.ai and connect it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Signed in only.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Signed in only.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">❌</td>
+<td align="left">Change the prompt at claude.ai.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">❌</td>
+<td align="left">Impossible on both doors, verified by enumeration. Pause it here; delete it at claude.ai.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">❌</td>
+<td align="left">Cronsole can start a run but cannot read one.</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">⚠️</td>
+<td align="left">From syncs only. A probe would fire the task and use up its daily cap.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left">A connected task&#39;s token is stored encrypted and never shown again. The CLI&#39;s login is read when needed and never stored or refreshed.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">✅</td>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=claude-code">Gallery: Claude Code templates</a>.</td>
+</tr>
+</tbody></table></div>
+<p>This is the one source whose row on the Sources tab depends on <strong>your install</strong>: signed out, Create, Enable / disable and Edit schedule read <em>Unsupported</em> for this machine, not for the product.</p>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A fixed command or script</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a> or <a href="windows-task-scheduler.html">Windows Task Scheduler</a>. Exact, cheaper, and the output is recorded.</td>
+</tr>
+<tr>
+<td align="left">Anything that needs files on your machine</td>
+<td align="left"><a href="windows-task-scheduler.html">Windows Task Scheduler</a>. A scheduled task sees only its checkout.</td>
+</tr>
+<tr>
+<td align="left">Reading why a run failed, inside Cronsole</td>
+<td align="left"><a href="gemini-triggers.html">Gemini API Triggers</a>, if the job fits there. Cronsole can fire a scheduled task but cannot read its runs.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="the-two-doors" tabindex="-1">The two doors</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left"><strong>Signed in to the Claude Code CLI</strong> on the machine running Cronsole</th>
+<th align="left"><strong>Not signed in</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Sync</td>
+<td align="left">Real: names, schedules, enabled state, next run</td>
+<td align="left">Returns the scheduled tasks <em>you declared</em></td>
+</tr>
+<tr>
+<td align="left">Create</td>
+<td align="left">Yes, including from a template</td>
+<td align="left">No — create at claude.ai, then connect</td>
+</tr>
+<tr>
+<td align="left">Enable / disable, edit schedule</td>
+<td align="left">Yes</td>
+<td align="left">No — do it at claude.ai</td>
+</tr>
+<tr>
+<td align="left">Run now</td>
+<td align="left">Yes, no token needed</td>
+<td align="left">Yes, using the scheduled task&#39;s own API token</td>
+</tr>
+<tr>
+<td align="left">Delete</td>
+<td align="left"><strong>Impossible either way</strong></td>
+<td align="left"><strong>Impossible either way</strong></td>
+</tr>
+</tbody></table></div>
+<p>The signed-in path uses the CLI&#39;s own OAuth session. <strong>Cronsole reads it at the moment it needs it
+and never stores or refreshes it</strong> — refreshing would rotate the CLI&#39;s token and could sign you out
+of Claude Code from a background poll. A task manager may not invalidate the login of the tool that
+created it.</p>
+<p>Nothing to configure for that path: run <code>/login</code> in Claude Code on the backend&#39;s machine, then sync.</p>
+<hr>
+<h2 id="connecting-a-scheduled-task-by-hand" tabindex="-1">Connecting a scheduled task by hand</h2>
+<p>Use this when you are not signed in, or when the scheduled task already exists at claude.ai.</p>
+<ol>
+<li><strong>Get the token.</strong> At claude.ai: the scheduled task → <strong>Edit</strong> → <strong>Add another trigger</strong> → <strong>API</strong> →
+<strong>Generate token</strong>. Generating a new one revokes its predecessor.</li>
+<li><strong>In Cronsole:</strong> New Task → Claude, or the Claude panel on the Sources tab.</li>
+<li>Paste the <strong>scheduled task id</strong> and the <strong>token</strong>. A pasted fire URL works too — Cronsole normalizes it
+down to the <code>trig_</code> id.</li>
+</ol>
+<p>Cronsole stores the token encrypted and never shows it again. <strong>There is no reveal button</strong>, because
+claude.ai cannot re-display it either. Mistyped the id? Use <strong>Edit</strong> on the task and the token is
+kept.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Shape mismatches warn rather than refuse.</strong> This is an experimental API, so an unfamiliar id
+format is saved with a warning instead of being rejected by a rule written last month.</p>
+</div>
+<hr>
+<h2 id="applying-a-template" tabindex="-1">Applying a template</h2>
+<p>Cronsole&#39;s catalog has a <strong>Claude Scheduled Tasks</strong> pack, and applying one creates a real scheduled task.</p>
+<p>Because the &quot;command&quot; is a prompt, the Apply screen says <strong>Resolved prompt</strong> and offers a
+<strong>Repositories</strong> box. A scheduled task with no repository still runs — it just has no checkout.</p>
+<p><strong>Cronsole never guesses a repository for you.</strong> A scheduled task can commit, and the wrong repo is not a
+mistake you can see before it happens.</p>
+<hr>
+<h2 id="removing-one-disconnect-not-remove" tabindex="-1">Removing one — Disconnect, not Remove</h2>
+<p><em>Remove from Cronsole</em> is <strong>refused</strong> here, deliberately. On Windows, untracking means &quot;don&#39;t
+re-import this from the machine&quot;. There is no machine here — your list of scheduled tasks is your own
+declaration — so removing the row alone would leave the declaration in place and the next sync would
+bring the task straight back while the removed-tasks table read empty. (If you hit that loop before
+12 August 2026, that was exactly it:
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#47-a-claude-task-keeps-coming-back-after-remove-from-cronsole">#47</a>.)</p>
+<p><strong>Disconnect scheduled task</strong> — in the task modal, or on the Sources tab — removes the declaration and the
+tracked task together. Two things it also does, both stated in the confirmation:</p>
+<ul>
+<li><strong>It forgets the API token</strong>, which claude.ai will not show you again. Reconnecting means
+generating a new one. That is precisely why this is a separate button: a control labelled <em>Remove
+from Cronsole</em> must not quietly spend a credential.</li>
+<li><strong>It changes nothing at claude.ai.</strong> The scheduled task still exists and still runs.</li>
+</ul>
+<p>This applies to a scheduled task you <strong>connected by hand</strong>. One Cronsole found through your signed-in
+CLI session has no declaration behind it, so <em>Remove from Cronsole</em> works on it like on any other
+source, and that is how you clear one whose scheduled task was deleted at claude.ai.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>These used to be called routines.</strong> Anthropic renamed them &quot;scheduled tasks&quot;, and Cronsole now
+uses the new name too. A few things still say <code>routine</code> because Anthropic&#39;s own surface does
+(<code>claude.ai/code/routines</code>) or because renaming would break callers: the MCP tools keep their names
+(<code>create_claude_routine</code>, <code>connect_claude_routine</code> and the rest).</p>
+</div>
+<ul>
+<li><strong>Without a session, sync returns what you typed.</strong> Nothing is fetched, so a scheduled task deleted at
+claude.ai keeps listing until its next run fails.</li>
+<li><strong>The next-run time comes from Anthropic, not from the cron.</strong> Scheduled runs carry a few minutes of
+scheduling jitter, so a locally computed time would disagree with claude.ai forever with nothing on
+screen to say which was right. With no session there is no schedule to show, and the card shows
+none rather than a guess.</li>
+<li><strong>Health comes from your syncs, not from a probe.</strong> Without a session the only available endpoint
+<em>fires your scheduled task</em> — a health check would eat your daily cap. With one, a read exists, but
+<code>getHealth</code> runs every 45 seconds per open tab. Sync is the probe, on every source.</li>
+<li><strong>This connector is experimental, specifically.</strong> The documented endpoint is a research preview
+behind a dated beta header, and the API that makes create/list/pause possible is undocumented and
+beta-gated. If it changes, Cronsole falls back to the declared-task path rather than breaking —
+which is why that path is kept rather than retired.</li>
+</ul>
+<hr>
+<h2 id="when-something-looks-wrong" tabindex="-1">When something looks wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A Claude task keeps coming back after <em>Remove from Cronsole</em></td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#47-a-claude-task-keeps-coming-back-after-remove-from-cronsole">#47</a></td>
+</tr>
+<tr>
+<td align="left">Cronsole cannot list, pause or create scheduled tasks</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#45-cronsole-cant-list-pause-or-create-claude-code-routines">#45</a></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=claude-code"><strong>Gallery: Claude Code templates</strong></a></td>
+<td align="left">The public catalog, already filtered to this source.</td>
+</tr>
+<tr>
+<td align="left"><strong>In the app</strong></td>
+<td align="left"><strong>Templates</strong> tab, then <strong>Apply</strong> and pick <em>Claude Code</em>. Needs the signed-in door above.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://claude.ai/code/routines"><strong>claude.ai/code/routines</strong></a></td>
+<td align="left">Where scheduled tasks are created, edited and deleted. Sign-in required.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://code.claude.com/docs/en/routines"><strong>Scheduled tasks docs</strong></a></td>
+<td align="left">Triggers (schedule, API, GitHub), plans, and the API token.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://claude.com/resources/articles/introducing-routines-in-claude-code"><strong>Introducing routines in Claude Code</strong></a></td>
+<td align="left">Anthropic&#39;s launch article.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="cronsole-native.html"><span>Previous</span>Cronsole native jobs</a><a class="next" href="gemini-triggers.html"><span>Next</span>Gemini API Triggers</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#the-two-doors">The two doors</a></li>
+          <li><a href="#connecting-a-scheduled-task-by-hand">Connecting a scheduled task by hand</a></li>
+          <li><a href="#applying-a-template">Applying a template</a></li>
+          <li><a href="#removing-one-disconnect-not-remove">Removing one — Disconnect, not Remove</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#when-something-looks-wrong">When something looks wrong</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

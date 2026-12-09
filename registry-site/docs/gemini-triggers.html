@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gemini API Triggers · Cronsole docs</title>
+  <meta name="description" content="Scheduled prompts Google runs on its own agents — the first hosted source Cronsole can act on." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/gemini-triggers.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Gemini API Triggers · Cronsole docs" />
+  <meta property="og:description" content="Scheduled prompts Google runs on its own agents — the first hosted source Cronsole can act on." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/gemini-triggers.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page aria-current="page">Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Hosted sources</p>
+    <h1>Gemini API Triggers</h1>
+    <p class="lede">Scheduled prompts Google runs on its own agents — the first hosted source Cronsole can act on.</p>
+    <div class="prose">
+<p>A trigger is a prompt Google runs on a schedule, on one of its managed agents, in a sandbox. Give it
+tools and it can search the web, run code, write files and call MCP servers you point it at.</p>
+<p><strong>Two hosted sources came before this one and both are read-only, which made &quot;hosted&quot; look like it
+meant &quot;observer&quot;.</strong> It does not. Every verb here reaches a real endpoint, and <em>Run now</em> is the
+genuine scheduled invocation rather than something that resembles it.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>An <strong>agent with tools</strong> on a schedule (web search, code, MCP servers), where you want to read every step it took.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Every morning: &quot;Search for new security advisories for the products we run and email me a summary&quot;</td>
+<td align="left">Web search plus an email MCP server. Cronsole shows each step, so you can see whether it actually sent the email.</td>
+</tr>
+<tr>
+<td align="left">Every weekday: a news or market brief on topics you name, posted to a Slack channel</td>
+<td align="left">Web search plus a Slack MCP server.</td>
+</tr>
+<tr>
+<td align="left">Weekly: &quot;Check the release notes of these libraries and list breaking changes&quot;</td>
+<td align="left">The agent reads the pages and writes the list.</td>
+</tr>
+<tr>
+<td align="left">Weekly: fetch a public CSV, analyze it with code, and write up what changed</td>
+<td align="left">Code execution runs in Google&#39;s sandbox, not on your machine.</td>
+</tr>
+<tr>
+<td align="left">Daily: check a set of public pages for price or feature changes and report differences</td>
+<td align="left">Web access limited to the domains you allow.</td>
+</tr>
+<tr>
+<td align="left">Any agent job you need to audit run by run</td>
+<td align="left">Cronsole is the only place to read a trigger&#39;s output and steps. Google has no page for it.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Google&#39;s cloud, on a managed agent, in a sandbox.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">Google runs it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">✅</td>
+<td align="left">One API key. Save MCP servers first if the agent needs them (<a href="#saving-an-mcp-server-do-this-first">Saving an MCP server</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Set at create, written in UTC. Changing one means <strong>Recreate with changes</strong>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">✅</td>
+<td align="left">Every trigger the key can see.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">✅</td>
+<td align="left">The real scheduled invocation, on the same run list. A slow answer is checked against that list rather than called a failure.</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">✅</td>
+<td align="left">Prompt, tools, MCP servers and a domain allowlist, from the form or a template. The confirmation says what was granted.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">✅</td>
+<td align="left">Gemini may also pause a trigger itself after repeated failures, and Cronsole says when it did.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Through <strong>Recreate with changes</strong>: a new trigger replaces the old one and keeps its history here.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">⚠️</td>
+<td align="left">Through <strong>Recreate with changes</strong>, as above.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">✅</td>
+<td align="left">Removes the trigger from Gemini.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">✅</td>
+<td align="left">Each run&#39;s output and every step. <a href="#run-history-read-the-steps-not-the-status">Read the steps, not the status</a>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">✅</td>
+<td align="left">From real run outcomes.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left">The API key and saved MCP servers are stored encrypted and never returned. A trigger stores a reference to a saved server, not its token.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">✅</td>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=gemini">Gallery: Gemini templates</a>.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Why <em>Run now</em> works here when GitHub Actions and Vercel Cron refuse it.</strong> Both of those have an
+endpoint that could be called, but what comes back is a lookalike: a <code>workflow_dispatch</code> run is a
+different event from the scheduled one, and calling a Vercel cron path yourself is an ordinary HTTP
+request the scheduler never records. Gemini&#39;s is not a lookalike. Running a trigger runs <strong>its own
+agent, with its own prompt, in its own sandbox</strong>, and the run appears on the same execution list the
+scheduled runs appear on. Google&#39;s own documentation notes that pausing a trigger stops its
+<em>scheduled</em> executions while leaving manual ones alone — the platform stating that the two are one
+mechanism with two doors.</p>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A fixed command, URL call or check</td>
+<td align="left"><a href="cronsole-native.html">Cronsole-native</a>. No model, no token cost, exact behaviour.</td>
+</tr>
+<tr>
+<td align="left">Work on your own machine&#39;s files</td>
+<td align="left"><a href="windows-task-scheduler.html">Windows Task Scheduler</a>.</td>
+</tr>
+</tbody></table></div>
+<p>A prompt or schedule you expect to change often still works here, but each change is a
+<strong>Recreate</strong>: the definition is fixed once the trigger exists.</p>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<p>One API key. That is the whole setup — there are no projects or repositories to name, because a key
+is scoped to one Google Cloud project and sees every trigger in it.</p>
+<ol>
+<li>Create a key in <strong>Google AI Studio</strong>. The key&#39;s project needs the Generative Language API enabled;
+triggers are part of the Managed Agents preview.</li>
+<li>Sources tab → <strong>Gemini API Triggers</strong> → paste it.</li>
+</ol>
+<p>Cronsole verifies the key by listing triggers before storing it, so a bad paste fails at that click
+rather than inside a sync days later. It reports the trigger count too — a working key over an empty
+project reads as suspicious otherwise. The key is then stored encrypted and never shown again;
+rotating it means pasting a new one.</p>
+<p>Everything arrives under a single <strong>Gemini</strong> category. There is nothing to break it down by — a
+trigger has no repository, project or folder, and grouping by agent id instead would put a dated
+preview string into your sidebar and into any saved view keyed on it.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>The agent id is a setting with a date in it.</strong> <code>antigravity-preview-05-2026</code> is what Google&#39;s docs
+name today, and a preview string with a date is one that will be replaced. It lives in the
+connection panel rather than in Cronsole&#39;s source, so the day creates start failing the fix is a
+text field. Clear it to go back to the shipped default.</p>
+</div>
+<hr>
+<h2 id="saving-an-mcp-server-do-this-first" tabindex="-1">Saving an MCP server — do this first</h2>
+<p>The Gemini panel has a <strong>Saved MCP servers</strong> section: a name, a URL, and a token. Save one and every
+trigger can reference it by name.</p>
+<p><strong>Do this before creating triggers.</strong> Without it, an MCP server has to be typed in — token and all —
+for every new trigger, and again each time you change a prompt, because a Gemini trigger cannot be
+edited in place. Editing means recreating.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Saved server</th>
+<th align="left">Typed into the form</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Where the token lives</td>
+<td align="left">Encrypted on the connection, beside your API key</td>
+<td align="left">Sent to Gemini, kept nowhere here</td>
+</tr>
+<tr>
+<td align="left">Second trigger using it</td>
+<td align="left">A checkbox</td>
+<td align="left">Retype everything</td>
+</tr>
+<tr>
+<td align="left">After a prompt edit</td>
+<td align="left">Still a checkbox</td>
+<td align="left">Retype everything</td>
+</tr>
+<tr>
+<td align="left">Rotating the token</td>
+<td align="left">One gesture across every trigger</td>
+<td align="left">One modal per task, from memory</td>
+</tr>
+</tbody></table></div>
+<p><strong>Rotation is the reason to save one.</strong> Edit the server, press <strong>Push this credential to N triggers</strong>,
+and each is recreated with the new token. The result is reported <strong>per task</strong>, because each is a
+separate operation against Google&#39;s API and some can fail while others succeed.</p>
+<p>A trigger that also carries an <em>unsaved</em> MCP server is skipped, with its reason — Cronsole never read
+that token, so rebuilding would drop it.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> Cronsole stores a saved server&#39;s token encrypted and never returns it. There is no reveal, and no
+masked field pretending to be one. Two saved servers may not share a URL: a synced trigger reports
+only <code>{type, name, url}</code>, so two on one endpoint could not be told apart and a rotation would
+rebuild the wrong ones.</p>
+</div>
+<hr>
+<h2 id="creating-a-trigger" tabindex="-1">Creating a trigger</h2>
+<p><strong>New Task → Gemini.</strong> The action field is a <strong>prompt</strong>, not a command — there is no executable to
+fall back on, and a create with no prompt is refused rather than sent.</p>
+<p>Open <strong>Tools and network access</strong> to grant reach. It starts empty and stays empty unless you open it:</p>
+<ul>
+<li><strong>Built-in tools</strong> — <code>google_search</code>, <code>url_context</code>, <code>code_execution</code>, <code>bash</code>, <code>filesystem</code>,
+<code>file_search</code>, <code>computer_use</code>, <code>google_maps</code>, <code>tool_search</code>.</li>
+<li><strong>Saved servers</strong> — checkboxes, per above.</li>
+<li><strong>One-off servers</strong> — name, URL, optional Authorization header, for something you will use once.</li>
+<li><strong>Network allowlist</strong> — the domains the sandbox may contact. Empty means it reaches nothing outside
+itself, which is why a trigger asked to email a report will quietly write a file instead.</li>
+</ul>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>A tool the list offers is not always one your agent accepts.</strong> The checkboxes come from the API&#39;s
+own supported list, but the managed agent behind your triggers can refuse some of them —
+<code>filesystem</code> is the known case. Such a trigger is created happily and then <strong>fails in about five
+seconds</strong> with <em>&quot;Tool &#39;filesystem&#39; is not allowed when interacting with this agent&quot;</em>. Cronsole shows
+that refusal as the run&#39;s output, marked <strong>Failed before the agent started</strong>. A run that
+fails faster than the work could possibly take is a rejected configuration, not a failed attempt:
+look at the tools, not the prompt.</p>
+</div>
+<h3 id="from-a-template" tabindex="-1">From a template</h3>
+<p>The <strong>Templates</strong> tab carries a <strong>Gemini Triggers</strong> pack — <em>Daily Digest by Email</em>, <em>Weekly Repo
+Report</em>, <em>Page Watch</em> — and applying one creates a real trigger, prompt and tools together.</p>
+<p>A template names a <strong>saved server</strong>, never a credential: the digest template asks which of your
+saved MCP servers should send the mail, and if you name one you have not saved, Cronsole refuses and
+lists the ones you have rather than creating a trigger that cannot authenticate. The Apply screen
+lists what the trigger will be able to do <strong>before</strong> you press the button — that list is the part
+worth reading, because the trigger keeps that reach for as long as it exists.</p>
+<hr>
+<h2 id="writing-a-prompt-for-an-unattended-agent" tabindex="-1">Writing a prompt for an unattended agent</h2>
+<p>Three rules, each paid for by a real failed run.</p>
+<ol>
+<li><strong>Never let the prompt offer a choice.</strong> Anything phrased as a question becomes a stall — nobody
+is there to answer it at 15:00 on the 1st. Give the parameter, or tell it to pick.</li>
+<li><strong>Always tell it to report failure explicitly.</strong> An agent that cannot complete a step tends to
+narrate success instead. <em>&quot;If the send fails, say so in your output rather than describing the
+email as sent.&quot;</em></li>
+<li><strong>Paste plain text.</strong> A prompt copied out of a terminal can carry gutter characters (<code>▎</code>) that chop
+the instruction into fragments the agent ignores.</li>
+</ol>
+<p><strong>Cronsole checks for these as you type.</strong> Under the prompt box — in the create form <em>and</em> in
+<strong>Recreate with changes</strong>, which is where a prompt is normally edited here — a panel names what it
+noticed: a question nobody will answer, characters pasted in from something rendered (including
+zero-width ones you cannot see), and an instruction to send mail with no address in it.</p>
+<p>They are <strong>notes, not blockers.</strong> Nothing in that panel stops you creating the trigger, and it is
+meant to be overruled: a prompt may legitimately contain a question mark, and a rule you cannot
+ignore by simply not acting on it is one you stop reading. What the panel cannot check is rule 2 —
+only you know whether the prompt says what to do when a step fails.</p>
+<hr>
+<h2 id="changing-one-recreate-with-changes-and-duplicate" tabindex="-1">Changing one — Recreate with changes, and Duplicate</h2>
+<p>A trigger is <strong>immutable once it exists</strong>. Google&#39;s update endpoint takes a status and a display name
+and rejects everything else, so <em>Edit schedule</em> and <em>Edit action</em> both read <strong>Unsupported</strong> — a
+boundary of the preview API, not a missing feature. Editing here is a <strong>rebuild</strong> instead, and the
+two buttons answer different questions: one changes <em>this</em> trigger, the other makes <em>another</em> one.</p>
+<p><strong>Recreate with changes</strong> rebuilds <strong>one</strong> trigger with a new prompt, a new schedule, new tokens or a
+different tool list — whichever you touch. Fields you leave alone are copied from the trigger <strong>as it
+stands on Gemini right now</strong>, so rotating a token cannot revert a prompt changed in Google&#39;s console.
+The replacement is created <em>before</em> the original is removed, so a failure leaves the working trigger
+alone. A paused trigger stays paused. The task keeps its run history, favourite and collections even
+though Gemini assigns a new id. Any hand-typed token has to be retyped, because Cronsole never read
+the old one; a saved server needs nothing retyped. If the replacement is created but the original
+cannot be deleted, that is reported as a <strong>failure</strong>, not a note: the schedule now fires twice.</p>
+<p><strong>Duplicate</strong> opens the create form filled in from this trigger, for when you want a <em>second</em> one and
+the original stays. The schedule comes back in <strong>your</strong> timezone, so a duplicate of an 08:00 local
+trigger is not created at 08:00 UTC. Saved servers cross as references, so nothing secret is typed twice. A hand-typed
+server is dropped rather than copied hollow — Cronsole never read its token, and a server the new
+trigger could not authenticate to fails later, on a schedule.</p>
+<p>For rotating one token across <em>every</em> trigger, use <strong>Push this credential</strong> on the saved server
+instead — not this button, task by task.</p>
+<hr>
+<h2 id="run-history-read-the-steps-not-the-status" tabindex="-1">Run history — read the steps, not the status</h2>
+<p>Two lists. <em>Runs Cronsole performed</em> is usually just your own <strong>Run now</strong> clicks. Below it, <strong>Runs on
+the platform</strong> is read live from Gemini and includes every scheduled run.</p>
+<p>Click one for the output, what it cost, and <strong>what it actually did</strong> — the tools it used, in order.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Read the step list, not the status.</strong> <code>completed</code> only means the agent finished its turn. An
+agent asked to email a report can finish <code>completed</code> having only called <code>write_file</code>. If the steps
+are <code>google_search</code> and <code>model_output</code> and nothing else, it researched and wrote and never mailed
+anything — however confidently the output text reads.</p>
+</div>
+<p>There is <strong>no Google web page for any of this</strong>. Triggers are managed entirely through the API;
+Google&#39;s own documentation for them is programmatic only, and the Gemini app&#39;s scheduled-actions page
+is a different product. Cronsole is where you see them.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>Google pauses a failing trigger for you.</strong> After a number of consecutive failures — five by
+default — Gemini disables it. Cronsole shows that as its own health warning, with the failure
+count attached, rather than the ordinary &quot;disabled&quot; note, because nobody chose it: a task somebody
+deliberately parked and an agent that has been dead for a week look identical on a dashboard, and
+only one of them is something you need to know. Resuming clears the pause, not the cause — a
+trigger that resumes and fails five more times is back where it started.</li>
+<li><strong>Gemini stores a timezone; Cronsole stores UTC.</strong> Anything Cronsole writes is UTC, so the round
+trip is exact. A trigger made elsewhere in a real zone is converted on the way in with the
+platform&#39;s original pair kept beside it — and where the conversion has no honest answer, the
+schedule reads as unavailable <strong>with the reason</strong>, never as a guess. The usual case is one that
+pins a day of the month and crosses midnight in the shift, which no single UTC cron can say without
+firing on the wrong day. The sync warns, and the original is on the task.</li>
+<li><strong>Zones that observe DST are converted at today&#39;s offset.</strong> A 09:00 New York trigger is 13:00 UTC
+in summer and 14:00 in winter, and no single cron says both. Cronsole stores the current one — the
+same bargain it already makes when you type a schedule in your own zone.</li>
+<li><strong>Deleting is real, and disconnecting is not.</strong> <em>Delete</em> on a task removes the trigger from Gemini.
+<em>Disconnect</em> on the source forgets the key and the tracked rows, and leaves every trigger running
+exactly as before.</li>
+<li><strong>A dispatch timeout is not a failed dispatch.</strong> Gemini&#39;s run endpoint holds the connection while
+the agent works, well past any sane client timeout. Cronsole answers that by asking the platform
+whether a run started since the request went out, rather than reporting a failure for a run that is
+going fine.</li>
+<li><strong>Health comes from your syncs, not from a probe.</strong> <code>getHealth</code> runs every 45 seconds per open tab,
+so probing would spend a metered quota on a question sync already answers. Sync is the probe, on
+every source.</li>
+<li><strong>This API is a preview.</strong> Triggers are part of the Gemini API&#39;s Managed Agents preview, and the
+row is marked <em>Experimental</em> for that reason. That is a statement about the API underneath, not
+about how much of the connector is finished.</li>
+</ul>
+<hr>
+<h2 id="when-something-looks-wrong" tabindex="-1">When something looks wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A brand-new source returns &quot;Internal server error&quot; the moment you open it</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#81-a-brand-new-source-returns-internal-server-error-the-moment-you-open-it">#81</a></td>
+</tr>
+<tr>
+<td align="left">The prompt vanishes on first sync; <em>Edit schedule</em> fails with Google&#39;s word</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#82-a-gemini-trigger-loses-its-prompt-on-the-first-sync-and-edit-schedule-fails-with-googles-word">#82</a></td>
+</tr>
+<tr>
+<td align="left">Run history is always empty, or a good run is called a failure</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#83-a-gemini-trigger-runs-fine-cronsole-shows-no-run-history--then-calls-a-good-run-a-failure">#83</a></td>
+</tr>
+<tr>
+<td align="left">A run fails in five seconds with nothing to read</td>
+<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#84-a-gemini-run-fails-in-five-seconds-and-cronsole-says-there-is-nothing-to-read">#84</a></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://cronsole.ai-automation-tools.dev/#/browse?target=gemini"><strong>Gallery: Gemini templates</strong></a></td>
+<td align="left">The public catalog, already filtered to this source. Each template states the tools it grants.</td>
+</tr>
+<tr>
+<td align="left"><strong>In the app</strong></td>
+<td align="left"><strong>Templates</strong> tab, then <strong>Apply</strong> and pick <em>Gemini</em>. Needs the API key on the connection.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://aistudio.google.com/api-reference/triggers"><strong>Triggers API reference</strong></a></td>
+<td align="left">Create, list, run, update and delete, plus executions. The surface this connector uses.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://ai.google.dev/gemini-api/docs/managed-agents-quickstart"><strong>Managed agents quickstart</strong></a></td>
+<td align="left">The agents a trigger runs.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://aistudio.google.com/app/apikey"><strong>Google AI Studio API keys</strong></a></td>
+<td align="left">Where the key Cronsole needs comes from.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/expanding-managed-agents-gemini-api-3-6-flash-hooks/"><strong>Managed agents announcement</strong></a></td>
+<td align="left">Google&#39;s post introducing scheduled triggers.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="claude-code.html"><span>Previous</span>Claude Code scheduled tasks</a><a class="next" href="github-actions.html"><span>Next</span>GitHub Actions</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#saving-an-mcp-server-do-this-first">Saving an MCP server — do this first</a></li>
+          <li><a href="#creating-a-trigger">Creating a trigger</a></li>
+          <li class="sub"><a href="#from-a-template">From a template</a></li>
+          <li><a href="#writing-a-prompt-for-an-unattended-agent">Writing a prompt for an unattended agent</a></li>
+          <li><a href="#changing-one-recreate-with-changes-and-duplicate">Changing one — Recreate with changes, and Duplicate</a></li>
+          <li><a href="#run-history-read-the-steps-not-the-status">Run history — read the steps, not the status</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#when-something-looks-wrong">When something looks wrong</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

@@ -41,8 +41,8 @@ Start-ScheduledTask -TaskPath '\Cronsole-Stack\' -TaskName 'CronsoleRepublish'
 
 | Resource | Why you'd go there |
 |:---|:---|
-| [**🤖 Windows Agent Setup Guide**](../docs/user-guides/guides/Agent_Setup_Guide.md) | Installing, pairing, verifying and troubleshooting it. |
-| [**🪟 Windows Task Scheduler**](../docs/user-guides/sources/Windows_Task_Scheduler.md) | What Cronsole can do with your tasks through the agent. |
+| [**🤖 Windows Agent Setup Guide**](https://cronsole.ai-automation-tools.dev/docs/agent-setup.html) | Installing, pairing, verifying and troubleshooting it. |
+| [**🪟 Windows Task Scheduler**](https://cronsole.ai-automation-tools.dev/docs/windows-task-scheduler.html) | What Cronsole can do with your tasks through the agent. |
 | [**🛡️ Trust**](../docs/TRUST.md) | Every verb the elevated agent has, and how to remove it. |
 | [**🔧 Auto-start launcher**](../scripts/startup-task/README.md) | The scheduled tasks that start and restart it. |
 

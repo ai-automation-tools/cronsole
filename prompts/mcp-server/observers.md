@@ -170,8 +170,8 @@ happen anyway.
 |:---|:---|
 | [**✨ Gemini triggers**](gemini-triggers.md) | The counter-example — a hosted platform Cronsole fully controls. |
 | [**🔎 Inspect & audit**](inspect-and-audit.md) | Cross-platform reporting, where observers pull their weight. |
-| [**📘 Using GitHub Actions**](../../docs/user-guides/sources/GitHub_Actions.md) | Setup, scopes, and watching repositories. |
-| [**📘 Using Vercel Cron**](../../docs/user-guides/sources/Vercel_Cron.md) | Setup and what Vercel does and doesn't publish. |
+| [**📘 Using GitHub Actions**](https://cronsole.ai-automation-tools.dev/docs/github-actions.html) | Setup, scopes, and watching repositories. |
+| [**📘 Using Vercel Cron**](https://cronsole.ai-automation-tools.dev/docs/vercel-cron.html) | Setup and what Vercel does and doesn't publish. |
 
 ---
 

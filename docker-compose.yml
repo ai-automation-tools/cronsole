@@ -115,7 +115,7 @@ services:
       - backend
 
   # ---------------------------------------------------------------------------
-  # Remote access (OPT-IN — see docs/user-guides/guides/Remote_Access_Guide.md)
+  # Remote access (OPT-IN — see https://cronsole.ai-automation-tools.dev/docs/remote-access.html)
   # ---------------------------------------------------------------------------
   # Two profiles, because the proxy is useful without the tunnel but the tunnel is
   # useless without the proxy:

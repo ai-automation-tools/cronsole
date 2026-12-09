@@ -114,8 +114,8 @@ docs/archive/
 # into a repo headed for public release, and true of exactly one machine, so they
 # would be wrong for anyone who cloned them.
 #
-# The generalizable half of this belongs in docs/user-guides/guides/, which IS
-# tracked. If something written here would help a stranger, it is in the wrong file.
+# The generalizable half of this belongs in the docs site (registry-site/docs/),
+# which IS tracked. If something written here would help a stranger, it is in the wrong file.
 docs/local/
 
 # --- .claude/: track ONLY commands, skills, and agents ---

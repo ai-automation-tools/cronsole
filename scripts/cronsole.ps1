@@ -761,7 +761,7 @@ function Invoke-Remote {
             Start-Proxy
             Write-Host ''
             Write-Host 'The proxy is loopback-only by design. To reach it from another device you'
-            Write-Host 'still need a tunnel in front of it - see docs\user-guides\guides\Remote_Access_Guide.md'
+            Write-Host 'still need a tunnel in front of it - see https://cronsole.ai-automation-tools.dev/docs/remote-access.html'
             Write-Host '  Tailscale:  tailscale serve --bg --http=8080 http://127.0.0.1:8080'
         }
         'off' {

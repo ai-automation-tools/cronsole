@@ -334,7 +334,7 @@ under that date.
       [#43](troubleshooting/README.md#43-a-visual-regression-baseline-fails-on-one-pixel-or-on-a-layout-that-moved-by-itself))*.
 - [x] **In-app help, per control** — a `?` beside fourteen controls, one modal shared with the Help
       Center, `HelpTopic.doc` required, links pinned by `docsLinks.test.ts`, and the new
-      `Sources_Guide.md` *(2026-08-12; folded into [`sources/README.md`](user-guides/sources/README.md) and the per-source guides on 2026-11-06)*.
+      `Sources_Guide.md` *(2026-08-12; folded into [`sources/README.md`](https://cronsole.ai-automation-tools.dev/docs/sources.html) and the per-source guides on 2026-11-06)*.
 - [x] **Source-first dashboard** — the source bar as the first-level axis, an outer lens that
       survives clicking a view and scopes every view count *(2026-08-12)*.
 - [x] **Mass Actions console on the Tools tab — now the only bulk surface** — action-first, plan
@@ -1376,7 +1376,7 @@ cover the repo and product going public, not standing up a multi-tenant cloud se
       describe the availability of a service nobody connects to.
 
       **Postgres backups with a tested restore — done 2026-09-11**
-      ([`Backup_Restore_Guide.md`](user-guides/guides/Backup_Restore_Guide.md)). It ships as a
+      ([`Backup_Restore_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/backup-restore.html)). It ships as a
       documented routine rather than infrastructure, because the volume is the user's, and it can be
       scheduled as a Cronsole native `SCRIPT` job — with the caveat stated, since a native job runs
       where the *backend* runs and on the Dockerized stack that is a container with no Docker socket.
@@ -1528,7 +1528,7 @@ components over 1,000 lines.
 - [x] **Keep the app mounted when the session expires** [F5]. Login replaces the whole tree, so an
       open form loses what was typed. Draw login over the mounted app and resume after sign-in. — done 2026-11-13: `AuthGate` keeps the app mounted and
       portals the login over it (`#root` goes `inert`); a different account signing in reloads the page.
-- [ ] **Docs site.** Move the user docs onto `https://cronsole.ai-automation-tools.dev/docs/` (`registry-site/docs/`), per the org docs-site playbook (`org-docs/Docs/Playbooks/docs-site.md`) and the `docs-site` skill's "Move a repo's docs onto its site": convert the user guides, give the homepage a Docs link and card, delete the repo's copies and point every link at the pages, and add the *Docs site* section with its page map to `AGENTS.md`. `publish-registry.yml` copies only `registry-site/`'s top-level files, so the PR extends it to copy `docs/` too; the sweep holds workflow changes for Mike, so say so in the PR body. Done when `https://cronsole.ai-automation-tools.dev/docs/` answers 200 and lists every guide, `grep` finds no link to a deleted guide in either repo, and the PR body has its `Docs site:` line.
+- [ ] Partly shipped: **Docs site** — pages, links and tests landed 2026-12-08 (PR on `roadmap/auto-2026-12-08`); open until the publish workflow change merges and the URL answers 200 *(owner merges the workflow change)*. **Docs site.** Move the user docs onto `https://cronsole.ai-automation-tools.dev/docs/` (`registry-site/docs/`), per the org docs-site playbook (`org-docs/Docs/Playbooks/docs-site.md`) and the `docs-site` skill's "Move a repo's docs onto its site": convert the user guides, give the homepage a Docs link and card, delete the repo's copies and point every link at the pages, and add the *Docs site* section with its page map to `AGENTS.md`. `publish-registry.yml` copies only `registry-site/`'s top-level files, so the PR extends it to copy `docs/` too; the sweep holds workflow changes for Mike, so say so in the PR body. Done when `https://cronsole.ai-automation-tools.dev/docs/` answers 200 and lists every guide, `grep` finds no link to a deleted guide in either repo, and the PR body has its `Docs site:` line.
 - [ ] **Replace the fixed owner id `cli_user_placeholder`** [S1, C8]. Give a new install a generated
       id and neutral placeholder name and email; migrate an existing install's rows in one step.
 - [ ] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,
@@ -2447,7 +2447,7 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       ntfy — the one shape with its own `to`/`from` fields rather than a bare URL, since sending
       mail needs a recipient and sender a generic POST doesn't. The API key still rides in the
       existing `headers` field; no new credential-storage shape was needed. A help topic on the
-      section covers setup recipes for all four (`docs/user-guides/guides/UI_User_Guide.md` §
+      section covers setup recipes for all four (`https://cronsole.ai-automation-tools.dev/docs/ui-guide.html` §
       *Setup recipes*).
       **Per-task scope shipped 2026-09-05** — *Which tasks*: all tasks (default) or only specific
       ones, an empty `taskIds` meaning "every task" rather than a second mode flag. The route
@@ -3017,7 +3017,7 @@ Shipped P3 work is in [Part II](#completed--p3-expansion).
         Rejected alternatives: a full API token in the shortcut (whole-account blast radius); a GET
         capability URL (link previews and prefetchers would run it); the PWA manifest's `shortcuts`
         (static, Android-only); a native widget app (a second codebase for what Shortcuts does).
-        Guide: [Phone Shortcuts](user-guides/guides/Phone_Shortcuts_Guide.md).
+        Guide: [Phone Shortcuts](https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html).
   - [ ] **Auth hardening for an internet-facing gate** *(deliberately deferred 2026-08-15 — the
         network gate does this job today)*: there is no password reset, so forgetting the one
         password while travelling is only fixable at the keyboard; and the 24h JWT lives in

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Windows agent setup · Cronsole docs</title>
+  <meta name="description" content="Install, register and run the local .NET agent — the process that lets Cronsole
+  read and control real Windows Task Scheduler entries on your machine." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/agent-setup.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Windows agent setup · Cronsole docs" />
+  <meta property="og:description" content="Install, register and run the local .NET agent — the process that lets Cronsole
+  read and control real Windows Task Scheduler entries on your machine." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/agent-setup.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page aria-current="page">Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page>Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>Windows agent setup</h1>
+    <p class="lede">Install, register and run the local .NET agent — the process that lets Cronsole
+  read and control real Windows Task Scheduler entries on your machine.</p>
+    <div class="prose">
+<p>This guide details how to install, register, and run the <strong>Cronsole C# Agent</strong> on Windows. </p>
+<p>The agent runs as a headless (windowless) background process that connects to the Cronsole server via WebSockets. It syncs scheduled tasks and listens for &quot;Run Now&quot; execution requests from the Cronsole Dashboard.</p>
+<hr>
+<h2 id="requirements" tabindex="-1">Requirements</h2>
+<ul>
+<li><strong>Windows 10 or 11</strong></li>
+<li><strong>.NET 10 SDK</strong> (to build the C# project — the agent targets <code>net10.0</code>)</li>
+<li><strong>Administrator Privileges</strong> (to stop an agent that is running elevated before it is rebuilt, and to retire the legacy <code>CronsoleAgent</code> task)</li>
+</ul>
+<hr>
+<h2 id="quick-setup-automated" tabindex="-1">Quick Setup (Automated)</h2>
+<p>The repository provides an automation script, <a href="https://github.com/ai-automation-tools/cronsole/blob/main/agent/setup-agent-startup.ps1">setup-agent-startup.ps1</a>, that compiles the agent and starts it through the Cronsole stack. It registers no scheduled task of its own: the agent is started and kept running by <code>\Cronsole-Stack\CronsoleStack</code>, which <a href="https://github.com/ai-automation-tools/cronsole/blob/main/scripts/startup-task/README.md#registering-the-tasks-fresh-clone"><code>Register-CronsoleStack.ps1</code></a> registers.</p>
+<ol>
+<li>Open <strong>PowerShell</strong> as <strong>Administrator</strong>.</li>
+<li>Navigate to the agent directory (inside your clone of the repo):<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>cd path\to\cronsole\agent
+</code></pre></div>
+</li>
+<li>Execute the registration script:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>Set-ExecutionPolicy Bypass -Scope Process -Force; .\setup-agent-startup.ps1
+</code></pre></div>
+</li>
+</ol>
+<h3 id="what-the-script-does" tabindex="-1">What the Script Does:</h3>
+<ol>
+<li><strong>Stops Any Running Agent</strong>: Kills any running <code>Cronsole.Agent</code> process (and the pre-rename <code>TaskHub.Agent</code>) first, so the publish step never fails on a locked <code>.exe</code>. The script is safe to re-run at any time (e.g. after pulling agent code changes).</li>
+<li><strong>Compiles Headlessly</strong>: Publishes the C# Agent project in <code>Release</code> mode targeting <code>win-x64</code>. Since the project&#39;s <code>&lt;OutputType&gt;</code> is configured as <code>WinExe</code>, it runs silently in the background without opening any console/terminal window.</li>
+<li><strong>Retires the Legacy Task</strong>: Scans Windows Task Scheduler for any leftover <code>CronsoleAgent</code> registration (at the root <code>\</code> or in subfolders) and unregisters it. <strong>The agent is no longer its own scheduled task</strong> — see the note below.</li>
+<li><strong>Checks the Launcher</strong>: Confirms <code>\Cronsole-Stack\CronsoleStack</code> is registered. That task runs <code>cronsole.ps1 up</code> at logon and every 5 minutes, and starting the agent is one of the things <code>up</code> does. If it is missing, the script tells you the one elevated command that registers it.</li>
+<li><strong>Starts the Stack</strong>: Runs <code>cronsole.ps1 up</code>, which brings up Docker, Postgres, the backend, the frontend and the agent — whichever of them are not already running.</li>
+</ol>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>The agent is not a scheduled task any more</strong> (changed 2026-08-25); <code>CronsoleStack</code> starts it.
+Why, and why the old <code>CronsoleAgent</code> bounce did nothing, is in
+<a href="https://github.com/ai-automation-tools/cronsole/blob/main/scripts/startup-task/README.md#cronsoleagent-is-gone-and-why-that-matters"><code>CronsoleAgent</code> is gone</a>.
+To <strong>rebuild</strong> the agent later use <code>CronsoleRepublish</code>; to <strong>restart</strong> it use <code>CronsoleRestart</code>
+(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/scripts/startup-task/README.md#how-to-use">how to use</a>).</p>
+</div>
+<hr>
+<h2 id="verification-monitoring" tabindex="-1">Verification &amp; Monitoring</h2>
+<h3 id="1-task-scheduler-check" tabindex="-1">1. Task Scheduler Check</h3>
+<p>Open the Windows <strong>Task Scheduler</strong> (<code>taskschd.msc</code>):</p>
+<ul>
+<li>Expand the <strong>Task Scheduler Library</strong> folder.</li>
+<li>Locate the <strong><code>Cronsole-Stack</code></strong> folder.</li>
+<li>You should see <strong><code>CronsoleStack</code></strong>, <strong><code>CronsoleRepublish</code></strong> and <strong><code>CronsoleRestart</code></strong> listed inside.</li>
+</ul>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>A task&#39;s state and Last Result say nothing about whether the stack is up.</strong> Each one reads
+<code>Running</code> only while its script runs and <code>Ready</code> otherwise, and the processes it started run on
+after it ends (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/scripts/startup-task/README.md#no-console-flash-why-run-hiddenvbs-exists">why</a>).
+Ask the stack instead:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>pwsh scripts\cronsole.ps1 status
+</code></pre></div>
+</div>
+<h3 id="2-process-check" tabindex="-1">2. Process Check</h3>
+<p>To confirm the agent process is running silently in the background:</p>
+<ul>
+<li>Open <strong>Task Manager</strong> and look for <code>Cronsole.Agent.exe</code> in the Details tab.</li>
+<li>Alternatively, check via PowerShell:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>Get-Process -Name Cronsole.Agent
+</code></pre></div>
+</li>
+</ul>
+<h3 id="3-connection-check" tabindex="-1">3. Connection Check</h3>
+<p>To verify that the agent has connected to the Cronsole server:</p>
+<ul>
+<li>Open the Cronsole Dashboard (<a href="http://localhost:7373/">http://localhost:7373/</a>).</li>
+<li><strong>Windows Task Scheduler</strong> in the dashboard&#39;s source rail should carry a green dot (<strong>Online</strong>).</li>
+<li>Verify that your local Windows scheduled tasks are successfully imported/synchronized.</li>
+</ul>
+<p>If it stays grey, read the agent&#39;s own log: <code>logs\agent.out.log</code> in the repo folder. The agent
+is a windowless program, so that file is the only place it can say why it exited or could not
+connect (for example a missing or mismatched pairing secret).</p>
+<h3 id="4-the-pairing-secret" tabindex="-1">4. The pairing secret</h3>
+<p>The agent and the backend share one secret, <code>AGENT_PAIRING_SECRET</code>. The setup script copies it
+from <code>backend\.env</code> (or the repo-root <code>.env</code>) into <code>agent\Cronsole.Agent\appsettings.json</code> the
+first time it runs, and never overwrites that file afterwards. If neither file has the secret,
+the script stops and says so. After changing the secret in the backend, update
+<code>appsettings.json</code> (and <code>agent\publish\appsettings.json</code>) to match, then restart the stack.</p>
+<hr>
+<h2 id="manual-build-run-for-development" tabindex="-1">Manual Build &amp; Run (For Development)</h2>
+<p>If you are developing or debugging the agent and want to run it directly inside a visible terminal:</p>
+<ol>
+<li>Open a standard terminal window.</li>
+<li>Navigate to the project folder:<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>cd agent/Cronsole.Agent
+</code></pre></div>
+</li>
+<li>Run the project:<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>dotnet run
+</code></pre></div>
+<em>(This starts the agent in the foreground, showing log output like <code>Connecting to server...</code> and <code>Connected to Cronsole server!</code>)</em></li>
+</ol>
+<hr>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<h3 id="error-access-is-denied" tabindex="-1">Error: &quot;Access is denied&quot;</h3>
+<ul>
+<li><strong>Cause</strong>: The PowerShell prompt running the script does not have Administrator privileges.</li>
+<li><strong>Solution</strong>: Close PowerShell, right-click the PowerShell shortcut, choose <strong>Run as Administrator</strong>, and rerun the script.</li>
+</ul>
+<h3 id="rebuilding-while-agent-is-running-locks-files" tabindex="-1">Rebuilding while Agent is running locks files</h3>
+<ul>
+<li><strong>Cause</strong>: The operating system locks the compiled <code>.exe</code> while it is active.</li>
+<li><strong>Solution</strong>: <code>setup-agent-startup.ps1</code> now stops the running agent automatically before publishing. For manual <code>dotnet build</code>/<code>publish</code> runs, stop the process yourself first:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>Stop-Process -Name &quot;Cronsole.Agent&quot; -Force
+</code></pre></div>
+</li>
+</ul>
+<h3 id="agent-shows-offline-after-the-backend-restarts" tabindex="-1">Agent shows Offline after the backend restarts</h3>
+<ul>
+<li><strong>Cause (historical)</strong>: The socket library only retries reconnection ~10 times before giving up permanently, so a backend outage longer than about a minute used to leave the agent silently disconnected until manually restarted.</li>
+<li><strong>Current behavior</strong>: The agent runs a 30-second watchdog that re-attempts the connection indefinitely — it recovers on its own within ~30s of the backend coming back, including when the agent starts at logon before the backend is running. If the agent stays Offline for minutes, verify the backend is actually listening on port 3000 and that the <code>Cronsole.Agent</code> process exists (see Verification above), then restart the scheduled task as a last resort:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>Start-ScheduledTask -TaskPath &quot;\Cronsole-Stack\&quot; -TaskName &quot;CronsoleRestart&quot;
+</code></pre></div>
+</li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="./"><span>Previous</span>Introduction</a><a class="next" href="ui-guide.html"><span>Next</span>Using the dashboard</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#quick-setup-automated">Quick Setup (Automated)</a></li>
+          <li class="sub"><a href="#what-the-script-does">What the Script Does:</a></li>
+          <li><a href="#verification-monitoring">Verification &amp; Monitoring</a></li>
+          <li class="sub"><a href="#1-task-scheduler-check">1. Task Scheduler Check</a></li>
+          <li class="sub"><a href="#2-process-check">2. Process Check</a></li>
+          <li class="sub"><a href="#3-connection-check">3. Connection Check</a></li>
+          <li class="sub"><a href="#4-the-pairing-secret">4. The pairing secret</a></li>
+          <li><a href="#manual-build-run-for-development">Manual Build &amp; Run (For Development)</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li class="sub"><a href="#error-access-is-denied">Error: &quot;Access is denied&quot;</a></li>
+          <li class="sub"><a href="#rebuilding-while-agent-is-running-locks-files">Rebuilding while Agent is running locks files</a></li>
+          <li class="sub"><a href="#agent-shows-offline-after-the-backend-restarts">Agent shows Offline after the backend restarts</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

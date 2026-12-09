@@ -72,7 +72,7 @@ mixing them up:
 | Audience | An agent **working on** Cronsole's codebase | An agent **using** a running Cronsole |
 | Surface | `SKILL.md` + `references/` | the tool surface over MCP/stdio (count: read `mcp-server/src/tools.ts`) |
 | Needs | Nothing — it's just text | A running backend + a user JWT |
-| Canonical doc | [`skills/README.md`](../README.md) | [`docs/user-guides/guides/MCP_Server_Guide.md`](../../docs/user-guides/guides/MCP_Server_Guide.md) |
+| Canonical doc | [`skills/README.md`](../README.md) | [`https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) |
 
 A third thing shares the name and is neither: the **dev-tooling MCP servers** in the root
 `.mcp.json` (context7, playwright, serper, …) that help you *build* Cronsole. That file holds
@@ -82,7 +82,7 @@ can fail to start.
 
 **The tools**, each mapping 1:1 onto a backend route — no count here on purpose, it was stuck at
 "15" through three expansions to 34 (details, wiring, token minting:
-[MCP_Server_Guide.md](../../docs/user-guides/guides/MCP_Server_Guide.md)):
+[MCP_Server_Guide.md](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html)):
 
 | Tier | Tools |
 |:---|:---|
@@ -350,9 +350,9 @@ Canonical, with full symptom/cause/fix: [`docs/troubleshooting/README.md`](../..
 | Template registry schema + decisions | [`docs/reports/templates/Registry_Schema_v1.md`](../../docs/reports/templates/Registry_Schema_v1.md), [`docs/adr/0001-template-registry-schema.md`](../../docs/adr/0001-template-registry-schema.md) |
 | Catalog spec | [`docs/reports/templates/Templates.md`](../../docs/reports/templates/Templates.md) |
 | Env vars / config | [`docs/setup/README.md`](../../docs/setup/README.md) |
-| Using the app / agent | [`docs/user-guides/`](../../docs/user-guides/README.md) |
-| **What a source is, and what Cronsole can do with each** — every shipped source | [`docs/user-guides/sources/README.md`](../../docs/user-guides/sources/README.md) (the overview and table) and one guide per source beside it — `sourcesGuide()` and `sourceDoc(platform, anchor?)` in `frontend/src/data/docs.ts` are the in-app deep links. Every guide opens with *Best for*, *Capabilities at a glance* and *When to use something else* (`sourceGuides.test.ts`); a capability change updates its row |
-| **The MCP server** — tools, wiring, tokens, its troubleshooting | [`docs/user-guides/guides/MCP_Server_Guide.md`](../../docs/user-guides/guides/MCP_Server_Guide.md) — **the canonical doc** |
+| Using the app / agent | [the docs site](https://cronsole.ai-automation-tools.dev/docs/) (`registry-site/docs/`, hand-edited HTML; AGENTS.md §11b) |
+| **What a source is, and what Cronsole can do with each** — every shipped source | [`https://cronsole.ai-automation-tools.dev/docs/sources.html`](https://cronsole.ai-automation-tools.dev/docs/sources.html) (the overview and table) and one guide per source beside it — `sourcesGuide()` and `sourceDoc(platform, anchor?)` in `frontend/src/data/docs.ts` are the in-app deep links. Every guide opens with *Best for*, *Capabilities at a glance* and *When to use something else* (`sourceGuides.test.ts`); a capability change updates its row |
+| **The MCP server** — tools, wiring, tokens, its troubleshooting | [`https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) — **the canonical doc** |
 | **MCP package internals** — source layout, design notes, `npm run inspect` | [`mcp-server/README.md`](../../mcp-server/README.md) |
 | **What a user should say to drive Cronsole** — worked prompts per task type | [`prompts/`](../../prompts/README.md); the MCP sets live in [`prompts/mcp-server/`](../../prompts/mcp-server/README.md). Adding or removing an MCP tool obligates these too. |
 | This skill itself — install, design rules | [`skills/README.md`](../README.md) |
@@ -440,7 +440,7 @@ confidently doing the wrong thing. That's "the confident lie" aimed at your futu
 
 | You changed… | Also update, same change |
 |:---|:---|
-| A backend route a tool maps to — `/api/tasks`, `/api/tasks/:id/run`, `/api/templates`, `/api/templates/:id/apply`, `/api/tasks/preview` | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in [`mcp-server/README.md`](../../mcp-server/README.md) + [`MCP_Server_Guide.md`](../../docs/user-guides/guides/MCP_Server_Guide.md) |
+| A backend route a tool maps to — `/api/tasks`, `/api/tasks/:id/run`, `/api/templates`, `/api/templates/:id/apply`, `/api/tasks/preview` | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in [`mcp-server/README.md`](../../mcp-server/README.md) + [`MCP_Server_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) |
 | Added / removed / renamed an MCP tool, or changed its params | Both tool tables above, the tool list in "The two AI surfaces" here, **and** the tool tiers + affected prompt set in [`prompts/mcp-server/`](../../prompts/mcp-server/README.md) |
 | An MCP env var, or how it's read | [`mcp-server/.env.example`](../../mcp-server/.env.example) + the config table in **both** READMEs |
 | A new invariant or architectural rule | The invariants table here |

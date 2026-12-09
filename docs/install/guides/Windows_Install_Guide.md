@@ -71,7 +71,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; .\setup-agent-startup.ps1
 
 This compiles the agent headlessly (Release, `win-x64`) and starts the stack, agent included.
 Full details, verification steps, and troubleshooting are in the
-[**🤖 Windows Agent Setup Guide**](../../user-guides/guides/Agent_Setup_Guide.md).
+[**🤖 Windows Agent Setup Guide**](https://cronsole.ai-automation-tools.dev/docs/agent-setup.html).
 
 > [!NOTE]
 > **Until you do step 3, nothing starts the agent at logon**: the agent has no scheduled task of its
@@ -84,7 +84,7 @@ This registers two tasks. `\Cronsole-Stack\CronsoleStack` brings up Docker, Post
 backend and the frontend **without administrator rights**; `\Cronsole-Stack\CronsoleAgentKeeper`
 starts the agent **elevated**. Both run at logon and re-check every 5 minutes. Only the agent is
 elevated, so a Cronsole-native job never runs as administrator: work that needs that belongs in a
-[Windows Task Scheduler task](../../user-guides/sources/Windows_Task_Scheduler.md). From an
+[Windows Task Scheduler task](https://cronsole.ai-automation-tools.dev/docs/windows-task-scheduler.html). From an
 **Administrator** PowerShell, once:
 
 ```powershell

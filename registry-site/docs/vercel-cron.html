@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vercel Cron · Cronsole docs</title>
+  <meta name="description" content="The cron jobs your projects declare — read, never written, and with no run history to read." />
+  <link rel="canonical" href="https://cronsole.ai-automation-tools.dev/docs/vercel-cron.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Vercel Cron · Cronsole docs" />
+  <meta property="og:description" content="The cron jobs your projects declare — read, never written, and with no run history to read." />
+  <meta property="og:url" content="https://cronsole.ai-automation-tools.dev/docs/vercel-cron.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('cronsole.gallery.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local-first control plane for scheduled tasks</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Cronsole homepage">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctitle%3ECronsole%3C%2Ftitle%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0e%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%235c4c8a%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%20scale(0.8333333333333334)%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="24" height="24" />
+    Cronsole
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://cronsole-demo.ai-automation-tools.dev/">Demo</a><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="agent-setup.html" data-page>Windows agent setup</a></li>
+          <li><a href="ui-guide.html" data-page>Using the dashboard</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Sources</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="sources.html" data-page>Sources overview</a></li>
+          <li><a href="windows-task-scheduler.html" data-page>Windows Task Scheduler</a></li>
+          <li><a href="cronsole-native.html" data-page>Cronsole native jobs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Hosted sources</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="claude-code.html" data-page>Claude Code scheduled tasks</a></li>
+          <li><a href="gemini-triggers.html" data-page>Gemini API Triggers</a></li>
+          <li><a href="github-actions.html" data-page>GitHub Actions</a></li>
+          <li><a href="vercel-cron.html" data-page aria-current="page">Vercel Cron</a></li>
+          <li><a href="n8n.html" data-page>n8n</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Guides</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+          <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
+          <li><a href="remote-access.html" data-page>Remote access</a></li>
+          <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Project</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Hosted sources</p>
+    <h1>Vercel Cron</h1>
+    <p class="lede">The cron jobs your projects declare — read, never written, and with no run history to read.</p>
+    <div class="prose">
+<p>Cronsole watches Vercel projects and brings in every cron job they declare, with its schedule and
+whether the project has crons switched on.</p>
+<p><strong>Read-only is the design here too</strong>, and Vercel is the useful contrast with
+<a href="github-actions.html">GitHub Actions</a>: cheaper to read in one way, and poorer in another that matters
+more than it first sounds.</p>
+<hr>
+<h2 id="best-for" tabindex="-1">Best for</h2>
+<p>Cron routes your Vercel projects <strong>declare</strong>, watched beside everything else.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Automation</th>
+<th align="left">Why it belongs here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>/api/cron/revalidate</code> rebuilding cached pages every hour</td>
+<td align="left">Cronsole lists it with its schedule and its project.</td>
+</tr>
+<tr>
+<td align="left">A nightly cleanup route that deletes expired sessions or rows</td>
+<td align="left">You see that it is scheduled, and whether the project has crons switched on.</td>
+</tr>
+<tr>
+<td align="left">A daily digest-email route</td>
+<td align="left">Pair it with a native check on what it produces to know it worked.</td>
+</tr>
+<tr>
+<td align="left">Syncing data from an external API into your database every 15 minutes</td>
+<td align="left">Shows beside your other syncs, wherever they run.</td>
+</tr>
+<tr>
+<td align="left">Any of the above, paired with a native <a href="cronsole-native.html#checks-measure-something-and-compare-it">Endpoint check</a> on a status route</td>
+<td align="left">Vercel publishes no run history, so a check is how you learn whether a cron worked.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="capabilities-at-a-glance" tabindex="-1">Capabilities at a glance</h2>
+<p>✅ yes · ⚠️ with a condition · ❌ no · — does not apply</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">Can it?</th>
+<th align="left">Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Where it runs</strong></td>
+<td align="center">✅</td>
+<td align="left">Vercel&#39;s functions, in your projects.</td>
+</tr>
+<tr>
+<td align="left"><strong>Runs while Cronsole is off</strong></td>
+<td align="center">✅</td>
+<td align="left">Vercel runs it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Setup</strong></td>
+<td align="center">✅</td>
+<td align="left">An access token, then pick projects from a list Cronsole reads for you.</td>
+</tr>
+<tr>
+<td align="left"><strong>Schedules</strong></td>
+<td align="center">✅</td>
+<td align="left">Read as declared in <code>vercel.json</code>, in UTC.</td>
+</tr>
+<tr>
+<td align="left"><strong>Sync</strong></td>
+<td align="center">✅</td>
+<td align="left">Every cron job in the projects you watch.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run now</strong></td>
+<td align="center">❌</td>
+<td align="left">Calling the path yourself is not the scheduled invocation (<a href="#the-three-refusals">why</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Create</strong></td>
+<td align="center">❌</td>
+<td align="left">That is a <code>vercel.json</code> change and a deploy.</td>
+</tr>
+<tr>
+<td align="left"><strong>Enable / disable</strong></td>
+<td align="center">❌</td>
+<td align="left">Vercel only switches crons per project, not per cron.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit schedule</strong></td>
+<td align="center">❌</td>
+<td align="left">Edit <code>vercel.json</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Edit what it runs</strong></td>
+<td align="center">❌</td>
+<td align="left">Edit the route.</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="center">❌</td>
+<td align="left"><em>Remove from Cronsole</em> stops tracking one cron.</td>
+</tr>
+<tr>
+<td align="left"><strong>Run history</strong></td>
+<td align="center">❌</td>
+<td align="left">Vercel publishes none (<a href="#the-one-thing-this-source-cannot-tell-you">the one thing this source cannot tell you</a>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Health</strong></td>
+<td align="center">❌</td>
+<td align="left">Always <code>unknown</code>. <em>Configured</em> is knowable here; <em>working</em> is not.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credentials</strong></td>
+<td align="center">✅</td>
+<td align="left">The token is stored encrypted and never shown again.</td>
+</tr>
+<tr>
+<td align="left"><strong>Templates</strong></td>
+<td align="center">❌</td>
+<td align="left">Cronsole creates nothing here.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="when-to-use-something-else" tabindex="-1">When to use something else</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Use something else for</th>
+<th align="left">Instead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Knowing whether a cron actually worked</td>
+<td align="left">Have the job report somewhere Cronsole can read, such as a status endpoint a native <a href="cronsole-native.html#checks-measure-something-and-compare-it">Endpoint check</a> watches. Vercel publishes no run history.</td>
+</tr>
+<tr>
+<td align="left">Creating, pausing or running a cron from Cronsole</td>
+<td align="left">Vercel itself. This source is read-only by design.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="connecting" tabindex="-1">Connecting</h2>
+<ol>
+<li><strong>Create an access token</strong> in Vercel&#39;s account settings.</li>
+<li>Sources tab → <strong>Vercel Cron</strong> → paste it. Cronsole verifies it before storing.</li>
+<li><strong>Pick projects from the list Cronsole reads for you.</strong> The picker shows how many cron jobs each
+project has <em>before</em> you commit to it.</li>
+<li><strong>Sync.</strong></li>
+</ol>
+<p>A project past the first page, or one under a team the token cannot list, can still be added by
+<strong>pasting its dashboard URL</strong>.</p>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>A team project looked up by bare name will 404.</strong> A name resolves against your <em>personal</em> account,
+so a project owned by a team is genuinely not there. Paste the dashboard URL instead — it carries
+the team — and Cronsole&#39;s error says so rather than sending you to check spelling.</p>
+</div>
+<p>The token is stored encrypted and never shown again; Vercel cannot re-display one either, so there is
+no reveal button and rotating means pasting a new one. Because it is verified before saving, a bad
+paste fails at the click rather than inside a sync days later.</p>
+<hr>
+<h2 id="the-one-thing-this-source-cannot-tell-you" tabindex="-1">The one thing this source cannot tell you</h2>
+<p><strong>Vercel publishes no run history for a cron job.</strong> Invocations appear in the project&#39;s function logs,
+behind no stable API. Cronsole has nothing to score with, so <strong>every Vercel task sits at <code>unknown</code>
+health, permanently</strong> — however well it is actually running.</p>
+<p>That is worth stating plainly rather than papering over, because it is the one place this source
+gives <em>less</em> than GitHub Actions, which reports a real <code>success</code> / <code>failure</code> / <code>timed_out</code> per run.
+Cronsole could report &quot;enabled, therefore
+healthy&quot; and it would be a lie: <strong>configured</strong> and <strong>working</strong> are different claims, and only the
+first is knowable here. Absence of evidence is <code>unknown</code>, never <code>ok</code>.</p>
+<p>If you need to know whether a cron is working, the answer is in your project&#39;s function logs or in
+whatever the job itself writes — not on this dashboard.</p>
+<hr>
+<h2 id="the-three-refusals" tabindex="-1">The three refusals</h2>
+<ul>
+<li><strong>Create</strong> would mean adding a <code>crons</code> entry to your <code>vercel.json</code> and deploying it. A code change,
+not a scheduler feature.</li>
+<li><strong>Run now</strong> <em>looks</em> possible — a cron path is a plain HTTP endpoint anyone can call — and is refused
+because calling it <strong>is not the scheduled invocation</strong>. It bypasses your <code>CRON_SECRET</code> check, Vercel
+never records it as a cron run, and Cronsole would be reporting a success for something the
+scheduler never did. Use the project&#39;s Cron Jobs tab, or <code>vercel crons run</code>.</li>
+<li><strong>Enable / disable</strong> is refused because Vercel has <strong>no per-cron switch to expose</strong>. Crons are turned
+on and off for a whole <strong>project</strong> at once, so a per-task toggle would be inventing a control the
+platform does not have.</li>
+</ul>
+<hr>
+<h2 id="watching-and-un-watching" tabindex="-1">Watching, and un-watching</h2>
+<p><strong>You watch a project, not a cron job.</strong> The project name is the category, so adding one brings in
+every cron it declares and <em>Stop watching</em> takes them all back out. To drop a single cron while
+keeping the rest, use <strong>Remove from Cronsole</strong> on that task — the ordinary untrack path works here,
+and the next sync will not bring it back.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Renaming a project on Vercel re-keys its rows.</strong> The project name is the category <em>and</em> part of
+each task&#39;s identity, so a rename retires the old tasks and brings in new ones under the new name.
+Cronsole warns on the sync that first sees it; re-add the project to follow the rename.</p>
+</div>
+<hr>
+<h2 id="schedules" tabindex="-1">Schedules</h2>
+<p>Vercel documents cron expressions as <strong>UTC with no timezone support</strong> — exactly how Cronsole stores
+every schedule. Like GitHub Actions, no conversion layer and none of the DST asymmetry a Windows
+trigger carries.</p>
+<p><strong>Two crons on the same path are one row.</strong> Vercel lets a project declare the same path twice with
+different schedules; Cronsole stores one schedule per task, so the row shows the first and carries the
+rest — rather than being quietly wrong about when it runs, or splitting into two rows fighting over
+one identity.</p>
+<hr>
+<h2 id="things-that-surprise-people" tabindex="-1">Things that surprise people</h2>
+<ul>
+<li><strong>Reading a project&#39;s crons is one request, unlike GitHub&#39;s.</strong> A GitHub workflow keeps its cron in a
+file, so each has to be fetched and parsed. A Vercel project hands over every cron definition on the
+project object itself — which is why the picker can tell you a project has three cron jobs before
+you add it, and why the count is exact rather than an upper bound.</li>
+<li><strong>Disabled is a fact about the project, not the cron.</strong> Vercel turns crons on and off as a unit, so
+when a project&#39;s crons are off <em>every</em> cron in it shows as Disabled, with that reason attached.</li>
+<li><strong>There is no next-run time, on purpose.</strong> Vercel queues cron invocations best-effort — on Hobby,
+documented as within the hour of the scheduled time. A computed time would disagree with reality
+with nothing on screen to say which was right.</li>
+<li><strong>Health comes from your syncs, not from a probe</strong> — the rule every source follows. <code>getHealth</code>
+runs every 45 seconds per open tab, so probing would spend your rate limit on a question sync
+already answers.</li>
+</ul>
+<hr>
+<h2 id="templates" tabindex="-1">Templates</h2>
+<p>There are none for Vercel Cron. Cronsole changes nothing on Vercel, so a template would have nowhere
+to go. Crons are declared in the project&#39;s <code>vercel.json</code>.</p>
+<hr>
+<h2 id="official-docs" tabindex="-1">Official docs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://vercel.com/docs/cron-jobs"><strong>Cron jobs</strong></a></td>
+<td align="left">Declaring crons, the schedule format, and plan limits.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://vercel.com/docs/cron-jobs/manage-cron-jobs"><strong>Managing cron jobs</strong></a></td>
+<td align="left"><code>CRON_SECRET</code>, durations, and securing the cron path.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://vercel.com/kb/guide/how-do-i-use-a-vercel-api-access-token"><strong>Access tokens</strong></a></td>
+<td align="left">Making the token this source connects with.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="github-actions.html"><span>Previous</span>GitHub Actions</a><a class="next" href="n8n.html"><span>Next</span>n8n</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#best-for">Best for</a></li>
+          <li><a href="#capabilities-at-a-glance">Capabilities at a glance</a></li>
+          <li><a href="#when-to-use-something-else">When to use something else</a></li>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#the-one-thing-this-source-cannot-tell-you">The one thing this source cannot tell you</a></li>
+          <li><a href="#the-three-refusals">The three refusals</a></li>
+          <li><a href="#watching-and-un-watching">Watching, and un-watching</a></li>
+          <li><a href="#schedules">Schedules</a></li>
+          <li><a href="#things-that-surprise-people">Things that surprise people</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#official-docs">Official docs</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">cronsole.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

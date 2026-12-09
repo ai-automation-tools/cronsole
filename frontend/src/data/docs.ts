@@ -12,16 +12,28 @@
  * resolves every one of them back to a real file and a real heading for exactly
  * that reason; see `frontend/src/data/__tests__/docsLinks.test.ts`.
  *
- * (These point at the repo on GitHub, so they resolve for any reader. A rendered
- * docs site is still tracked in the Go-public checklist — GitHub's Markdown view
- * is the interim.)
+ * The **user guides** live on the docs site (`registry-site/docs/`, served at
+ * `SITE_DOCS`) and are linked through `siteDoc`; everything else (ADRs, the
+ * troubleshooting log, TRUST) is a repo doc on GitHub, linked through `docLink`.
+ * The test resolves both kinds: a site link against the page's heading ids, a
+ * repo link against the Markdown's heading slugs.
  */
 
 /** Repo root on the deploy branch. */
 export const DOCS_BASE = 'https://github.com/ai-automation-tools/cronsole/blob/main';
 
-/** Where the user guides live, relative to the repo root. */
-export const GUIDES = 'docs/user-guides/guides';
+/** The docs site, which holds the user guides (`registry-site/docs/` in this repo). */
+export const SITE_DOCS = 'https://cronsole.ai-automation-tools.dev/docs';
+
+/**
+ * A link to one page of the docs site, optionally to one heading.
+ *
+ * `anchor` is the heading's **id on the page** (lowercased, punctuation
+ * dropped, spaces to hyphens — emoji were stripped from headings when the guides
+ * moved), not GitHub's slug. The test checks it against the page's real ids.
+ */
+export const siteDoc = (page: string, anchor?: string) =>
+  `${SITE_DOCS}/${page}.html${anchor ? `#${anchor}` : ''}`;
 
 /**
  * A link to a doc, optionally to one heading inside it.
@@ -33,11 +45,8 @@ export const GUIDES = 'docs/user-guides/guides';
 export const docLink = (path: string, anchor?: string) =>
   `${DOCS_BASE}/${path}${anchor ? `#${anchor}` : ''}`;
 
-/** Where the per-source guides live, relative to the repo root. */
-export const SOURCE_GUIDES = 'docs/user-guides/sources';
-
 /** The UI guide, which most topics point into. */
-export const uiGuide = (anchor?: string) => docLink(`${GUIDES}/UI_User_Guide.md`, anchor);
+export const uiGuide = (anchor?: string) => siteDoc('ui-guide', anchor);
 
 /**
  * The sources overview: every source in one table, plus what is true of all of
@@ -45,10 +54,10 @@ export const uiGuide = (anchor?: string) => docLink(`${GUIDES}/UI_User_Guide.md`
  *
  * Until 2026-11-06 this was `guides/Sources_Guide.md`, a second document that
  * repeated every per-source guide in shorter form, so each fact had two copies
- * to keep in step. It now points at the per-source folder's own index, and a
+ * to keep in step. It now points at the docs site's Sources page, and a
  * help topic about one source links to that source's document via `sourceDoc`.
  */
-export const sourcesGuide = (anchor?: string) => docLink(`${SOURCE_GUIDES}/README.md`, anchor);
+export const sourcesGuide = (anchor?: string) => siteDoc('sources', anchor);
 
 /**
  * The contributor doc for writing a new connector.
@@ -75,13 +84,13 @@ export const addingASourceDoc = () => docLink('docs/contributing/Adding_A_Source
  * document, and a dead button is worse than an absent one.
  */
 const SOURCE_DOCS = {
-  WINDOWS_TASK_SCHEDULER: 'Windows_Task_Scheduler.md',
-  TASKHUB_NATIVE: 'Cronsole_Native.md',
-  CLAUDE_CODE: 'Claude_Code_Routines.md',
-  GEMINI_TRIGGERS: 'Gemini_API_Triggers.md',
-  GITHUB_ACTIONS: 'GitHub_Actions.md',
-  VERCEL_CRON: 'Vercel_Cron.md',
-  N8N: 'n8n.md'
+  WINDOWS_TASK_SCHEDULER: 'windows-task-scheduler',
+  TASKHUB_NATIVE: 'cronsole-native',
+  CLAUDE_CODE: 'claude-code',
+  GEMINI_TRIGGERS: 'gemini-triggers',
+  GITHUB_ACTIONS: 'github-actions',
+  VERCEL_CRON: 'vercel-cron',
+  N8N: 'n8n'
 } as const;
 
 /** A platform that has a guide. Help topics name one of these, so their link can never be null. */
@@ -94,6 +103,6 @@ export const SHIPPED_SOURCES = Object.keys(SOURCE_DOCS);
 export function sourceDoc(platform: ShippedSource, anchor?: string): string;
 export function sourceDoc(platform: string, anchor?: string): string | null;
 export function sourceDoc(platform: string, anchor?: string): string | null {
-  const file = (SOURCE_DOCS as Record<string, string>)[platform];
-  return file ? docLink(`${SOURCE_GUIDES}/${file}`, anchor) : null;
+  const page = (SOURCE_DOCS as Record<string, string>)[platform];
+  return page ? siteDoc(page, anchor) : null;
 }

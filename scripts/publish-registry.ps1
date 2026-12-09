@@ -120,6 +120,14 @@ Get-ChildItem -Path (Join-Path $SiteDir '*') -File -Exclude 'README.md', 'CNAME'
     Copy-Item $_.FullName (Join-Path $WorkDir $_.Name) -Force
 }
 
+# Docs section + the fonts its pages load: replaced wholesale, like the registry,
+# so a guide removed from registry-site/docs/ stops being served.
+foreach ($dir in @('docs', 'fonts')) {
+    $dst = Join-Path $WorkDir $dir
+    if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
+    Copy-Item (Join-Path $SiteDir $dir) $dst -Recurse
+}
+
 git -C $WorkDir add -A
 if ((git -C $WorkDir status --porcelain).Length -eq 0) {
     Write-Host 'cronsole-site already up to date -- nothing to publish.' -ForegroundColor Green

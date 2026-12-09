@@ -73,7 +73,7 @@ export function createApp(): Express {
   // The caveat is the whole reason it isn't just switched on: if `:3000` is
   // reachable directly, anyone who can hit it can forge the header and evade the
   // limiter entirely. Trust a proxy only when it is genuinely the only way in.
-  // See docs/user-guides/guides/Remote_Access_Guide.md.
+  // See https://cronsole.ai-automation-tools.dev/docs/remote-access.html.
   const trustProxy = process.env.TRUST_PROXY;
   if (trustProxy) {
     // Numeric hop counts must not be passed as strings — Express treats a string

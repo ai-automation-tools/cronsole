@@ -137,6 +137,22 @@ jobs:
             ! -name 'README.md' ! -name 'CNAME' \
             -exec cp {} target/ \;
 
+      # The docs section (the user guides, one HTML page each) and the fonts its
+      # pages load from ../fonts/. Replaced WHOLESALE for the registry's reason: a
+      # guide removed from registry-site/docs/ must stop being served. The page
+      # map is in AGENTS.md, *Docs site*.
+      - name: Mirror the docs section
+        run: |
+          set -euo pipefail
+          test -f source/registry-site/docs/index.html || {
+            echo "::error::registry-site/docs/index.html is missing -- the docs section would 404"
+            exit 1
+          }
+          for dir in docs fonts; do
+            rm -rf "target/$dir"
+            cp -r "source/registry-site/$dir" "target/$dir"
+          done
+
       - name: Commit and push if changed
         working-directory: target
         run: |

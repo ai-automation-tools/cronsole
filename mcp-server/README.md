@@ -19,7 +19,7 @@ supply — its tasks are the tasks it can see, run, and create.
 
 This README is the **developer reference for the package**. To set up a host (token, environment,
 Claude Code, Codex, opencode, Antigravity and others), read the
-[**MCP Server Guide**](../docs/user-guides/guides/MCP_Server_Guide.md). For a one-page summary
+[**MCP Server Guide**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html). For a one-page summary
 with every tool name, see [`docs/mcp-server.md`](../docs/mcp-server.md).
 
 ## Tools
@@ -136,7 +136,7 @@ Set via environment (see [`.env.example`](.env.example)):
 
 The server reads its **process environment**. `CRONSOLE_TOKEN` alone has two fallbacks for a stale host environment: the Windows User environment, then a `.env` in `mcp-server/` or the repo root (never the working directory the host was launched in). Getting a token,
 exporting it, and the Windows fresh-terminal rule are user setup, covered in the
-[MCP Server Guide](../docs/user-guides/guides/MCP_Server_Guide.md#getting-a-token).
+[MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html#getting-a-token).
 
 ## Build & run
 
@@ -172,7 +172,7 @@ changing a wrapped route, drive the tool against a running backend by hand.**
 
 Host wiring (Claude Code, Claude Desktop, Codex, opencode, Antigravity, and this repo's own
 `.mcp.json`) lives in one place:
-[MCP Server Guide › Wire it into your assistant](../docs/user-guides/guides/MCP_Server_Guide.md#wire-it-into-your-assistant).
+[MCP Server Guide › Wire it into your assistant](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html#wire-it-into-your-assistant).
 The `cronsole` entry in the root `.mcp.json` is a **product component** beside the dev tooling, and
 the only one that needs a backend and a token, so it is the only one that can fail to start
 ([troubleshooting #8](../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token)).
@@ -218,5 +218,5 @@ mcp-server/
 | Resource | Why |
 |:---|:---|
 | [**💬 MCP prompt library**](../prompts/mcp-server/README.md) | What to say to an assistant once this is connected, grouped by task — Windows jobs, headless agent runs, native HTTP and script jobs, Claude Code scheduled tasks, audits, cleanup. |
-| [**🧩 MCP Server Guide**](../docs/user-guides/guides/MCP_Server_Guide.md) | Setup, token minting, host wiring, troubleshooting. |
+| [**🧩 MCP Server Guide**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) | Setup, token minting, host wiring, troubleshooting. |
 | [**✍️ Task authoring**](../backend/src/tools/connect-pack/references/task-authoring.md) | The invariants every create tool here is bound by. |

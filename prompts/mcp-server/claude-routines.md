@@ -175,7 +175,7 @@ a Claude scheduled task or a local headless task is the right shape, then create
 | [**🤖 AI agent jobs**](ai-agent-jobs.md) | The local equivalent — headless Claude Code and Codex on Task Scheduler. |
 | [**🧹 Cleanup & removal**](cleanup-and-removal.md) | Disconnect in context, next to untrack and delete. |
 | [**🧯 Troubleshooting #47**](../../docs/troubleshooting/README.md) | Why a Claude task kept coming back after "remove from Cronsole". |
-| [**🖥️ UI User Guide**](../../docs/user-guides/guides/UI_User_Guide.md) | The same operations in the dashboard. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | The same operations in the dashboard. |
 
 ---
 

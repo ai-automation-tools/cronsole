@@ -55,7 +55,7 @@ $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" 
     -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 10) `
-    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 $description = @"
 REBUILDS frontend\dist WHEN THE PROXY IS SERVING A STALE ONE. Runs scripts\cronsole.ps1 rebuild every $IntervalMinutes minutes.

@@ -117,3 +117,21 @@ describe('syncCatalogToDb', () => {
     expect(mockPrisma.template.deleteMany).not.toHaveBeenCalled();
   });
 });
+
+describe('startCatalogRefresh', () => {
+  it('stops waiting for a slow first sync after bootWaitMs', async () => {
+    vi.resetModules();
+    vi.doMock('./source.js', () => ({
+      catalogSource: {
+        name: 'slow',
+        listRaw: () => new Promise(() => {}), // never settles
+        list: () => new Promise(() => {})
+      }
+    }));
+    const { startCatalogRefresh } = await import('./catalogSync.js');
+    const t0 = Date.now();
+    await startCatalogRefresh(20);
+    expect(Date.now() - t0).toBeLessThan(2000);
+    vi.doUnmock('./source.js');
+  });
+});

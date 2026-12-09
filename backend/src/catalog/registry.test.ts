@@ -266,3 +266,17 @@ describe('buildRegistry — pack validation', () => {
     expect(packOf(a).map(f => f.sha256)).toEqual(packOf(b).map(f => f.sha256));
   });
 });
+
+describe('RegistryCatalogSource — a registry that never answers', () => {
+  it('passes an abort signal to every fetch and falls back when it fires', async () => {
+    const signals: Array<AbortSignal | undefined> = [];
+    const fetchImpl = ((_url: unknown, init?: RequestInit) => {
+      signals.push(init?.signal ?? undefined);
+      return Promise.reject(new DOMException('timed out', 'TimeoutError'));
+    }) as typeof fetch;
+    const fallback = new BundledCatalogSource();
+    const src = new RegistryCatalogSource({ baseUrl: 'http://registry.test', fallback, fetchImpl, logger: () => {} });
+    expect(await src.list()).toEqual(await fallback.list());
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+  });
+});

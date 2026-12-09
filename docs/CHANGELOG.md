@@ -78,6 +78,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Fixed
 
+- **Startup no longer hangs on an unresponsive template registry (2026-12-08).** The first catalog sync is awaited for at most 5 seconds before the API starts listening, and each registry request times out after 10 seconds and falls back to the bundled catalog.
+
 - **No more *target origin* console warnings in the suite** (2026-12-03). Embed messages went to every `VITE_FRAME_ANCESTORS` origin and the browser warned for each one that wasn't the parent. They now go only to the parent's own origin when the browser names it (`location.ancestorOrigins`, or the referrer in Firefox), and to each listed origin only when it doesn't.
 - **The Windows agent no longer ends when a socket handler fails** (2026-11-27). Every handler the agent registers, and the one that announces it on connect, now catches what it throws, logs it and carries on. Before, an error after a handler's first wait (a connection that dropped mid-reply) could stop the agent until the 5-minute self-heal restarted it. Republish the agent to pick it up.
 

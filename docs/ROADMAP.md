@@ -2847,8 +2847,8 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       the page read; (3) it is `beta` behind a header, so `unsupportedVerbs` and the descriptor need a
       re-check at build time; (4) an API key is account-wide: can a read-only observer key be used
       (not documented)? **Done when:** an automation created via the API appears in Cronsole with its
-      cron/zone, `pause`/`resume`/`run`/`delete` round-trip, `access` is declared, and the source's
-      guide in `docs/user-guides/sources/` is written (**🎯 Best for**, **🧰 Capabilities at a glance**,
+      cron/zone, `pause`/`resume`/`run`/`delete` round-trip, `access` is declared, and its page on the docs site
+      (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**, **🧰 Capabilities at a glance**,
       **🚫 When to use something else**). *Best-for first draft:* a daily digest agent
       (`0 13 * * *` UTC, the guide's own periodic example), a one-off reminder run (`type: "once"`),
       and a paused-until-needed maintenance agent fired by *Run now*.
@@ -2873,7 +2873,7 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       unmigrated orgs (deprecated 2026-09-10) — read both, or only Automations? (3) is `enabled` on
       `PATCH` a real pause, which would make it a controller? **Done when:** an automation made in
       Devin appears with its cron (or its refusal reason), enabled state and last outcome, `access` is
-      declared, and the guide in `docs/user-guides/sources/` is written (**🎯 Best for**, **🧰
+      declared, and its page on the docs site (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**, **🧰
       Capabilities at a glance**, **🚫 When to use something else**). *Best-for first draft:* a
       weekday-morning dependency-bump session (the create page's own example is
       `FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0`), a weekly flaky-test triage, and a nightly lint-fix
@@ -2900,7 +2900,7 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       who created them; (3) is `enabled: false` on `PUT` a real pause (`status: paused` suggests so)?
       (4) no list-runs call found. **Done when:** an automation made in Grafana appears with its
       cron and zone, enabled state and last outcome, `run` / pause round-trip, `access` is declared,
-      and the guide in `docs/user-guides/sources/` is written (**🎯 Best for**, **🧰 Capabilities at
+      and its page on the docs site (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**, **🧰 Capabilities at
       a glance**, **🚫 When to use something else**). *Best-for first draft:* the page's own weekday
       SLO report (`0 9 * * 1-5` to Slack), a daily production health check, and a weekly report
       generation. Source:

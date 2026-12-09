@@ -1529,6 +1529,13 @@ components over 1,000 lines.
       open form loses what was typed. Draw login over the mounted app and resume after sign-in. — done 2026-11-13: `AuthGate` keeps the app mounted and
       portals the login over it (`#root` goes `inert`); a different account signing in reloads the page.
 - [x] **Docs site** — the user guides live at `https://cronsole.ai-automation-tools.dev/docs/` (#523, live 2026-12-08: every page answers 200).
+- [ ] **Docs site: the troubleshooting guide** (Mike, 2026-12-08). Move `docs/troubleshooting/README.md` (about 120 numbered entries) onto
+      `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` in `registry-site/docs/`, per the docs-site skill: every entry an
+      `h2`/`h3` with a stable `id` that keeps its number (`#23`, `#40`, …) so a deep link survives a retitle, plus an outline entry. The
+      sidebar's external *Troubleshooting* link on every page becomes the internal page. Repoint every link: the pages, `frontend/src/data/docs.ts`
+      users (`docLink` → `siteDoc`), `backend/src/services/diagnostics.ts`, code comments citing `#NN`, `AGENTS.md`'s page map, and the README.
+      Delete the repo copy and update the docs-link test. Done when the page and every in-app link to it answer 200 locally, `grep`
+      finds no link to `docs/troubleshooting/` in the repo, and the PR body has its `Docs site:` line (`same PR`).
 - [ ] **Replace the fixed owner id `cli_user_placeholder`** [S1, C8]. Give a new install a generated
       id and neutral placeholder name and email; migrate an existing install's rows in one step.
 - [ ] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,

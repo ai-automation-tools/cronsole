@@ -334,7 +334,7 @@ under that date.
       [#43](troubleshooting/README.md#43-a-visual-regression-baseline-fails-on-one-pixel-or-on-a-layout-that-moved-by-itself))*.
 - [x] **In-app help, per control** — a `?` beside fourteen controls, one modal shared with the Help
       Center, `HelpTopic.doc` required, links pinned by `docsLinks.test.ts`, and the new
-      `Sources_Guide.md` *(2026-08-12; folded into [`sources/README.md`](user-guides/sources/README.md) and the per-source guides on 2026-11-06)*.
+      `Sources_Guide.md` *(2026-08-12; folded into [`sources/README.md`](https://cronsole.ai-automation-tools.dev/docs/sources.html) and the per-source guides on 2026-11-06)*.
 - [x] **Source-first dashboard** — the source bar as the first-level axis, an outer lens that
       survives clicking a view and scopes every view count *(2026-08-12)*.
 - [x] **Mass Actions console on the Tools tab — now the only bulk surface** — action-first, plan
@@ -1376,7 +1376,7 @@ cover the repo and product going public, not standing up a multi-tenant cloud se
       describe the availability of a service nobody connects to.
 
       **Postgres backups with a tested restore — done 2026-09-11**
-      ([`Backup_Restore_Guide.md`](user-guides/guides/Backup_Restore_Guide.md)). It ships as a
+      ([`Backup_Restore_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/backup-restore.html)). It ships as a
       documented routine rather than infrastructure, because the volume is the user's, and it can be
       scheduled as a Cronsole native `SCRIPT` job — with the caveat stated, since a native job runs
       where the *backend* runs and on the Dockerized stack that is a container with no Docker socket.
@@ -1528,6 +1528,14 @@ components over 1,000 lines.
 - [x] **Keep the app mounted when the session expires** [F5]. Login replaces the whole tree, so an
       open form loses what was typed. Draw login over the mounted app and resume after sign-in. — done 2026-11-13: `AuthGate` keeps the app mounted and
       portals the login over it (`#root` goes `inert`); a different account signing in reloads the page.
+- [x] **Docs site** — the user guides live at `https://cronsole.ai-automation-tools.dev/docs/` (#523, live 2026-12-08: every page answers 200).
+- [ ] **Docs site: the troubleshooting guide** (Mike, 2026-12-08). Move `docs/troubleshooting/README.md` (about 120 numbered entries) onto
+      `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` in `registry-site/docs/`, per the docs-site skill: every entry an
+      `h2`/`h3` with a stable `id` that keeps its number (`#23`, `#40`, …) so a deep link survives a retitle, plus an outline entry. The
+      sidebar's external *Troubleshooting* link on every page becomes the internal page. Repoint every link: the pages, `frontend/src/data/docs.ts`
+      users (`docLink` → `siteDoc`), `backend/src/services/diagnostics.ts`, code comments citing `#NN`, `AGENTS.md`'s page map, and the README.
+      Delete the repo copy and update the docs-link test. Done when the page and every in-app link to it answer 200 locally, `grep`
+      finds no link to `docs/troubleshooting/` in the repo, and the PR body has its `Docs site:` line (`same PR`).
 - [ ] **Replace the fixed owner id `cli_user_placeholder`** [S1, C8]. Give a new install a generated
       id and neutral placeholder name and email; migrate an existing install's rows in one step.
 - [ ] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,
@@ -1554,8 +1562,9 @@ components over 1,000 lines.
       [S21], and the MCP server warns for the same in `CRONSOLE_API_URL` [B7]. — done 2026-12-04: `AgentConfig.InsecureServerUrlRefusal`
       exits at startup on plain `http`/`ws` to a non-loopback host unless `CRONSOLE_ALLOW_INSECURE_SERVER=1`; the MCP server's
       `insecureApiUrlWarning` prints a stderr warning (not a refusal). Needs an agent republish.
-- [ ] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
-      before `listen`.
+- [x] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
+      before `listen`. — done 2026-12-08: `startCatalogRefresh(bootWaitMs = 5000)` races the first sync against a 5 s wait, and
+      `RegistryCatalogSource` gives every fetch a 10 s `AbortSignal.timeout`, so a silent registry host falls back to the bundled snapshot.
 - [ ] `small` **Setting a task secret is one transaction** [S19]. Two parallel writes lose one.
 - [ ] `small` **Login: a second limiter keyed on email, and rehash old hashes at sign-in** [S13, S14].
 - [ ] **A read-only API token** [B1]. `CRONSOLE_MCP_READONLY` hides tools; the token itself can
@@ -2445,7 +2454,7 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       ntfy — the one shape with its own `to`/`from` fields rather than a bare URL, since sending
       mail needs a recipient and sender a generic POST doesn't. The API key still rides in the
       existing `headers` field; no new credential-storage shape was needed. A help topic on the
-      section covers setup recipes for all four (`docs/user-guides/guides/UI_User_Guide.md` §
+      section covers setup recipes for all four (`https://cronsole.ai-automation-tools.dev/docs/ui-guide.html` §
       *Setup recipes*).
       **Per-task scope shipped 2026-09-05** — *Which tasks*: all tasks (default) or only specific
       ones, an empty `taskIds` meaning "every task" rather than a second mode flag. The route
@@ -3042,7 +3051,7 @@ Shipped P3 work is in [Part II](#completed--p3-expansion).
         Rejected alternatives: a full API token in the shortcut (whole-account blast radius); a GET
         capability URL (link previews and prefetchers would run it); the PWA manifest's `shortcuts`
         (static, Android-only); a native widget app (a second codebase for what Shortcuts does).
-        Guide: [Phone Shortcuts](user-guides/guides/Phone_Shortcuts_Guide.md).
+        Guide: [Phone Shortcuts](https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html).
   - [ ] **Auth hardening for an internet-facing gate** *(deliberately deferred 2026-08-15 — the
         network gate does this job today)*: there is no password reset, so forgetting the one
         password while travelling is only fixable at the keyboard; and the 24h JWT lives in

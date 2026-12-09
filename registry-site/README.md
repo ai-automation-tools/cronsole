@@ -55,7 +55,8 @@ The page also lists **Registry v1 catalogs other repos publish**, named in `EXTE
 the script (since 2026-11-10: `ai-automation-recipes`, served at
 `https://ai-automation-recipes.ai-automation-tools.dev/registry/` by that repo's Homepage workflow,
 and `edge-radar` and `edge-spectrum`, each served at `/registry/` on its Vercel site;
-`ai-security-command-center` since 2026-11-23, served at `/registry/` on its own site).
+`ai-security-command-center` since 2026-11-23, `nhi-toolkit` and `mcp-toolkit` since 2026-12-04 and
+`agent-skills` since 2026-12-07, each served at `/registry/` on its own site).
 Each is fetched live from its own host, so a change there shows up here with no Cronsole release and
 never touches `registry/`, `bundled.ts` or `catalogSync`. Their templates are import-only. The rules:
 
@@ -94,13 +95,24 @@ platforms in the hero — with Cronsole's violet as the accent and the mark's em
 (system font stacks, no CDN). A one-click "Add to my Cronsole" protocol handoff is a deliberate future
 follow-up (roadmap part 3).
 
+## The docs section (`docs/`)
+
+The user guides are one hand-edited HTML page each in `docs/` (sidebar, outline, search; no build
+step), served at `https://cronsole.ai-automation-tools.dev/docs/`; `fonts/` holds the two fonts
+the pages load from `../fonts/`. They moved here from `docs/user-guides/` on 2026-12-08, and the
+Markdown copies are deleted: **one copy**. The page map, when a change needs a page updated, and
+how to add a page (every page repeats the sidebar) are in `AGENTS.md` §11b. The homepage links
+to it from its nav and a Resources card. Pages share the gallery's theme key
+(`cronsole.gallery.theme`), so the Light | Dark choice carries across.
+
 ## How it ships
 
 Like `registry/`, this folder is the **source of truth in this repo**; it is mirrored to the
 public [`ai-automation-tools/cronsole-site`](https://github.com/ai-automation-tools/cronsole-site)
 repo by the **Publish registry + front door** workflow on every merge to `main` (or by hand with
 `scripts/publish-registry.ps1`), which copies every file here into the clone **root** (so
-`index.html` sits next to the published `index.json`). GitHub Pages then serves the gallery.
+`index.html` sits next to the published `index.json`) and replaces `docs/` and `fonts/` wholesale.
+GitHub Pages then serves the gallery and the docs.
 
 - Edit the gallery here and merge to `main` — the same job publishes the registry JSON, so they
   ship together.

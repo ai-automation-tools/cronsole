@@ -37,7 +37,7 @@ The highest-stakes UAT. A user who bounces here never sees anything else.
 |:--|:---|:---|:--|
 | U1.1 | **Cold install, fresh machine** | Follow [Windows Install Guide](../../install/guides/Windows_Install_Guide.md) with **no prior knowledge**. Stack comes up without reading source | ⬜ |
 | U1.2 | **Two platforms in < 15 min** | **NFR10** — connect Windows agent + Claude, timed by stopwatch, from zero | ⬜ |
-| U1.3 | **Agent pairing** | [Agent Setup Guide](../../user-guides/guides/Agent_Setup_Guide.md) works start to finish; agent shows online | 🟡 |
+| U1.3 | **Agent pairing** | [Agent Setup Guide](https://cronsole.ai-automation-tools.dev/docs/agent-setup.html) works start to finish; agent shows online | 🟡 |
 | U1.4 | **First-run banner** | Dismissible banner appears once, points somewhere useful, stays dismissed | 🟡 |
 | U1.5 | **Getting Started walkthrough** | The Help Center path actually gets a new user to a working first task | 🟡 |
 | U1.6 | **Docs match reality** | Every command in the install/setup guides runs **as written** — no undocumented steps, no stale flags | ⬜ |
@@ -92,8 +92,8 @@ confident lie is the worst possible failure mode here — worse than an error.
 
 | # | Scenario | Acceptance criteria | Status |
 |:--|:---|:---|:--|
-| U5.1 | **MCP in a real host** | Wire into Claude/Codex/Cursor per the [MCP Server Guide](../../user-guides/guides/MCP_Server_Guide.md) and drive Cronsole **in natural language** end to end | 🟡 |
-| U5.2 | **Remote access** | [Remote Access Guide](../../user-guides/guides/Remote_Access_Guide.md) gets you to your own instance from another device | 🟡 Working on this machine over Tailscale (`docs/local/Remote_Access_Runbook.md`, re-verified 2026-08-17). What a *stranger* following the guide gets is still undriven — and the guide's build step changed on 2026-08-17, so the version that has been followed successfully is not the version now published |
+| U5.1 | **MCP in a real host** | Wire into Claude/Codex/Cursor per the [MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) and drive Cronsole **in natural language** end to end | 🟡 |
+| U5.2 | **Remote access** | [Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) gets you to your own instance from another device | 🟡 Working on this machine over Tailscale (`docs/local/Remote_Access_Runbook.md`, re-verified 2026-08-17). What a *stranger* following the guide gets is still undriven — and the guide's build step changed on 2026-08-17, so the version that has been followed successfully is not the version now published |
 | U5.3 | **Auto-start at logon** | Stack comes up at logon with **no console flash** | 🟡 |
 | U5.4 | **Export → re-import** | Exported XML/JSON is genuinely usable outside Cronsole | 🟡 |
 | U5.4e | **The portable export, as a user would use it** | Export a task with **Portable template**, then import it on the Templates tab and **apply it** — the point is not that a file downloads but that the task comes back on the other side. Do it once for a Windows task and once for a Claude scheduled task (the platform with no native export at all). Check the menu says the loss **before** the click, and that nothing was added to the template library by the *export* itself | ⬜ Not driven. The API path and the import round trip are covered by `task-export.integration.test.ts`; the **apply** end, and the whole flow through a browser, are not |

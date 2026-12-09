@@ -33,7 +33,7 @@ versus only declared? In particular, can Run now work here yet?
 > **Run now needs a second credential.** It goes through n8n's own MCP server (n8n 1.121 or newer),
 > so the connection needs an MCP access token on top of the API key, and each workflow has to be
 > marked *Available in MCP* in n8n. Without the token, `run_task` refuses and names the setup.
-> [Using n8n › Run now](../../docs/user-guides/sources/n8n.md#run-now) has the steps.
+> [Using n8n › Run now](https://cronsole.ai-automation-tools.dev/docs/n8n.html#run-now) has the steps.
 
 ## 📋 What you have
 
@@ -127,13 +127,13 @@ Removing a task from Cronsole changes nothing in n8n. To hide every on-demand wo
 | `run_task` says what to set up | No MCP access token on the connection, or the workflow is not marked *Available in MCP*. |
 | No next-run time | n8n does not publish one, and a time computed from the cron would disagree with n8n's scheduler. |
 | A schedule is an hour off after a clock change | The UTC cron uses today's offset and corrects itself on the next refresh. |
-| Workflows sit flat under n8n, not in your folders | n8n's API does not report folders. The app can read them from a self-hosted instance's database; see [Folders](../../docs/user-guides/sources/n8n.md#folders). |
+| Workflows sit flat under n8n, not in your folders | n8n's API does not report folders. The app can read them from a self-hosted instance's database; see [Folders](https://cronsole.ai-automation-tools.dev/docs/n8n.html#folders). |
 
 ## 🔗 Related
 
 | Resource | Why |
 |:---|:---|
-| [**📘 Using n8n**](../../docs/user-guides/sources/n8n.md) | Connecting, the time zone, Run now setup, folders, and what becomes a task. |
+| [**📘 Using n8n**](https://cronsole.ai-automation-tools.dev/docs/n8n.html) | Connecting, the time zone, Run now setup, folders, and what becomes a task. |
 | [**📡 Observer sources**](observers.md) | GitHub Actions and Vercel Cron, which share n8n's read-mostly shape but refuse Run now too. |
 | [**🔎 Inspect & audit**](inspect-and-audit.md) | Cross-source reporting, where n8n's real run outcomes count. |
 

@@ -4788,7 +4788,7 @@ code, because the two failures are different codes and neither is a timeout:
 |---|---|
 | **502**, empty body | `tailscale serve` is fine; **its upstream is down** — look at `127.0.0.1:8080` |
 | **404 page not found**, `Content-Type: text/plain` | `tailscale serve` answered, but no handler matched the **Host** you sent. Curling the tailnet *IP* does this every time — the handler is keyed on the hostname. Send `-H 'Host: my-pc.my-tailnet.ts.net:8080'` |
-| Connection refused / timeout | Now it is Tailscale: node key expiry, MagicDNS, or the device left the tailnet ([Remote Access Guide](../user-guides/guides/Remote_Access_Guide.md)) |
+| Connection refused / timeout | Now it is Tailscale: node key expiry, MagicDNS, or the device left the tailnet ([Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html)) |
 | Everything above passes **from the PC**, and only the phone fails | **Read the phone's row in `tailscale status` on the PC.** `offline, last seen 1d ago` means the phone's client went to sleep — the PC-side checks all pass because the PC is always on the tailnet, so they cannot see this. Opening the Tailscale app on the phone once wakes it (2026-09-03) |
 
 **Fix — make the opt-in something the self-heal can see (2026-08-20).**
@@ -6247,7 +6247,7 @@ has been heavily analysed on the live side and estimates correctly, against a re
 dropped rows, reports **a match**. A verification step that can be wrong in both directions is not a
 verification step, and this one is the default because it is the shortest thing to type.
 
-Found while writing [`Backup_Restore_Guide.md`](../user-guides/guides/Backup_Restore_Guide.md) on
+Found while writing [`Backup_Restore_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/backup-restore.html) on
 2026-09-11 — the restore under test was byte-perfect across all 17 tables.
 
 ---
@@ -6295,7 +6295,7 @@ you log in again) and `AGENT_PAIRING_SECRET` (the agent's handshake fails until 
 `CRONSOLE_PAIRING_SECRET` matches again).
 
 Documented 2026-09-11 with
-[`Backup_Restore_Guide.md`](../user-guides/guides/Backup_Restore_Guide.md).
+[`Backup_Restore_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/backup-restore.html).
 
 ---
 
@@ -6384,7 +6384,7 @@ So the membership exists and is not published to the credential Cronsole holds. 
 **Fix (self-hosted).** Give Cronsole a read-only Postgres role on n8n's database, granted only
 `workflow_entity(id, "parentFolderId")` and `folder(id, name, "parentFolderId")`, and paste its URL
 under **Folders (optional)** on the n8n card — steps and the GRANT statements are in the
-[n8n source guide › Folders](../user-guides/sources/n8n.md#folders). Verified on a live n8n
+[n8n source guide › Folders](https://cronsole.ai-automation-tools.dev/docs/n8n.html#folders). Verified on a live n8n
 Postgres under exactly those grants: the folder query works and `SELECT nodes` is denied.
 Folders arrive as `metadata.folderPath` and nest beneath the `n8n` category, so a workflow moved
 between folders keeps its id and history. **n8n Cloud:** not possible — recategorize the tasks in

@@ -24,7 +24,7 @@ out to, and reference sites and repositories worth knowing about.
 
 | Resource | Why you'd go there |
 |:---|:---|
-| [**🖥️ UI User Guide**](../user-guides/guides/UI_User_Guide.md) | Using the Sources tab and links from the dashboard. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | Using the Sources tab and links from the dashboard. |
 | [**🗺️ Roadmap**](../ROADMAP.md) | Which platforms are connected, experimental, or planned. |
 
 ---

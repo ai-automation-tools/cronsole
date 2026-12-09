@@ -301,7 +301,7 @@ happens across a daylight-saving change, then create it.
 | [**🔎 Inspect & audit**](inspect-and-audit.md) | Platform run history across every source, not just this one. |
 | [**🤖 AI agent jobs**](ai-agent-jobs.md) | The *other* Gemini — the CLI, scheduled locally as a Windows task. |
 | [**🧠 Claude scheduled tasks**](claude-routines.md) | The other hosted agent platform, and how the two differ. |
-| [**📘 Using Gemini API Triggers**](../../docs/user-guides/sources/Gemini_API_Triggers.md) | Setup, the API key, and the source panel. |
+| [**📘 Using Gemini API Triggers**](https://cronsole.ai-automation-tools.dev/docs/gemini-triggers.html) | Setup, the API key, and the source panel. |
 
 ---
 

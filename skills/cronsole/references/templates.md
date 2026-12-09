@@ -45,7 +45,8 @@ catalogSync  → DB (boot + interval)
 ```
 
 The gallery also lists **other repos' catalogs** (`EXTERNAL_SOURCES` in `registry-site/index.html`;
-`ai-automation-recipes`, `edge-radar`, `edge-spectrum`), read live from their own hosts. They never enter `registry/`,
+`ai-automation-recipes`, `edge-radar`, `edge-spectrum`, `ai-security-command-center`, `nhi-toolkit`, `mcp-toolkit`,
+`agent-skills`), read live from their own hosts. They never enter `registry/`,
 `bundled.ts` or `catalogSync`: import-only, never *Built-in*. See
 [`registry-site/README.md`](../../../registry-site/README.md#other-catalogs).
 

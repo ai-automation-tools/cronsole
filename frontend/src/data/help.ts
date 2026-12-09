@@ -1,4 +1,4 @@
-import { docLink, uiGuide, sourcesGuide, sourceDoc, GUIDES } from './docs';
+import { docLink, uiGuide, sourcesGuide, sourceDoc, siteDoc } from './docs';
 import { sourcePlatform } from '../platform';
 
 /**
@@ -88,7 +88,7 @@ const dashboard: HelpTopic = {
   doc: { label: 'UI User Guide › The Dashboard', url: uiGuide('1-the-dashboard') },
   more: [
     { label: 'Sources', url: sourcesGuide() },
-    { label: 'UI User Guide › System Status & Connections', url: uiGuide('7-system-status--connections') }
+    { label: 'UI User Guide › System Status & Connections', url: uiGuide('7-system-status-connections') }
   ]
 };
 
@@ -178,10 +178,10 @@ const sources: HelpTopic = {
         'reshuffles a sidebar you arranged. Folders inside a source stay alphabetical.'
     }
   ],
-  doc: { label: 'Sources › What a source is', url: sourcesGuide('-what-a-source-is') },
+  doc: { label: 'Sources › What a source is', url: sourcesGuide('what-a-source-is') },
   more: [
-    { label: 'Sources › Choosing which sources you see', url: sourcesGuide('-choosing-which-sources-you-see') },
-    { label: 'UI User Guide › The source rail', url: uiGuide('source--where-a-task-comes-from') },
+    { label: 'Sources › Choosing which sources you see', url: sourcesGuide('choosing-which-sources-you-see') },
+    { label: 'UI User Guide › The source rail', url: uiGuide('source-where-a-task-comes-from') },
     { label: 'UI User Guide › Reordering the sidebar', url: uiGuide('reordering-the-sidebar') }
   ]
 };
@@ -247,9 +247,9 @@ const sourceWindows: HelpTopic = {
         'the picker. \\Microsoft\\ is refused outright.'
     }
   ],
-  doc: { label: 'Windows Task Scheduler › Capabilities at a glance', url: sourceDoc('WINDOWS_TASK_SCHEDULER', '-capabilities-at-a-glance') },
+  doc: { label: 'Windows Task Scheduler › Capabilities at a glance', url: sourceDoc('WINDOWS_TASK_SCHEDULER', 'capabilities-at-a-glance') },
   more: [
-    { label: 'Windows Agent Setup Guide', url: docLink(`${GUIDES}/Agent_Setup_Guide.md`) },
+    { label: 'Windows Agent Setup Guide', url: siteDoc('agent-setup') },
     { label: 'What the agent can do on your machine', url: docLink('docs/TRUST.md') }
   ]
 };
@@ -286,7 +286,7 @@ const sourceNativeHttp: HelpTopic = {
         'clock time instead — the two genuinely differ, and the app says so where you edit.'
     }
   ],
-  doc: { label: 'Cronsole-native › HTTP', url: sourceDoc('TASKHUB_NATIVE', '-http--call-a-url') },
+  doc: { label: 'Cronsole-native › HTTP', url: sourceDoc('TASKHUB_NATIVE', 'http-call-a-url') },
   more: [{ label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') }]
 };
 
@@ -330,7 +330,7 @@ const sourceNativeExec: HelpTopic = {
         'The agent is the thing that unambiguously means "your machine". The backend is not.'
     }
   ],
-  doc: { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', '-scripts--write-the-body-in-cronsole') },
+  doc: { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', 'scripts-write-the-body-in-cronsole') },
   more: [{ label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') }]
 };
 
@@ -374,7 +374,7 @@ const sourceNativeScript: HelpTopic = {
         'variables, which include the key encrypting your stored platform credentials.'
     }
   ],
-  doc: { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', '-scripts--write-the-body-in-cronsole') },
+  doc: { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', 'scripts-write-the-body-in-cronsole') },
   more: [{ label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') }]
 };
 
@@ -413,7 +413,7 @@ const sourceNativeCheck: HelpTopic = {
         'backup that was never written is the same problem in its worst form.'
     }
   ],
-  doc: { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', '-checks--measure-something-and-compare-it') },
+  doc: { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', 'checks-measure-something-and-compare-it') },
   more: [{ label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') }]
 };
 
@@ -435,10 +435,10 @@ const sourceNative: HelpTopic = {
     'involved. Four kinds: call a URL, run a program, run a script you write here, or check ' +
     'that something is as it should be. They run without administrator rights; work that ' +
     'needs them belongs in a Windows Task Scheduler task.',
-  doc: { label: 'Cronsole-native › HTTP', url: sourceDoc('TASKHUB_NATIVE', '-http--call-a-url') },
+  doc: { label: 'Cronsole-native › HTTP', url: sourceDoc('TASKHUB_NATIVE', 'http-call-a-url') },
   more: [
-    { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', '-scripts--write-the-body-in-cronsole') },
-    { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', '-checks--measure-something-and-compare-it') }
+    { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', 'scripts-write-the-body-in-cronsole') },
+    { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', 'checks-measure-something-and-compare-it') }
   ]
 };
 
@@ -926,8 +926,8 @@ const nativeJobType: HelpTopic = {
   ],
   doc: { label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') },
   more: [
-    { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', '-scripts--write-the-body-in-cronsole') },
-    { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', '-checks--measure-something-and-compare-it') }
+    { label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', 'scripts-write-the-body-in-cronsole') },
+    { label: 'Cronsole-native › Checks', url: sourceDoc('TASKHUB_NATIVE', 'checks-measure-something-and-compare-it') }
   ]
 };
 
@@ -975,7 +975,7 @@ const jobRunSettings: HelpTopic = {
         'Its final attempt decides, after retries, and Run now counts. A loop is refused when you save.'
     }
   ],
-  doc: { label: 'Cronsole-native › Run settings', url: sourceDoc('TASKHUB_NATIVE', '-run-settings') },
+  doc: { label: 'Cronsole-native › Run settings', url: sourceDoc('TASKHUB_NATIVE', 'run-settings') },
   more: [
     { label: 'ADR 0004 — How a native task runs', url: docLink('docs/adr/0004-native-run-policy.md') }
   ]
@@ -1110,7 +1110,7 @@ const command: HelpTopic = {
     }
   ],
   doc: { label: 'UI User Guide › Creating a native task', url: uiGuide('creating-a-cronsole-native-task') },
-  more: [{ label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', '-scripts--write-the-body-in-cronsole') }]
+  more: [{ label: 'Cronsole-native › Scripts', url: sourceDoc('TASKHUB_NATIVE', 'scripts-write-the-body-in-cronsole') }]
 };
 
 /* ── Managing a task ─────────────────────────────────────────────────────── */
@@ -1166,7 +1166,7 @@ const taskActions: HelpTopic = {
   ],
   doc: {
     label: 'UI User Guide › Removing a task',
-    url: uiGuide('removing-a-task--two-very-different-buttons')
+    url: uiGuide('removing-a-task-two-very-different-buttons')
   },
   more: [
     { label: 'UI User Guide › Editing a task', url: uiGuide('editing-a-task') },
@@ -1362,7 +1362,7 @@ const filters: HelpTopic = {
         'Options with nothing under them drop out rather than showing a zero.'
     }
   ],
-  doc: { label: 'UI User Guide › Views, Search & Filters', url: uiGuide('views-search--filters') }
+  doc: { label: 'UI User Guide › Views, Search & Filters', url: uiGuide('views-search-filters') }
 };
 
 const importSync: HelpTopic = {
@@ -1414,7 +1414,7 @@ const importSync: HelpTopic = {
         'adding it again is how you undo a removal.'
     }
   ],
-  doc: { label: 'UI User Guide › System Status & Connections', url: uiGuide('7-system-status--connections') },
+  doc: { label: 'UI User Guide › System Status & Connections', url: uiGuide('7-system-status-connections') },
   more: [
     { label: 'UI User Guide › Import a task', url: uiGuide('import-a-task') }
   ]
@@ -1464,10 +1464,7 @@ const preferenceSync: HelpTopic = {
   ],
   doc: {
     label: 'Remote Access Guide › What follows you to the second address',
-    url: docLink(
-      `${GUIDES}/Remote_Access_Guide.md`,
-      'what-follows-you-to-the-second-address-and-what-doesnt'
-    )
+    url: siteDoc('remote-access', 'what-follows-you-to-the-second-address-and-what-doesnt')
   }
 };
 
@@ -1498,7 +1495,7 @@ const phoneShortcut: HelpTopic = {
   ],
   doc: {
     label: 'Phone Shortcuts Guide',
-    url: docLink(`${GUIDES}/Phone_Shortcuts_Guide.md`, 'create-the-token')
+    url: siteDoc('phone-shortcuts', 'create-the-token')
   }
 };
 
@@ -1674,10 +1671,10 @@ const platforms: HelpTopic = {
         'one appears in your dashboard.'
     }
   ],
-  doc: { label: 'UI User Guide › Sources', url: uiGuide('6-sources--what-cronsole-can-actually-do') },
+  doc: { label: 'UI User Guide › Sources', url: uiGuide('6-sources-what-cronsole-can-actually-do') },
   more: [
     { label: 'Sources', url: sourcesGuide() },
-    { label: 'Sources › Adding a source', url: sourcesGuide('-adding-a-source') }
+    { label: 'Sources › Adding a source', url: sourcesGuide('adding-a-source') }
   ]
 };
 
@@ -1855,7 +1852,7 @@ const taskImport: HelpTopic = {
   doc: { label: 'UI User Guide › Import a task', url: uiGuide('import-a-task') },
   more: [
     { label: 'UI User Guide › Restore tasks from a backup', url: uiGuide('restore-tasks-from-a-backup') },
-    { label: 'UI User Guide › Removing a task', url: uiGuide('removing-a-task--two-very-different-buttons') }
+    { label: 'UI User Guide › Removing a task', url: uiGuide('removing-a-task-two-very-different-buttons') }
   ]
 };
 

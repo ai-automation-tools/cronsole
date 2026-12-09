@@ -174,7 +174,7 @@ secrets and tell me which one is missing.
 >
 > References are legal in a URL, a header value, a request body, a program argument and an
 > environment value — and refused in a program's executable, a script's interpreter and a check's
-> assertions. See [Secrets](../../docs/user-guides/guides/UI_User_Guide.md#secrets).
+> assertions. See [Secrets](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html#secrets).
 
 ## 🗑️ Deleting one
 

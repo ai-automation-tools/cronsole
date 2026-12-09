@@ -13,7 +13,7 @@
 things hold it by absolute path (the `\Cronsole-Stack\` launcher tasks, the published agent, the
 `.claude\skills\cronsole` junction) and all three fail *silently* when it moves by hand.
 **Hosting:** local-first by design — no hosted instance. Remote access to your own instance is an
-optional P3 item ([Remote Access Guide](docs/user-guides/guides/Remote_Access_Guide.md)).
+optional P3 item ([Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html)).
 
 **Where things live**
 
@@ -73,10 +73,10 @@ ChatGPT / Grok / Jules / Open Claw / Hermes = quick links only.
 ```
 cronsole/
 ├── docs/            # ROADMAP · CHANGELOG · DESIGN_NOTES · troubleshooting · install/setup/
-│                    #   user-guides/ · testing/ · adr/ · reports/
+│                    #   testing/ · adr/ · reports/   (the user guides are on the docs site: §11b)
 │                    #   archive/ + local/ are LOCAL-ONLY (gitignored, NOT backed up)
 ├── registry/        # generated template registry artifact — never hand-edit
-├── registry-site/   # Cronsole's homepage + template gallery, one page, published with the registry to cronsole.ai-automation-tools.dev
+├── registry-site/   # Cronsole's homepage + template gallery (index.html) and docs/ (the user guides, one HTML page each), published with the registry to cronsole.ai-automation-tools.dev
 ├── proxy/           # opt-in single-origin reverse proxy (Caddyfile); nothing runs by default
 ├── prompts/         # copy-paste prompts for driving Cronsole: mcp-server/ · skills/ · rest-api/
 ├── backend/src/     # catalog/ · connectors/ · routes/ · services/ · ws/ · auth/ · tools/
@@ -148,7 +148,7 @@ scope** (`~/.claude/agents/`) since 2026-08-23. `Explore` and `Plan` are built i
   launched from (Windows: a *fresh* terminal). Unset → the literal `${CRONSOLE_TOKEN}` is forwarded,
   the API 403s, and the server refuses to start, so the tools go *missing* rather than erroring
   ([#8](docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token),
-  [MCP Server Guide](docs/user-guides/guides/MCP_Server_Guide.md)).
+  [MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html)).
 
 MCP rules that don't change: **it owns no logic** — new behavior belongs in a backend route.
 **Destructive-op gating is tiered** — only `delete_task` and `delete_template` are gated (`CRONSOLE_MCP_ALLOW_DESTRUCTIVE`),
@@ -1028,7 +1028,7 @@ three weeks — confidently doing the wrong thing.
 
 | You changed… | Also update, same change |
 |---|---|
-| A backend route an MCP tool maps to | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in [`mcp-server/README.md`](mcp-server/README.md) **and** [`MCP_Server_Guide.md`](docs/user-guides/guides/MCP_Server_Guide.md) |
+| A backend route an MCP tool maps to | `mcp-server/src/tools.ts` + `client.ts`; the tool tables in [`mcp-server/README.md`](mcp-server/README.md) **and** [`MCP_Server_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) |
 | Added / removed / renamed an MCP tool, or its params | Both tool tables above + the tool list in [`docs/mcp-server.md`](docs/mcp-server.md) + [`skills/cronsole/SKILL.md`](skills/cronsole/SKILL.md) › "The two AI surfaces" + the tiers and prompt sets in [`prompts/mcp-server/`](prompts/mcp-server/README.md) |
 | An MCP env var, or how it's read | [`mcp-server/.env.example`](mcp-server/.env.example) + the config table in **both** READMEs + [`docs/mcp-server.md`](docs/mcp-server.md) |
 | A new invariant or architectural rule | §9 here + the invariants table in `SKILL.md` (rationale → [`DESIGN_NOTES.md`](docs/DESIGN_NOTES.md)) |
@@ -1037,7 +1037,7 @@ three weeks — confidently doing the wrong thing.
 | A capability or claim the public gallery states | [`registry-site/index.html`](registry-site/README.md) — merging to `main` publishes it in the same job as the registry (`publish-registry.yml`), and **Front door drift** checks the served page daily |
 | A field on a probe or action shape | The gallery's renderer — a *partial* reading is worse than raw JSON; absent and malformed are different facts |
 | A new platform / connector / catalog rule | §9 here + `SKILL.md` + the relevant `skills/cronsole/references/*.md` |
-| **A new source on the Sources tab** | Its own guide in [`docs/user-guides/sources/`](docs/user-guides/sources/README.md), registered in `SOURCE_DOCS` (`frontend/src/data/docs.ts`) so the card carries its **Read: using X** link, and listed in that folder's `README.md`. The guide opens with **🎯 Best for**, **🧰 Capabilities at a glance** (the standard rows, in order) and **🚫 When to use something else** ([Adding a source › The source's guide](docs/contributing/Adding_A_Source.md#the-sources-guide)). `docsLinks.test.ts` pins the count to the number of sources and `sourceGuides.test.ts` pins the layout, so this one **fails loudly** — the only mirror surface that does |
+| **A new source on the Sources tab** | Its own page on the docs site (`registry-site/docs/<source>.html`, copied from a sibling; the sidebar, pagers and Sources overview table in every page), registered in `SOURCE_DOCS` (`frontend/src/data/docs.ts`) and in `SOURCE_PAGES` (`sourceGuides.test.ts`) so the card carries its **Read: using X** link. The guide opens with **🎯 Best for**, **🧰 Capabilities at a glance** (the standard rows, in order) and **🚫 When to use something else** ([Adding a source › The source's guide](docs/contributing/Adding_A_Source.md#the-sources-guide)). `docsLinks.test.ts` pins the count to the number of sources and `sourceGuides.test.ts` pins the layout (it reads the rendered pages), so this one **fails loudly** — the only mirror surface that does |
 | **A source's capability** (a verb gained or refused, a new setting, a changed requirement) | That source's **🧰 Capabilities at a glance** row, and its **🎯 Best for** table if the change makes it the right home for a new kind of job. The test checks the table's shape, never whether a ✅ is still true |
 | Renamed or removed a doc heading the app deep-links to | The matching `HelpTopic.doc` / `more` anchor in [`frontend/src/data/help.ts`](frontend/src/data/help.ts) (`docsLinks.test.ts` catches this) |
 | A new user-facing control worth explaining | A topic in `help.ts` **and** the guide section it links to — the doc comes first |
@@ -1072,6 +1072,38 @@ now a redirect) and `mikesailab.com/cronsole-registry/` (`michaelschecht/cronsol
 archived frozen snapshot).
 
 ---
+
+### 11b. Docs site — the user guides live on the site, not in the repo
+
+The user guides are one HTML page each in **`registry-site/docs/`**, served at
+**<https://cronsole.ai-automation-tools.dev/docs/>** (org playbook: `org-docs/Docs/Playbooks/docs-site.md`;
+format: the `docs-site` skill). They moved out of `docs/user-guides/` on 2026-12-08 and the
+Markdown copies are **deleted**: one copy, or the two drift within a week. Project docs (README,
+this file, roadmap, changelog, design notes, ADRs, troubleshooting) stay in the repo, and the
+docs sidebar links out to them. The pages are edited **by hand** now; never re-run the converter
+over them. Same repo as the app, so a docs change rides in the same PR (no site pair).
+
+**A change needs a docs update when** it adds or changes behaviour a user can see; fixes a bug
+a page describes, works around or lists as a limit; adds, renames or removes a setting, `.env`
+variable, file location, command, shortcut, menu item or API/MCP tool; or changes the security
+model. Refactors, tests and changes no user can notice need none.
+
+| Page (`registry-site/docs/…`) | Covers |
+|:---|:---|
+| `agent-setup.html` | The Windows agent: install, register, run, verify, troubleshoot |
+| `ui-guide.html` | Every dashboard screen: task cards and views, editing, templates, Tools, Sources, status, in-app help |
+| `sources.html` | The sources overview: every source in one table, choosing which you see, quick links |
+| `windows-task-scheduler.html` · `cronsole-native.html` · `claude-code.html` · `gemini-triggers.html` · `github-actions.html` · `vercel-cron.html` · `n8n.html` | One per source; each opens with **Best for**, **Capabilities at a glance**, **When to use something else** |
+| `mcp-server.html` | The MCP server: tools, wiring, tokens, config (the tool tables also live in `mcp-server/README.md`) |
+| `backup-restore.html` · `remote-access.html` · `phone-shortcuts.html` | Backup and restore; the opt-in proxy; run-one-task phone shortcuts |
+
+**How:** edit the HTML. A new `h2`/`h3` needs an `id`, `tabindex="-1"` and an entry in the
+page's outline; a new page goes in **every** page's sidebar (`grep -c data-page registry-site/docs/*.html`
+gives the same count for all), in its neighbours' pagers, and as a card on `index.html`. A heading id
+is the heading text lowercased, punctuation dropped, spaces to hyphens (no emoji). `docsLinks.test.ts`
+checks every in-app link against the real ids. **Publishing:** `publish-registry.yml` mirrors
+`docs/` and `fonts/` with the homepage (workflow changes wait for the owner). **Every PR body has a
+`Docs site:` line:** `same PR` or `no change` with the reason.
 
 ## 12. Open questions
 

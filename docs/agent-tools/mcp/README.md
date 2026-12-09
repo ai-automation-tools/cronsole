@@ -21,7 +21,7 @@ via environment variables (never committed).
 
 | Server | What it's for | Required env |
 |:---|:---|:---|
-| [**cronsole**](../../user-guides/guides/MCP_Server_Guide.md) | Cronsole's own server: lets an agent *use* a running Cronsole (list, run, create tasks). Needs a built `mcp-server/dist/` and a running backend. | `CRONSOLE_TOKEN`, exported in the shell the host was launched from |
+| [**cronsole**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) | Cronsole's own server: lets an agent *use* a running Cronsole (list, run, create tasks). Needs a built `mcp-server/dist/` and a running backend. | `CRONSOLE_TOKEN`, exported in the shell the host was launched from |
 | [**context7**](https://github.com/upstash/context7) | Fetch up-to-date docs for React, Prisma, Express, Socket.io, Tailwind, .NET, WiX — used **before** writing code against a library. | — |
 | [**github**](https://github.com/github/github-mcp-server) | PR creation and review, issues, and repo operations once the project is on GitHub. | `GITHUB_COPILOT_TOKEN` |
 | [**playwright**](https://github.com/microsoft/playwright-mcp) | Browser automation for Phase 4 end-to-end testing of the dashboard. | — |

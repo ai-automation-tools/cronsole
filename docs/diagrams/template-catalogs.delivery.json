@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "af1f318d-4f23-4925-8bcb-574e9f8a4905",
+  "receiptId": "6e6fa9ca-04f8-4496-9c4f-a5ebb4c68b69",
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
   "input": "docs/diagrams/template-catalogs.json",
   "output": "docs/diagrams/template-catalogs.html",
   "specification": {
-    "sha256": "fce76fc1d33f5f894b5256e94cda4d08cf1490b91be2fa09b3556751d1e7c14d",
-    "bytes": 10379
+    "sha256": "191f63fc1200c779f9eaeac5f17640ac7b9d78c27ae76a377712f4fec4148097",
+    "bytes": 10395
   },
   "artifact": {
-    "sha256": "d17343a3b795cb2d6a3f68957c8e48ef66fb469c4377becdd9b03d8d35668dd0",
-    "bytes": 841060
+    "sha256": "df1ccb523f269cb159ae30368a48171c3a37da696ceee0669981980b17dbdd8e",
+    "bytes": 841076
   }
 }

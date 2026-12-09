@@ -57,6 +57,7 @@ import {
   type BackendStatus
 } from '../api';
 import { DEFAULT_QUICK_LINKS } from '../utils/quickLinks';
+import { SITE_DOCS } from '../data/docs';
 import type { Task } from '../types';
 
 /** Zones offered in the schedule-timezone picker, in rough west-to-east order. */
@@ -1099,7 +1100,7 @@ export const SettingsScreen = ({ tasks }: { tasks?: Task[] }) => {
                     <Code2 size={14} /> GitHub
                   </a>
                   <a
-                    href="https://github.com/ai-automation-tools/cronsole/tree/main/docs"
+                    href={`${SITE_DOCS}/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-background border border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-all"

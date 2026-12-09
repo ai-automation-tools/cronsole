@@ -60,7 +60,7 @@ default. The pattern is anchored because the header comment in `tools.ts` quotes
 `server.registerTool(` itself, so an unanchored match counts one too many.
 
 **Also compare against the two tool tables** — [`mcp-server/README.md`](../../../../mcp-server/README.md)
-and [`MCP_Server_Guide.md`](../../../user-guides/guides/MCP_Server_Guide.md) — and the name list in
+and [`MCP_Server_Guide.md`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) — and the name list in
 [`docs/mcp-server.md`](../../../mcp-server.md). A tool present in one and missing from another is the §11a drift this whole exercise exists to catch; `/sync-surfaces`
 diffs them by name.
 

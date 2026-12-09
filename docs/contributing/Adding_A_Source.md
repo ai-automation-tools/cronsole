@@ -18,7 +18,7 @@
 > contract to meet, the files to touch in order, and the reasons a proposal gets declined.
 >
 > Using Cronsole rather than extending it? The
-> [Sources](../user-guides/sources/README.md) page is the one you want.
+> [Sources](https://cronsole.ai-automation-tools.dev/docs/sources.html) page is the one you want.
 
 **A source is a connector compiled into the backend.** There is no plugin folder and nothing to drop
 in at runtime, deliberately: a connector holds third-party credentials, issues commands to your
@@ -181,21 +181,22 @@ it, so **none of them breaks loudly when it drifts.** The suite stays green and 
 weeks later as someone confidently doing the wrong thing.
 
 - A `HelpTopic` in `frontend/src/data/help.ts`, pointing at **the source's own guide** in
-  [`docs/user-guides/sources/`](../user-guides/sources/README.md) via `sourceDoc(platform)`, plus a
-  row in that folder's README table. `docsLinks.test.ts` fails if the file or an anchor does not
-  resolve, or if the README does not link the guide.
+  [docs site](https://cronsole.ai-automation-tools.dev/docs/sources.html) (`registry-site/docs/`) via `sourceDoc(platform)`, plus a
+  row in the Sources overview table (`sources.html`). `docsLinks.test.ts` fails if the page or an anchor does not
+  resolve, or if the overview does not link the guide.
 - **The source's guide** follows the standard below. `sourceGuides.test.ts` fails if it does not.
 - `ALL_PLATFORMS` and the platform sentences in `mcp-server/src/tools.ts`, plus the `list_tasks` and
   `list_platforms` rows in **both** MCP tool tables (`mcp-server/README.md` and
-  `docs/user-guides/guides/MCP_Server_Guide.md`).
+  `https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`).
 - The platform line in `AGENTS.md` §2, and any new invariant in §9.
 - [`docs/CHANGELOG.md`](../CHANGELOG.md) and [`docs/ROADMAP.md`](../ROADMAP.md), dated.
 
 ### The source's guide
 
-Every guide in [`docs/user-guides/sources/`](../user-guides/sources/README.md) opens the same way,
+Every source page on the [docs site](https://cronsole.ai-automation-tools.dev/docs/sources.html) opens the same way,
 right after its short intro, so a reader comparing two sources finds the same answers in the same
-place. Copy the layout from an existing guide:
+place. The pages are HTML, edited by hand: copy a sibling page, then add the new page to every page's
+sidebar, its neighbours' pagers and the overview's table (AGENTS.md §11b). The layout:
 
 1. **`## 🎯 Best for`**: one line saying what the source is for, then a table headed
    `| Automation | Why it belongs here |` listing jobs someone would actually set up, written
@@ -293,7 +294,7 @@ review looks at.
 
 ---
 
-*See also: [Sources](../user-guides/sources/README.md) for what each shipped source
+*See also: [Sources](https://cronsole.ai-automation-tools.dev/docs/sources.html) for what each shipped source
 does, [`AGENTS.md`](../../AGENTS.md) §9 for the full invariant list, and
 [`DESIGN_NOTES.md`](../DESIGN_NOTES.md) for the argument behind any rule you want to push back on.*
 
@@ -306,5 +307,5 @@ does, [`AGENTS.md`](../../AGENTS.md) §9 for the full invariant list, and
 <p align="center">
   <a href="README.md">← Contributing home</a> ·
   <a href="../../CONTRIBUTING.md">CONTRIBUTING.md</a> ·
-  <a href="../user-guides/sources/README.md">Sources →</a>
+  <a href="https://cronsole.ai-automation-tools.dev/docs/sources.html">Sources →</a>
 </p>

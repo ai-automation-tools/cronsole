@@ -31,14 +31,14 @@ they're saved locally and grouped under a **User Defined** section.
 |:---|:---|
 | [**crontab.guru**](https://crontab.guru/) | Sanity-check cron expressions (Cronsole stores schedules as 5-field cron). |
 | [**Windows Task Scheduler docs**](https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page) | Reference for the platform the Windows agent wraps. |
-| [**Tailscale admin console**](https://console.tailscale.com/) | Manage the tailnet that fronts Cronsole for remote access — machines, key expiry, MagicDNS. See the [Remote Access Guide](../../user-guides/guides/Remote_Access_Guide.md). |
+| [**Tailscale admin console**](https://console.tailscale.com/) | Manage the tailnet that fronts Cronsole for remote access — machines, key expiry, MagicDNS. See the [Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html). |
 
 ## 🔗 Related
 
 | Resource | Why you'd go there |
 |:---|:---|
 | [**📦 Repos**](../repos/README.md) | Reference repositories and related projects. |
-| [**🖥️ UI User Guide**](../../user-guides/guides/UI_User_Guide.md) | Using the Sources tab in the dashboard. |
+| [**🖥️ UI User Guide**](https://cronsole.ai-automation-tools.dev/docs/ui-guide.html) | Using the Sources tab in the dashboard. |
 
 ---
 

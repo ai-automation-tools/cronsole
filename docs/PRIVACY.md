@@ -97,7 +97,7 @@ login of the tool that created the task.
   ordinary HTTP request's, and Cronsole sends nothing about your tasks with it.
 - **Remote access**, if you turn it on, deliberately publishes your dashboard through a tunnel you
   configure. It is opt-in, binds to loopback, and expects an access gate in front of it — see the
-  [Remote Access Guide](user-guides/guides/Remote_Access_Guide.md).
+  [Remote Access Guide](https://cronsole.ai-automation-tools.dev/docs/remote-access.html).
 
 ---
 

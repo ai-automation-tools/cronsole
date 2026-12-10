@@ -55,7 +55,7 @@ The page also lists **Registry v1 catalogs other repos publish**, named in `EXTE
 the script (since 2026-11-10: `ai-automation-recipes`, served at
 `https://ai-automation-recipes.ai-automation-tools.dev/registry/` by that repo's Homepage workflow,
 and `edge-radar` and `edge-spectrum`, each served at `/registry/` on its Vercel site;
-`ai-security-command-center` since 2026-11-23, `nhi-toolkit` and `mcp-toolkit` since 2026-12-04 and
+`nhi-toolkit` and `mcp-toolkit` since 2026-12-04 and
 `agent-skills` since 2026-12-07, each served at `/registry/` on its own site).
 Each is fetched live from its own host, so a change there shows up here with no Cronsole release and
 never touches `registry/`, `bundled.ts` or `catalogSync`. Their templates are import-only. The rules:

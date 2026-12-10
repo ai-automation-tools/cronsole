@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "id": "sys-ssd-retrim",
+  "name": "Re-Trim an SSD Volume",
+  "description": "Send Windows’ re-trim command to one SSD volume on a schedule so the drive is told which blocks are free, which keeps write performance steady on a disk that is rarely idle when Windows’ own optimizer would run. Needs the elevated Windows agent.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "system",
+  "tags": [
+    "system",
+    "windows",
+    "ssd",
+    "disk"
+  ],
+  "icon": "HardDrive",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 3 * * 0"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"Optimize-Volume -DriveLetter {{driveLetter}} -ReTrim\"",
+  "parameters": [
+    {
+      "key": "driveLetter",
+      "label": "Drive letter",
+      "type": "text",
+      "default": "C",
+      "required": true,
+      "help": "A single drive letter without a colon, for a volume that sits on an SSD. Do not point this at a spinning disk; use Windows’ own defragmenter for those."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

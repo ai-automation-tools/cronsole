@@ -30,6 +30,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four Windows templates** (2026-12-10): `sys-sfc-verify-only`, `sys-ssd-retrim` (System & Utilities pack), `cln-windows-temp-purge` (Backup & Cleanup pack) and `mon-stopped-auto-services` (Monitoring pack), all extended tier.
 - **Four Windows templates** (2026-12-03): `mon-memory-free-snapshot`, `mon-failed-logons`, `mon-public-ip-log` (Monitoring pack) and `bkp-driver-export` (Backup & Cleanup pack), all extended tier.
 - **The agent refuses a plain-`http` server URL on another machine** (2026-12-04). `CRONSOLE_SERVER_URL` of `http://` or `ws://` to anything but loopback now stops the agent at startup with a sentence, because the signed pairing handshake would cross the network in clear. Use `https://`/`wss://`, or set `CRONSOLE_ALLOW_INSECURE_SERVER=1` for a network you trust. The MCP server prints a stderr warning for the same shape in `CRONSOLE_API_URL`. Needs an agent republish.
 

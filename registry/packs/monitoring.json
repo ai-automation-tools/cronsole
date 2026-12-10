@@ -862,6 +862,40 @@
     },
     {
       "schemaVersion": "1.0",
+      "id": "mon-stopped-auto-services",
+      "name": "Log Automatic Services That Are Not Running",
+      "description": "List every Windows service set to start automatically that is currently stopped and append the list to a log file on a schedule, so a service that crashed or failed to start after a reboot leaves a record without you having to name it in advance.",
+      "runtime": "powershell",
+      "os": "windows",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "services",
+        "health"
+      ],
+      "icon": "Activity",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 8 * * *"
+      },
+      "commandTemplate": "powershell.exe -NoProfile -Command \"Get-CimInstance Win32_Service | Where-Object { $_.StartMode -eq 'Auto' -and $_.State -ne 'Running' } | Select-Object Name, State, ExitCode | Format-Table -AutoSize | Out-File -Append '{{logPath}}'\"",
+      "parameters": [
+        {
+          "key": "logPath",
+          "label": "Log file path",
+          "type": "path",
+          "default": "C:\\logs\\stopped-auto-services.log",
+          "required": true,
+          "help": "Where to append each snapshot. Some automatic services, such as delayed-start or trigger-start ones, are normally stopped, so compare lines over time and treat a new name as the signal."
+        }
+      ],
+      "compatibleTargets": [
+        "windows"
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
       "id": "native-check-healthchecks-badge",
       "name": "Healthchecks.io Status Check (Cronsole)",
       "description": "Read a Healthchecks.io status badge and fail the run unless every check behind it is up — a second, independent reader for a cron fleet that runs somewhere else, so a silent outage shows up in Cronsole instead of waiting on an alert email.",

@@ -2108,6 +2108,74 @@ const extendedPack: RegistryTemplate[] = [
       { key: 'backupFolder', label: 'Backup folder', type: 'path', default: 'D:\\backups\\drivers', required: true, help: 'An existing folder to export the driver packages into. Each run writes the full set again, so choose a drive with room and clear old copies yourself.' }
     ],
     compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'sys-sfc-verify-only',
+    name: 'Verify System Files Without Repairing (SFC)',
+    description: 'Run Windows System File Checker in read-only mode on a schedule and append the result to a log file, so a damaged or replaced system file is noticed before it breaks an update or a feature. It reports only; it never changes a file.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'system',
+    tags: ['system', 'windows', 'sfc', 'health'],
+    icon: 'ShieldCheck',
+    trigger: sched('0 4 * * 6'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "sfc /verifyonly | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\sfc-verify.log', required: true, help: 'Where to append the SFC output. SFC needs an elevated session, so run this task with highest privileges. The scan takes several minutes, and if it reports violations you repair them yourself with sfc /scannow.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'sys-ssd-retrim',
+    name: 'Re-Trim an SSD Volume',
+    description: 'Send Windows\u2019 re-trim command to one SSD volume on a schedule so the drive is told which blocks are free, which keeps write performance steady on a disk that is rarely idle when Windows\u2019 own optimizer would run. Needs the elevated Windows agent.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'system',
+    tags: ['system', 'windows', 'ssd', 'disk'],
+    icon: 'HardDrive',
+    trigger: sched('0 3 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Optimize-Volume -DriveLetter {{driveLetter}} -ReTrim"',
+    parameters: [
+      { key: 'driveLetter', label: 'Drive letter', type: 'text', default: 'C', required: true, help: 'A single drive letter without a colon, for a volume that sits on an SSD. Do not point this at a spinning disk; use Windows\u2019 own defragmenter for those.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'cln-windows-temp-purge',
+    name: 'Clear Old Files from the Windows Temp Folder',
+    description: 'Delete files in the Windows temp folder that have not been touched for a number of days, to reclaim disk that installers and crashed programs leave behind. Files still in use are skipped quietly.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'cleanup',
+    tags: ['cleanup', 'windows', 'disk', 'temp'],
+    icon: 'CalendarX',
+    trigger: sched('30 4 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Get-ChildItem -Path $env:TEMP -Recurse -File -ErrorAction SilentlyContinue | Where-Object LastWriteTime -lt (Get-Date).AddDays(-{{days}}) | Remove-Item -Force -ErrorAction SilentlyContinue"',
+    parameters: [
+      { key: 'days', label: 'Older than (days)', type: 'text', default: '7', required: true, help: 'Delete temp files last modified more than this many days ago. It cleans the temp folder of the account the task runs as, so the elevated agent clears the SYSTEM or administrator temp folder, not your own.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-stopped-auto-services',
+    name: 'Log Automatic Services That Are Not Running',
+    description: 'List every Windows service set to start automatically that is currently stopped and append the list to a log file on a schedule, so a service that crashed or failed to start after a reboot leaves a record without you having to name it in advance.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'services', 'health'],
+    icon: 'Activity',
+    trigger: sched('0 8 * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Get-CimInstance Win32_Service | Where-Object { $_.StartMode -eq \'Auto\' -and $_.State -ne \'Running\' } | Select-Object Name, State, ExitCode | Format-Table -AutoSize | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\stopped-auto-services.log', required: true, help: 'Where to append each snapshot. Some automatic services, such as delayed-start or trigger-start ones, are normally stopped, so compare lines over time and treat a new name as the signal.' }
+    ],
+    compatibleTargets: ['windows']
   }
 ];
 

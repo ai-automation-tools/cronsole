@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cln-windows-temp-purge",
+  "name": "Clear Old Files from the Windows Temp Folder",
+  "description": "Delete files in the Windows temp folder that have not been touched for a number of days, to reclaim disk that installers and crashed programs leave behind. Files still in use are skipped quietly.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "cleanup",
+  "tags": [
+    "cleanup",
+    "windows",
+    "disk",
+    "temp"
+  ],
+  "icon": "CalendarX",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "30 4 * * 0"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"Get-ChildItem -Path $env:TEMP -Recurse -File -ErrorAction SilentlyContinue | Where-Object LastWriteTime -lt (Get-Date).AddDays(-{{days}}) | Remove-Item -Force -ErrorAction SilentlyContinue\"",
+  "parameters": [
+    {
+      "key": "days",
+      "label": "Older than (days)",
+      "type": "text",
+      "default": "7",
+      "required": true,
+      "help": "Delete temp files last modified more than this many days ago. It cleans the temp folder of the account the task runs as, so the elevated agent clears the SYSTEM or administrator temp folder, not your own."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

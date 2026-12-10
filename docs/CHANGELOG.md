@@ -12,6 +12,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+- **The template gallery drops the AI Security Command Center catalog** (2026-12-10). The project was
+  archived and its homepage, which served `/registry/`, taken offline, so its `EXTERNAL_SOURCES` entry would
+  only show a failed catalog and fail *Front door drift*. Its four templates leave the gallery.
+
 - **The stack's own tasks no longer catch up missed runs** (2026-12-08). `Register-CronsoleStack.ps1` and
   `Register-RebuildTask.ps1` drop `-StartWhenAvailable`: their repeating triggers fire again within
   minutes anyway, and catch-up after downtime only adds to the burst of missed runs at wake.

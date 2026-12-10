@@ -382,7 +382,7 @@
       "title": "One gallery, several catalogs",
       "items": [
         "Each repo generates its own Registry v1 catalog and publishes it at /registry/ on its own site",
-        "The gallery lists Cronsole's catalog plus every catalog in EXTERNAL_SOURCES (seven, three of them drawn here; the AI Security Command Center, NHI Toolkit, MCP Toolkit and Agent Skills catalogs are read the same way), read live from each host",
+        "The gallery lists Cronsole's catalog plus every catalog in EXTERNAL_SOURCES (six, three of them drawn here; the NHI Toolkit, MCP Toolkit and Agent Skills catalogs are read the same way), read live from each host",
         "A change in a catalog repo reaches the gallery on that repo's next deploy, with no Cronsole release"
       ]
     },

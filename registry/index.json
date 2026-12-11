@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-12-03T22:02:03.630Z",
+  "updatedAt": "2026-12-10T22:01:43.334Z",
   "templates": [
     {
       "id": "tpl_daily_database_backup",
@@ -2144,6 +2144,82 @@
       "sha256": "7e08a4cf2d98203b4fa6934b4191becc02511913ffc54750d2f14a2c3899a663"
     },
     {
+      "id": "sys-sfc-verify-only",
+      "name": "Verify System Files Without Repairing (SFC)",
+      "description": "Run Windows System File Checker in read-only mode on a schedule and append the result to a log file, so a damaged or replaced system file is noticed before it breaks an update or a feature. It reports only; it never changes a file.",
+      "category": "system",
+      "tags": [
+        "system",
+        "windows",
+        "sfc",
+        "health"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/sys-sfc-verify-only.json",
+      "sha256": "be4b54138cd597547762ad926f263eb5499d332c8cc02f052ed89592dc350ee9"
+    },
+    {
+      "id": "sys-ssd-retrim",
+      "name": "Re-Trim an SSD Volume",
+      "description": "Send Windows’ re-trim command to one SSD volume on a schedule so the drive is told which blocks are free, which keeps write performance steady on a disk that is rarely idle when Windows’ own optimizer would run. Needs the elevated Windows agent.",
+      "category": "system",
+      "tags": [
+        "system",
+        "windows",
+        "ssd",
+        "disk"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/sys-ssd-retrim.json",
+      "sha256": "44f2901767f468ce028f07f90e8195079e0f1116721663ef15850020265a76cb"
+    },
+    {
+      "id": "cln-windows-temp-purge",
+      "name": "Clear Old Files from the Windows Temp Folder",
+      "description": "Delete files in the Windows temp folder that have not been touched for a number of days, to reclaim disk that installers and crashed programs leave behind. Files still in use are skipped quietly.",
+      "category": "cleanup",
+      "tags": [
+        "cleanup",
+        "windows",
+        "disk",
+        "temp"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/cln-windows-temp-purge.json",
+      "sha256": "263900733f494035d394c25feac2913e3aabcf01f71b28f98098d578f35a3edf"
+    },
+    {
+      "id": "mon-stopped-auto-services",
+      "name": "Log Automatic Services That Are Not Running",
+      "description": "List every Windows service set to start automatically that is currently stopped and append the list to a log file on a schedule, so a service that crashed or failed to start after a reboot leaves a record without you having to name it in advance.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "services",
+        "health"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-stopped-auto-services.json",
+      "sha256": "c03c4809d8669f297731628e1deb4918a3d98474e47a769a32bfbba17afc8e6d"
+    },
+    {
       "id": "native-run-program",
       "name": "Run a Program (Cronsole)",
       "description": "Run any executable with arguments on the machine hosting Cronsole — no agent, no Task Scheduler entry. Cronsole schedules and runs it itself.",
@@ -2969,6 +3045,7 @@
         "cln-pip-cache-purge",
         "bkp-system-restore-point",
         "cln-old-files",
+        "cln-windows-temp-purge",
         "cln-recycle-bin",
         "cln-macos-trash-purge",
         "dev-docker-prune",
@@ -2976,7 +3053,7 @@
         "sys-postgres-vacuum"
       ],
       "path": "packs/backup-cleanup.json",
-      "sha256": "4476e43015a4cc0b5fda56d65f5a00bf13a89eb995caf6651c6b695c93fcd519"
+      "sha256": "90b70687bf45421d89b0dad0065dada6c09c2610484c408e6dad6291c2fb4843"
     },
     {
       "id": "monitoring",
@@ -3006,6 +3083,7 @@
         "mon-memory-free-snapshot",
         "mon-failed-logons",
         "mon-public-ip-log",
+        "mon-stopped-auto-services",
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
         "native-script-domain-expiry",
@@ -3014,7 +3092,7 @@
         "tpl_starter_webhook_macos"
       ],
       "path": "packs/monitoring.json",
-      "sha256": "9ca6b87af768f0697ad03fe0cc83500b2876d0d6a575309a63871fc5bb350567"
+      "sha256": "5e09efb761a08630d39e317e95ed84c47e98abfc3e9f783b58f165aad5a73d08"
     },
     {
       "id": "cronsole-native",
@@ -3110,10 +3188,12 @@
         "sys-installed-software-inventory",
         "sys-windows-time-resync",
         "sys-dism-health-check",
-        "sys-winget-upgrade-report"
+        "sys-winget-upgrade-report",
+        "sys-sfc-verify-only",
+        "sys-ssd-retrim"
       ],
       "path": "packs/system-utilities.json",
-      "sha256": "a0070d889c3dbc39e3f767001731e4da753a4db9859e50c0a819b9ef2251e1c9"
+      "sha256": "ca62166c0d4231551ee03ef2d5f17dd7739c873175a9d5c8389d515e7a6bd954"
     }
   ]
 }

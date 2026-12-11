@@ -138,6 +138,7 @@ export const bundledPacks: BundledPack[] = [
       'cln-pip-cache-purge',
       'bkp-system-restore-point',
       'cln-old-files',
+      'cln-windows-temp-purge',
       'cln-recycle-bin',
       'cln-macos-trash-purge',
       'dev-docker-prune',
@@ -174,6 +175,7 @@ export const bundledPacks: BundledPack[] = [
       'mon-memory-free-snapshot',
       'mon-failed-logons',
       'mon-public-ip-log',
+      'mon-stopped-auto-services',
       'native-check-healthchecks-badge',
       'native-script-content-freshness',
       'native-script-domain-expiry',
@@ -306,7 +308,9 @@ export const bundledPacks: BundledPack[] = [
       'sys-installed-software-inventory',
       'sys-windows-time-resync',
       'sys-dism-health-check',
-      'sys-winget-upgrade-report'
+      'sys-winget-upgrade-report',
+      'sys-sfc-verify-only',
+      'sys-ssd-retrim'
     ]
   }
 ];

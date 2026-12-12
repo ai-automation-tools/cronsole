@@ -16,7 +16,7 @@
 # once at skills/<name>/ and again at .claude/skills/<name>/. Every linked <name>
 # must therefore be gitignored. This script verifies that and warns if it isn't.
 #
-# Keep this file pure ASCII -- see docs/troubleshooting/README.md entry #6
+# Keep this file pure ASCII -- see https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html entry #6
 # (Windows PowerShell 5.1 misparses non-ASCII chars in BOM-less UTF-8 scripts).
 
 $ErrorActionPreference = "Stop"

@@ -153,7 +153,7 @@ hour. Where should it be documented, and in what form?
 | Resource | Why |
 |:---|:---|
 | [**🧠 The `cronsole` skill**](../../skills/README.md) | What the skill knows, how it's installed (the per-machine junction). |
-| [**🧯 Troubleshooting**](../../docs/troubleshooting/README.md) | The canonical symptom → cause → fix log the skill routes to. |
+| [**🧯 Troubleshooting**](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) | The canonical symptom → cause → fix log the skill routes to. |
 | [**🗺️ Roadmap**](../../docs/ROADMAP.md) | The plan of record — a material change updates it first. |
 | [**🤖 AGENTS.md**](../../AGENTS.md) | Project conventions the skill enforces. |
 

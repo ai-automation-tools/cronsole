@@ -232,7 +232,7 @@ export interface GeminiExecution {
    * a malformed environment — has no interaction, so the transcript path has
    * nothing to show and Cronsole reported "there is nothing to read" while the
    * exact reason sat one key over in the same response
-   * ([#84](../../../docs/troubleshooting/README.md)).
+   * ([#84](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#84)).
    *
    * Null on a run that succeeded, and on one that failed *inside* the agent —
    * there the interaction holds the story.
@@ -439,7 +439,7 @@ export async function listExecutions(
       // an error here, it is the platform's own way of saying "this has never
       // run", so a source that reported run outcomes reported *none* and looked
       // exactly like a set of brand-new triggers
-      // ([#83](../../../docs/troubleshooting/README.md#83-a-gemini-trigger-runs-fine-and-cronsole-shows-no-run-history-then-calls-a-good-run-a-failure)).
+      // ([#83](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#83)).
       const body = (data ?? {}) as { trigger_executions?: unknown; triggerExecutions?: unknown; executions?: unknown };
       const raw = body.trigger_executions ?? body.triggerExecutions ?? body.executions;
       const rows = Array.isArray(raw) ? raw : [];
@@ -787,7 +787,7 @@ function emptyTrigger(id: string): GeminiTrigger {
  * Reading only the string spelling returned `null` for every trigger on the
  * platform, so the prompt vanished from a task the first time it was synced —
  * including one Cronsole itself had just created with that prompt
- * ([#82](../../../docs/troubleshooting/README.md#82-a-gemini-trigger-loses-its-prompt-on-the-first-sync-and-edit-schedule-fails-with-googles-word)).
+ * ([#82](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#82)).
  *
  * Non-text parts are skipped rather than stringified: this value is displayed as
  * the task's action, and `[object Object]` on screen is worse than a shorter

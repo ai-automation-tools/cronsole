@@ -5,7 +5,7 @@
 --
 -- Keyed on the platform-native `externalId` (the same identity as
 -- Task.@@unique([platform, externalId])), never on the user-renameable
--- `category` — see docs/troubleshooting/README.md #20a. Subtractive only: an
+-- `category` — see https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#20a. Subtractive only: an
 -- exclusion can remove a task from a sync, never add one, so "which categories
 -- do we sync" still has exactly one definition. See docs/ROADMAP.md › "Untrack".
 

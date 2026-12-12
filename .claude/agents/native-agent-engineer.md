@@ -101,4 +101,4 @@ today.
 3. **Republish before you believe a live result.** Testing the create path against a stale
    agent produces a misleading pass.
 4. **`context7` before writing** against .NET, `Microsoft.Win32.TaskScheduler`, or WiX.
-5. Add a new trap to `docs/troubleshooting/README.md` **and** the skill's traps table.
+5. Add a new trap to `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` **and** the skill's traps table.

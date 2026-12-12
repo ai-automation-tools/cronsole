@@ -67,6 +67,6 @@ export function warnOnStaleGeneratedClient(): void {
     `  TaskStatus is missing: ${absent.join(', ')}\n` +
     `  Writes to those values will be SILENTLY DROPPED (Prisma ignores undefined fields).\n` +
     `  Fix: docker compose exec backend npx prisma generate && docker restart taskhub-backend-1\n` +
-    `  See docs/troubleshooting/README.md #22\n`
+    `  See https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#22\n`
   );
 }

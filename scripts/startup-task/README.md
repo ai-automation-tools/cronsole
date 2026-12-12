@@ -53,7 +53,7 @@ incompatible definitions**, and whichever ran last won:
   (`Start-Cronsole.ps1` → Docker engine → `cronsole.ps1 up`), keeping the old description.
 
 On a machine where the launcher won — which is what shipped — the task's description was
-simply false, and the bounce that `docs/troubleshooting/README.md` and the Agent Setup
+simply false, and the bounce that `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` and the Agent Setup
 Guide both told you to use was **a complete no-op in both halves**:
 
 ```powershell
@@ -70,7 +70,7 @@ Start-ScheduledTask -TaskPath '\Cronsole-Stack\' -TaskName 'CronsoleAgent'   # s
   design: it starts what is **down** and leaves what is **up** alone. Seeing a live agent
   it printed *"agent already up"* and returned `0`.
 
-That was the documented recovery for [troubleshooting #74](../../docs/troubleshooting/README.md#74-dozens-of-windows-tasks-go-missing-in-one-sync-and-the-agent-is-healthy)
+That was the documented recovery for [troubleshooting #74](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#74)
 (an unelevated agent that cannot see ACL'd folders, so dozens of tasks flip to MISSING) —
 a gesture that **reported success while changing nothing**, which is worse than an error,
 because the next step is to believe it and go looking somewhere else.
@@ -80,7 +80,7 @@ Its only other unique job was starting the Docker engine, and that moved into
 keeper**, because the only thing that started it ran at logon while the thing that runs
 every 5 minutes could merely warn that it was down. Quit Docker Desktop mid-session and
 the self-heal logged `WARNING: docker compose up for the database failed` every 5 minutes
-forever — [troubleshooting #70](../../docs/troubleshooting/README.md#70-the-tailscale-url-is-dead-for-days-while-every-other-service-is-healthy)'s
+forever — [troubleshooting #70](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#70)'s
 shape (an opt-in with no keeper) one layer further down.
 
 Once `up` starts the engine, `CronsoleAgent` is a pure duplicate of `CronsoleStack`'s logon
@@ -253,6 +253,6 @@ unelevated `Stop-Process` is refused. `Invoke-Down` checks and says so rather th
 | Backend up but **Sync tasks now** fails | Is the agent running & connected? `curl http://localhost:3000/api/tasks/health` should show `WINDOWS_TASK_SCHEDULER: HEALTHY`. |
 | Nothing starts at logon | `Get-ScheduledTaskInfo -TaskName CronsoleStack -TaskPath '\Cronsole-Stack\'` → check `LastRunTime` and `NextRunTime`. An empty `NextRunTime` means the 5-minute repetition is disarmed (#102): re-run `Register-CronsoleStack.ps1` elevated. `LastTaskResult` `0x0` only means `up` finished; `cronsole.ps1 status` says what is up. |
 | The database never comes up | Docker Desktop not installed at the expected path — `up` says so by name rather than retrying silently. |
-| Dozens of Windows tasks flip to MISSING | The agent is running **unelevated**. `Start-ScheduledTask … CronsoleRestart`, then Sync. See [troubleshooting #74](../../docs/troubleshooting/README.md#74-dozens-of-windows-tasks-go-missing-in-one-sync-and-the-agent-is-healthy). |
+| Dozens of Windows tasks flip to MISSING | The agent is running **unelevated**. `Start-ScheduledTask … CronsoleRestart`, then Sync. See [troubleshooting #74](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#74). |
 | Agent changes have no effect | The agent never hot-reloads. `Start-ScheduledTask … CronsoleRepublish`. |
 | "Access is denied" editing a task | You're not elevated. Re-run in an **Administrator** PowerShell. |

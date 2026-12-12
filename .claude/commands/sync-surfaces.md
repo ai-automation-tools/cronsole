@@ -40,7 +40,7 @@ git diff --name-only <ref>        # explicit ref
 | `mcp-server/src/tools.ts` — a tool added, removed, renamed, or its params changed | Both tool tables above, **and** the tool list in `skills/cronsole/SKILL.md` › "The two AI surfaces" |
 | `mcp-server/src/client.ts` — env vars or how they are read | `mcp-server/.env.example` + the config table in **both** READMEs |
 | A new architectural rule or invariant | `AGENTS.md` §9 + the invariants table in `SKILL.md` |
-| A new trap that cost real hours | `docs/troubleshooting/README.md` **and** the traps table in `SKILL.md` |
+| A new trap that cost real hours | `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` **and** the traps table in `SKILL.md` |
 | `backend/src/connectors/` or `backend/src/catalog/` | `AGENTS.md` §9 + `SKILL.md` + `skills/cronsole/references/*.md` |
 | Anything shipped, or scope moved | `docs/ROADMAP.md`, dated |
 | `agent/` — a new `task:*` command or a `SignableCommand` variant | The agent protocol section in `references/architecture.md`; confirm backend and agent ship **together** |

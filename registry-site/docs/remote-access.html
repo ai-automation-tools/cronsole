@@ -109,12 +109,12 @@
           <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
           <li><a href="remote-access.html" data-page aria-current="page">Remote access</a></li>
           <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+          <li><a href="troubleshooting.html" data-page>Troubleshooting</a></li>
         </ul>
       </div>
       <div class="nav-group">
         <p class="nav-label" id="nav-g4">Project</p>
         <ul aria-labelledby="nav-g4">
-          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -296,7 +296,7 @@ should get <strong>Cloudflare Access first</strong>, then Cronsole&#39;s login.<
 <div class="callout callout-tip" role="note"><p><strong>Tip.</strong> An unset <code>CLOUDFLARE_TUNNEL_TOKEN</code> shows up in <code>docker compose logs tunnel</code>, not at <code>up</code>. The
 connector image is distroless, so there is no shell to check it earlier — and making the
 variable <em>required</em> would break every other compose command, including starting Postgres. See
-<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#54-a-compose-profile-you-never-start-breaks-every-compose-command">troubleshooting #54</a>.</p>
+<a href="troubleshooting.html#54">troubleshooting #54</a>.</p>
 </div>
 <h2 id="making-it-one-url-the-bundled-reverse-proxy" tabindex="-1">Making it one URL (the bundled reverse proxy)</h2>
 <p>Unlike code-server (a single port), Cronsole is two origins — the frontend and the backend API</p>
@@ -319,7 +319,7 @@ through the tunnel <em>and</em> <code>http://localhost:8080</code> locally. That
 <div class="callout callout-important" role="note"><p><strong>Important.</strong> The proxy serves <code>frontend/dist</code>, a <strong>build artifact</strong>. It does not track the dev server, so a
 frontend change is invisible remotely until you rebuild. This is a fourth thing that runs stale
 alongside the Dockerized backend, <code>agent/publish/</code> and <code>mcp-server/dist/</code>
-— see <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#53-the-proxied-dashboard-is-stale-while-the-dev-server-is-current">troubleshooting #53</a>.</p>
+— see <a href="troubleshooting.html#53">troubleshooting #53</a>.</p>
 </div>
 <div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>This used to require <code>build:remote</code> specifically, and no longer does</strong> <em>(changed 2026-08-17)</em>.
 Plain <code>npm run build</code> baked <code>http://localhost:3000</code> in as the API address — which is the <em>phone</em>
@@ -328,7 +328,7 @@ perfectly and failed every request. It caught people twice, so the default moved
 instead: the dev server keeps its <code>localhost:3000</code> default because the API really is on another
 port there, and a build defaults to same-origin because the only thing that reads <code>dist</code> is a
 proxy. If you are on an older checkout, keep using <code>build:remote</code>.
-(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#63-the-proxied-dashboard-loads-on-the-phone-but-cannot-reach-the-backend">#63</a>)</p>
+(<a href="troubleshooting.html#63">#63</a>)</p>
 </div>
 <p><strong>2. Start the proxy — and tell this machine to keep starting it.</strong></p>
 <div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>pwsh scripts/cronsole.ps1 remote on
@@ -342,7 +342,7 @@ all this guide used to say, but the container&#39;s <code>restart: unless-stoppe
 <em>not</em> undo an explicit <code>docker compose stop</code> — and the proxy is profile-gated, so a later
 <code>docker compose up -d</code> cannot restart it either, and does not fail. That combination took the
 tailnet URL down for two days behind a completely healthy stack
-(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#70-the-tailscale-url-is-dead-for-days-while-every-other-service-is-healthy">#70</a>).</p>
+(<a href="troubleshooting.html#70">#70</a>).</p>
 <p>The marker is <strong>per-machine and gitignored</strong>: whether a machine publishes its dashboard is a
 property of that machine, not of the checkout. <code>cronsole remote off</code> revokes it and stops the proxy;
 a bare <code>cronsole remote</code> just reports which it is. Once it is on, <code>cronsole status</code> grows a
@@ -416,7 +416,7 @@ public by construction — and a <code>VITE_DEV_TOKEN</code> left in <code>.env.
 2026-08-15, inlined into <code>npm run build</code> output as a valid owner token, which made the
 login screen decorative for anyone who could load the page. The check runs automatically
 on every build; run it by hand if you are serving a <code>dist/</code> built before that date. See
-<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#55-the-dashboard-is-already-signed-in-on-a-browser-that-never-logged-in">troubleshooting #55</a>.</li>
+<a href="troubleshooting.html#55">troubleshooting #55</a>.</li>
 <li><input disabled="" type="checkbox"> <strong>Cloudflare Access has a policy attached to the hostname</strong>, and you have verified it by
 opening the URL in a private window — the tunnel is public the moment it is routed, and an
 application created without a policy admits everyone.</li>
@@ -461,7 +461,7 @@ until it is recreated: <code>docker compose --profile proxy up -d --force-recrea
 </tr>
 <tr>
 <td align="left">The tailnet URL returns <strong>502</strong>, empty body, while everything else is healthy</td>
-<td align="left"><code>tailscale serve</code> is fine — <strong>its upstream is down.</strong> Check <code>curl http://127.0.0.1:8080/</code> (an <code>000</code> means nothing is listening) and <code>docker ps -a</code> (look for <code>taskhub-proxy-1  Exited (0)</code>). <code>restart: unless-stopped</code> never undoes a deliberate <code>docker compose stop</code>. Fix it <em>and keep it fixed</em> with <code>pwsh scripts/cronsole.ps1 remote on</code> (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#70-the-tailscale-url-is-dead-for-days-while-every-other-service-is-healthy">#70</a>).</td>
+<td align="left"><code>tailscale serve</code> is fine — <strong>its upstream is down.</strong> Check <code>curl http://127.0.0.1:8080/</code> (an <code>000</code> means nothing is listening) and <code>docker ps -a</code> (look for <code>taskhub-proxy-1  Exited (0)</code>). <code>restart: unless-stopped</code> never undoes a deliberate <code>docker compose stop</code>. Fix it <em>and keep it fixed</em> with <code>pwsh scripts/cronsole.ps1 remote on</code> (<a href="troubleshooting.html#70">#70</a>).</td>
 </tr>
 <tr>
 <td align="left">The tailnet URL returns <strong>404 page not found</strong>, plain text</td>
@@ -473,19 +473,19 @@ until it is recreated: <code>docker compose --profile proxy up -d --force-recrea
 </tr>
 <tr>
 <td align="left">Dashboard loads but is an <strong>older version</strong> than <code>:7373</code></td>
-<td align="left">The proxy serves <code>frontend/dist</code>. Rebuild it (<code>npm run build</code>). (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#53-the-proxied-dashboard-is-stale-while-the-dev-server-is-current">#53</a>)</td>
+<td align="left">The proxy serves <code>frontend/dist</code>. Rebuild it (<code>npm run build</code>). (<a href="troubleshooting.html#53">#53</a>)</td>
 </tr>
 <tr>
 <td align="left">Dashboard loads, is <strong>up to date</strong>, and cannot reach the backend</td>
-<td align="left">The opposite of the row above: the bundle has an absolute API address baked in rather than resolving same-origin. On a current checkout this only happens if <code>VITE_API_URL</code> is set to an absolute origin somewhere; on an older one it means <code>dist</code> was built with <code>npm run build</code> back when that baked in <code>http://localhost:3000</code>. Rebuild (<code>npm run build:remote</code> on an older checkout). (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#63-the-proxied-dashboard-loads-on-the-phone-but-cannot-reach-the-backend">#63</a>)</td>
+<td align="left">The opposite of the row above: the bundle has an absolute API address baked in rather than resolving same-origin. On a current checkout this only happens if <code>VITE_API_URL</code> is set to an absolute origin somewhere; on an older one it means <code>dist</code> was built with <code>npm run build</code> back when that baked in <code>http://localhost:3000</code>. Rebuild (<code>npm run build:remote</code> on an older checkout). (<a href="troubleshooting.html#63">#63</a>)</td>
 </tr>
 <tr>
 <td align="left">Every <code>docker compose</code> command fails on a missing <code>CLOUDFLARE_TUNNEL_TOKEN</code></td>
-<td align="left">A <code>${VAR:?}</code> is interpolated for the whole file regardless of profile. Fixed in-repo; if you added your own, use <code>${VAR:-}</code>. (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#54-a-compose-profile-you-never-start-breaks-every-compose-command">#54</a>)</td>
+<td align="left">A <code>${VAR:?}</code> is interpolated for the whole file regardless of profile. Fixed in-repo; if you added your own, use <code>${VAR:-}</code>. (<a href="troubleshooting.html#54">#54</a>)</td>
 </tr>
 <tr>
 <td align="left">Dashboard opens <strong>already signed in</strong> with no login</td>
-<td align="left">A credential was compiled into the bundle. Run <code>npm run check:bundle</code> and rebuild. (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#55-the-dashboard-is-already-signed-in-on-a-browser-that-never-logged-in">#55</a>)</td>
+<td align="left">A credential was compiled into the bundle. Run <code>npm run check:bundle</code> and rebuild. (<a href="troubleshooting.html#55">#55</a>)</td>
 </tr>
 <tr>
 <td align="left"><code>502</code> from <code>/api/*</code> through the proxy</td>

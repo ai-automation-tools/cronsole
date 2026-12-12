@@ -79,13 +79,13 @@ import { executionHost, type ExecutionHost } from './runtimeContext.js';
  * repo name stay defined in exactly one place.
  */
 export const DIAGNOSTIC_DOCS = {
-  slowDatabase: 'docs/troubleshooting/README.md#23-network-error-after-a-reboot--the-database-system-is-starting-up',
+  slowDatabase: 'https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#23',
   agentSetup: 'https://cronsole.ai-automation-tools.dev/docs/agent-setup.html',
-  staleSync: 'docs/troubleshooting/README.md#42-the-dashboard-says-synced-7m-ago-over-a-task-list-from-yesterday',
-  catalogSync: 'docs/troubleshooting/README.md#21-templates-never-update-catalog-sync-failed--p2002-on-every-boot',
-  expiredToken: 'docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token',
+  staleSync: 'https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#42',
+  catalogSync: 'https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#21',
+  expiredToken: 'https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8',
   remoteAccess: 'https://cronsole.ai-automation-tools.dev/docs/remote-access.html',
-  cors: 'docs/troubleshooting/README.md#31-the-dashboard-loads-but-every-api-call-fails-with-a-cors-error'
+  cors: 'https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#31'
 } as const;
 
 export type CheckStatus = 'pass' | 'warn' | 'fail' | 'unknown';

@@ -107,12 +107,12 @@
           <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
           <li><a href="remote-access.html" data-page>Remote access</a></li>
           <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+          <li><a href="troubleshooting.html" data-page>Troubleshooting</a></li>
         </ul>
       </div>
       <div class="nav-group">
         <p class="nav-label" id="nav-g4">Project</p>
         <ul aria-labelledby="nav-g4">
-          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -749,7 +749,7 @@ inside a script job is something nothing reads and nobody can explain later. The
 what will be discarded <em>before</em> you click. The task keeps its name, schedule, category and run
 history either way.</li>
 <li><strong>A check that fails is not an outage.</strong> See above. If the Sources tab ever blames the platform for
-your own missing file, that is <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#77-the-sources-tab-says-a-verb-failed-and-names-your-own-broken-file">#77</a>.</li>
+your own missing file, that is <a href="troubleshooting.html#77">#77</a>.</li>
 <li><strong>Delete really deletes.</strong> There is no machine to leave it running on, so the task modal&#39;s button
 is just <strong>Delete</strong> — it removes the task and its run history. A pre-delete archive is written first.</li>
 <li><strong>Export gives you a portable bundle, not an OS artifact.</strong> Native has no XML equivalent; the
@@ -766,15 +766,15 @@ export is Cronsole&#39;s own format, and <strong>Tools → Import a task</strong
 </thead>
 <tbody><tr>
 <td align="left">A check that correctly finds a problem is reported as &quot;could not run&quot;</td>
-<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#59-a-check-that-correctly-finds-a-problem-is-reported-as-could-not-run-the-check">#59</a></td>
+<td align="left"><a href="troubleshooting.html#59">#59</a></td>
 </tr>
 <tr>
 <td align="left">Save blocked on a script or check over a command field that is not there</td>
-<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#76-save-is-blocked-on-a-script-task-over-a-command-field-that-does-not-exist">#76</a></td>
+<td align="left"><a href="troubleshooting.html#76">#76</a></td>
 </tr>
 <tr>
 <td align="left">A task refuses to start and names a secret</td>
-<td align="left"><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#71-a-native-task-refuses-to-start-and-names-a-secret">#71</a></td>
+<td align="left"><a href="troubleshooting.html#71">#71</a></td>
 </tr>
 <tr>
 <td align="left">A task refuses to start and names a variable it <em>passes through</em></td>
@@ -790,11 +790,11 @@ export is Cronsole&#39;s own format, and <strong>Tools → Import a task</strong
 </tr>
 <tr>
 <td align="left"><code>ssh</code> (or <code>git</code> over SSH) exits 255 with no output</td>
-<td align="left">The job&#39;s environment lacked <code>PROGRAMDATA</code>. Fixed 2026-11-07; on an older backend, pass it through. <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#104-a-native-job-that-runs-ssh-exits-255-and-prints-nothing">#104</a></td>
+<td align="left">The job&#39;s environment lacked <code>PROGRAMDATA</code>. Fixed 2026-11-07; on an older backend, pass it through. <a href="troubleshooting.html#104">#104</a></td>
 </tr>
 <tr>
 <td align="left">MCP <code>run_task</code> says <em>Still running</em></td>
-<td align="left">The job outlasted the 2-minute wait. Its verdict lands in the run history when it ends. <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#105-mcp-run_task-says-the-backend-is-unreachable-and-the-job-ran-fine">#105</a></td>
+<td align="left">The job outlasted the 2-minute wait. Its verdict lands in the run history when it ends. <a href="troubleshooting.html#105">#105</a></td>
 </tr>
 <tr>
 <td align="left">A chained task did not run</td>

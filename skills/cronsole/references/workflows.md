@@ -30,7 +30,7 @@ then **Settings → Account → API tokens → New token**, name one, pick an ex
 which a hand-signed token is not. The command above is still fine for throwaway local work.
 *(`VITE_DEV_TOKEN` used to be suggested here and is gone: Vite inlines `VITE_*` as literals at
 build time, so it compiled a valid owner JWT into `dist/` —
-[#55](../../../docs/troubleshooting/README.md#55-the-dashboard-is-already-signed-in-on-a-browser-that-never-logged-in).)*
+[#55](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#55).)*
 
 ## Add or change a template
 
@@ -55,7 +55,7 @@ genuinely needs one). Detail: [templates.md](templates.md).
 
 The agent **never hot-reloads** — it's a host process running the published exe. Testing an
 agent change without republishing means testing the *old* build, which is
-[trap #7](../../../docs/troubleshooting/README.md#7-new-agent-command-502-times-out-until-the-agent-is-republished).
+[trap #7](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#7).
 
 **Easy way** (register once, elevated; then no elevation ever again):
 
@@ -73,7 +73,7 @@ Get-Content "$env:TEMP\cronsole-republish.log" -Tail 20   # it logs — read it
 `Get-Process Cronsole.Agent` returning nothing does **not** mean it's down, for **two**
 reasons: it runs elevated (invisible to an unelevated shell), and an agent launched before
 the 2026-07-31 exe rename is still named **`TaskHub.Agent`** (invisible to that lookup at any
-privilege level — [#35a](../../../docs/troubleshooting/README.md#35a-and-the-holder-was-the-agent-itself-running-under-its-pre-rename-name)).
+privilege level — [#35a](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#35a)).
 Ask `GET /api/tasks/health` instead; that's authoritative.
 
 ## Add a new agent command
@@ -121,7 +121,7 @@ pwsh .\scripts\cronsole.ps1 up
 6. **Is your tracked set declared or observed?** If a user names what to watch in the connection
    config (repositories, projects, accounts) rather than by picking folders off a machine,
    implement **`trackedCategories(config)`** — or a plain Sync will filter out everything you just
-   read and report success ([#75](../../../docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)).
+   read and report success ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)).
 7. **Say what you looked at.** Return a `SyncOutcome` with `notes` when importing zero can be
    *correct* — otherwise a working sync and a broken one are the same empty screen. Set `partial`
    whenever you saw less than the whole platform (a truncated page, one unreadable source), which
@@ -145,7 +145,7 @@ pwsh .\scripts\cronsole.ps1 up
    of them has a browser. Write `UTC` on everything you create or edit so a round trip is exact;
    normalize on read and keep the platform's original pair in metadata (a shifted field prints what
    it was shifted from); and return **`null` with a reason** for any expression with no honest UTC
-   equivalent, never a plausible cron that fires on the wrong day ([#60](../../../docs/troubleshooting/README.md#60-a-schedule-is-stored-78-hours-off-and-the-ui-says-the-timezone-doesnt-matter)).
+   equivalent, never a plausible cron that fires on the wrong day ([#60](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#60)).
 10. **Wire the frontend, or the source lands nameless.** None of this fails a test on its own — a
    platform missing from these maps renders a grey globe and a raw `SCREAMING_ENUM`, and the suite
    stays green. In `frontend/src/platform.ts`: `platformLabel`, `platformSourceLabel`,
@@ -326,4 +326,4 @@ Before a release, also work the [manual runbooks](../../../docs/testing/manual-t
 8. **End of session:** if a deliverable shipped or scope shifted, update `docs/ROADMAP.md`
    (dated). It is in two parts — **move the shipped line from Part I (open) to Part II
    (completed)**; do not tick it in place, and keep the line short, because the write-up belongs
-   in `docs/CHANGELOG.md`. New setup/runtime trap → add to `docs/troubleshooting/README.md`.
+   in `docs/CHANGELOG.md`. New setup/runtime trap → add to `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html`.

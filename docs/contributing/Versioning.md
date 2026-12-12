@@ -106,7 +106,7 @@ git push origin app/v0.9.1
    ```
 5. **Tag, push, release** — attach artifacts and their checksums once there are artifacts.
 6. **Update [`ROADMAP.md`](../ROADMAP.md)** (dated), and
-   [`troubleshooting`](../troubleshooting/README.md) if the release surfaced a trap.
+   [`troubleshooting`](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) if the release surfaced a trap.
 
 **Ship the agent and backend together whenever the signed-command shape moved.** They are one
 change wearing two version numbers.

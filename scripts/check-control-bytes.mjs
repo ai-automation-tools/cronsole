@@ -10,7 +10,7 @@
  * to read the diff. It bit `backend/src/ws/agentAuth.ts` (a NUL separator),
  * `mcp-server/src/__tests__/tools.test.ts` (a NUL in an export-encoding test),
  * and `agent/.../AgentAuthenticatorTests.cs` (0x1f in a comment) — see
- * docs/troubleshooting/README.md and ROADMAP.md › "Sweep for literal control
+ * https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html and ROADMAP.md › "Sweep for literal control
  * bytes in source". This guard makes the class impossible to reintroduce.
  *
  * The fix in every case is the same: keep the runtime string identical but

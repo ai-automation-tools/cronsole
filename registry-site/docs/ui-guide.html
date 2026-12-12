@@ -109,12 +109,12 @@
           <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
           <li><a href="remote-access.html" data-page>Remote access</a></li>
           <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+          <li><a href="troubleshooting.html" data-page>Troubleshooting</a></li>
         </ul>
       </div>
       <div class="nav-group">
         <p class="nav-label" id="nav-g4">Project</p>
         <ul aria-labelledby="nav-g4">
-          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -1286,13 +1286,13 @@ has one. Nothing is read or written through them. They sit on the top bar by def
 <li><strong>Sidebar:</strong> Shows a live per-platform health summary plus a &quot;synced N ago&quot; indicator. The four states mean different things, and the difference matters:<ul>
 <li><p><strong>Online</strong> — the agent is connected and has not failed to answer.</p>
 </li>
-<li><p><strong>Degraded</strong> — the agent is <em>connected but not answering</em>: a request to it timed out recently, and the reason names which one. This is the state that used to read as Online. An agent can be running, with a healthy-looking connection, and still be wedged — so if things that need the agent are failing while the dot is green, look here first, then restart the stack (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#40-the-sidebar-says-windows-is-online-and-synced-just-now-while-every-agent-request-times-out">troubleshooting #40</a>).</p>
+<li><p><strong>Degraded</strong> — the agent is <em>connected but not answering</em>: a request to it timed out recently, and the reason names which one. This is the state that used to read as Online. An agent can be running, with a healthy-looking connection, and still be wedged — so if things that need the agent are failing while the dot is green, look here first, then restart the stack (<a href="troubleshooting.html#40">troubleshooting #40</a>).</p>
 </li>
 <li><p><strong>Offline</strong> — nothing is connected.</p>
 </li>
 <li><p><strong>Not checked</strong> — Cronsole has no <em>current</em> evidence either way. <strong>This is not a problem, and not a milder warning.</strong> Two things produce it: a platform that has never been exercised (a Claude scheduled task you have added but not yet run — Claude Code offers no way to check one without firing it), or a failure old enough that nothing since has confirmed or contradicted it.</p>
 <p>That second case is the common one, and it is worth understanding. Cronsole does not poll your agent in the background — deciding it is healthy costs a real request, and doing that on a timer would mean a synthetic request per open browser tab. So if a request timed out last night and you did not use Cronsole afterwards, <em>nothing has happened since</em> to tell Cronsole either way. It reports <strong>Degraded</strong> for the first 15 minutes, while that failure still describes the present, and <strong>Not checked</strong> after that.</p>
-<p><strong>To get a current answer, press Sync.</strong> It is a read-only round trip and it replaces the stale verdict with a real one. Reach for restarting the stack only if Sync actually fails — a restart clears this state whether or not anything was wrong, which makes it look like a fix (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#48-windows-sits-at-degraded-for-hours-while-the-agent-is-perfectly-healthy">troubleshooting #48</a>).</p>
+<p><strong>To get a current answer, press Sync.</strong> It is a read-only round trip and it replaces the stale verdict with a real one. Reach for restarting the stack only if Sync actually fails — a restart clears this state whether or not anything was wrong, which makes it look like a fix (<a href="troubleshooting.html#48">troubleshooting #48</a>).</p>
 </li>
 </ul>
 </li>

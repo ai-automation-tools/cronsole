@@ -827,10 +827,7 @@ const sourceClaude: HelpTopic = {
   more: [
     {
       label: 'Troubleshooting #47 — a Claude task keeps coming back',
-      url: docLink(
-        'docs/troubleshooting/README.md',
-        '47-a-claude-task-keeps-coming-back-after-remove-from-cronsole'
-      )
+      url: siteDoc('troubleshooting', '47')
     }
   ]
 };
@@ -1803,7 +1800,7 @@ const diagnostics: HelpTopic = {
   doc: { label: 'UI User Guide › System diagnostics', url: uiGuide('system-diagnostics') },
   more: [
     { label: 'UI User Guide › The health strip', url: uiGuide('the-health-strip') },
-    { label: 'Troubleshooting', url: docLink('docs/troubleshooting/README.md') }
+    { label: 'Troubleshooting', url: siteDoc('troubleshooting') }
   ]
 };
 

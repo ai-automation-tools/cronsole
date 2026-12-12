@@ -158,7 +158,7 @@ happen anyway.
 
 | What you'll see | What's happening |
 |:---|:---|
-| Sync reports success and no workflows arrive | The repository isn't in the watched set. Adding it is a sync naming that repository, not a plain refresh. ([#75](../../docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)) |
+| Sync reports success and no workflows arrive | The repository isn't in the watched set. Adding it is a sync naming that repository, not a plain refresh. ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)) |
 | A Vercel cron shows `unknown` forever | Correct and permanent — Vercel publishes no run history. Not a bug, not a broken cron. |
 | A schedule reads as null with a reason attached | Cronsole could not read that expression and refuses to guess a cron. The reason says why. |
 | "Run now" is missing or refused | Both platforms refuse `run`, by design. See the table above. |

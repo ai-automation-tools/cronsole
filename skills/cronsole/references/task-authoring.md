@@ -37,8 +37,8 @@ backup section. The pack copy is the one users download, so it is the one that s
 | `${secret.NAME}` is substituted and redacted | `services/jobSecrets.ts` / `executeJob` in `services/NativeTaskExecutor.ts` (ADR 0003) |
 | `delete_task` is native-only and archives first | the **backend route** `DELETE /api/tasks/:id/native`, not the MCP wrapper; `DELETE /api/tasks/:id` (Windows, UI only) has no MCP tool by design |
 | Only `delete_task` and `delete_template` are gated | `CRONSOLE_MCP_ALLOW_DESTRUCTIVE`; when off they are **absent** from `tools/list` |
-| A rare cron becomes an hourly trigger | [#14](../../../docs/troubleshooting/README.md#14-a-rare-cron-becomes-an-hourly-trigger) |
-| `SUCCESS` on a hung command | [#12](../../../docs/troubleshooting/README.md#12-a-template-passes-every-test-and-still-hangs-on-the-target) |
+| A rare cron becomes an hourly trigger | [#14](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#14) |
+| `SUCCESS` on a hung command | [#12](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#12) |
 | An em-dash breaks a BOM-less `.ps1` | troubleshooting #6 |
 | Unattended AI CLI recipes | [templates.md](templates.md) › AI Pack |
 
@@ -49,5 +49,5 @@ backup section. The pack copy is the one users download, so it is the one that s
 | MCP tools, wiring, tokens | [`https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) |
 | Routes, data model, agent protocol | [architecture.md](architecture.md) |
 | The catalog / registry | [templates.md](templates.md) |
-| Traps in full | [`docs/troubleshooting/README.md`](../../../docs/troubleshooting/README.md) |
+| Traps in full | [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) |
 | What's shipped / next | [`docs/ROADMAP.md`](../../../docs/ROADMAP.md) |

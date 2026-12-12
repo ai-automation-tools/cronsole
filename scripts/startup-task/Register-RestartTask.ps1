@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     Until this existed, NOTHING in \Cronsole-Stack\ could restart anything, and the
-    docs said otherwise. Both `docs/troubleshooting/README.md` and the Agent Setup
+    docs said otherwise. Both `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` and the Agent Setup
     Guide told you to bounce the agent with:
 
         Stop-ScheduledTask  -TaskPath '\Cronsole-Stack\' -TaskName 'CronsoleAgent'

@@ -82,7 +82,7 @@ These keep the skill useful instead of becoming stale weight:
    will be true next year. Exact counts and file lists won't — keep those in the docs, or
    accept they need maintenance.
 5. **Traps earn their place.** Anything that cost real hours belongs here *and* in
-   [`docs/troubleshooting/`](../docs/troubleshooting/README.md).
+   [`docs/troubleshooting/`](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html).
 
 ## 🔗 Related
 

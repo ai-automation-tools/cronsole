@@ -344,7 +344,7 @@ function newCommandNonce(): string {
  * replay guard keys on (ts, sig) and cannot distinguish that from a captured
  * frame being replayed, so it silently dropped the second one — and the backend,
  * having no reply, timed out after 15s and blamed the transport
- * ("Agent trigger timeout"). See docs/troubleshooting/README.md #16.
+ * ("Agent trigger timeout"). See https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#16.
  *
  * The nonce restores the property the guard assumes: a legitimate re-send is
  * never byte-identical, while a replayed frame still is. It is INSIDE the signed

@@ -69,7 +69,7 @@ type Settle<T> = { resolve: (value: T) => void; reject: (error: Error) => void }
  * at 03:42:30 → HEALTHY at t+0s and t+8s → DEGRADED at t+17s, with nothing
  * asked of the agent in between.
  *
- * That is [#40](docs/troubleshooting/README.md#40) with the sign flipped. #40
+ * That is [#40](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#40) with the sign flipped. #40
  * was a status field reporting health it had not observed; this reported a
  * *failure that never happened*, which is the same dishonesty pointed the other
  * way — and the more expensive one, because it trains the reader to ignore the

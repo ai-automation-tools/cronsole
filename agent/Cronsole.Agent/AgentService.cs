@@ -62,7 +62,7 @@ namespace Cronsole.Agent
         /// folders (`\Microsoft\Windows\UpdateOrchestrator\`, `\TPM\`, ...) with
         /// no exception and no signal — so the backend has no other way to know
         /// its next sync snapshot is a narrowed view rather than a shrunk
-        /// machine. See docs/troubleshooting/README.md #74.
+        /// machine. See https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#74.
         /// </summary>
         public static bool IsElevated =>
             new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);

@@ -43,7 +43,7 @@ with every tool name, see [`docs/mcp-server.md`](../docs/mcp-server.md).
 | `list_task_archives` | `GET /api/tools/task-archives` | The tasks Cronsole archived before deleting them, newest first — what, when, and through which door. Each row carries **`restorable` with its reason**, so a Windows archive says *why* it cannot be rebuilt (its definition was never in the archive) rather than just refusing later. This is how you find an `archiveId`. |
 | `restore_task_archive` | `POST /api/tools/task-archives/:id/restore` | Rebuild a deleted Cronsole-native task from its archived definition. What you get is a **new task** — new id, same schedule — and the archived **run history is not reattached**, because those runs happened to a task that no longer exists. The archive is **kept**, so the record of the deletion survives and a second call makes a second task. Ungated: undoing a delete is a create. |
 | `list_task_secrets` | `GET /api/tasks/:id/secrets` | **Which secrets a Cronsole-native job needs, and which it has — by name only.** Values are AES-256-GCM encrypted and **no Cronsole API returns one**, so there is nothing here that could read a value and no tool on this server that can set one. Three lists, kept apart because they mean different things: `referenced` (what the job asks for, as `${secret.NAME}` inside a url / header value / body / arg / env value), `stored` (what the task holds), and `missing` (the intersection that makes the next run **refuse to start** — `ran: false`, not a failed check). `optional` names references written `${secret.NAME?}`: unset they resolve to an empty string, so they are never `missing`. A stored secret nothing references is leftovers, not a fault. `unreadable: true` is a **third** state and never an empty list: a store exists that cannot be decrypted (`ENCRYPTION_KEY` changed), so the values are gone and must be re-entered. To fix a missing one, tell the user to set it in the app — do not ask them to paste it into the conversation. See [ADR 0003](../docs/adr/0003-per-job-secrets.md). |
-| `set_task_status` | `PATCH /api/tasks/:id/status` | Enable / disable. **The honest way to park a task** — never encode "don't run" in the cron; an expression Windows can't express is silently replaced with an *hourly* trigger ([#14](../docs/troubleshooting/README.md#14-a-rare-cron-becomes-an-hourly-trigger)). Reversible, so it ships ungated. |
+| `set_task_status` | `PATCH /api/tasks/:id/status` | Enable / disable. **The honest way to park a task** — never encode "don't run" in the cron; an expression Windows can't express is silently replaced with an *hourly* trigger ([#14](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#14)). Reversible, so it ships ungated. |
 | `update_task_schedule` | `PATCH /api/tasks/:id/schedule` | Re-schedule without delete+recreate; the agent rebuilds only the trigger, preserving command and permissions. Same hourly-fallback caveat as create: **read the returned trigger, not the score**. `schedule: null` makes a native or Windows task on-demand (Windows keeps boot/logon/event triggers). |
 | `update_task_action` | `PATCH /api/tasks/:id/actions` | Change command / working dir / description / run level. **Replaces** the action rather than patching it, so `command` and `runLevel` are both required — read the current values first. Structured no-shell, same as create. |
 | `update_native_job` | `PATCH /api/tasks/:id/job` | Change what a Cronsole-**native** task runs — an HTTP job's URL/method/headers/body, or a script job's command and working directory. The native counterpart to `update_task_action`: no agent involved, cannot be refused by a platform, works while the agent is offline. **Replaces** the job rather than patching it (the two job types share no fields, so a merge would strand one type's fields inside the other) — send the whole spec, and passing a different `jobType` deliberately converts the task. A script runs **wherever the backend runs**; check `executionHost` on the Cronsole-native row of `GET /api/tools/platforms`. No shell. Ungated. **Secrets:** any free-text field may carry `${secret.NAME}` instead of a credential — Cronsole substitutes it from the task's encrypted store at run time and redacts the value back out of the run log. **No tool here sets a value** (a tool call is a chat transcript); the create result lists what is still unset as `missingSecrets`, and `list_task_secrets` reports the state. Takes the same run settings, and replaces them too: an omitted one returns to its default. **`description`** is the one exception: it describes the task rather than the job, so an omitted one is **kept**; `""` clears it. |
@@ -98,7 +98,7 @@ therefore **tiered**, not blanket:
   from a bad delete also stops them fixing it.
 - **Reversible** (`set_task_status`, `update_task_*`, `untrack_task`) — always on.
   `set_task_status` especially: it is the *safe* way to stop a task, and gating it would push a
-  caller toward the unsafe workaround of cronning a task into silence ([#14](../docs/troubleshooting/README.md#14-a-rare-cron-becomes-an-hourly-trigger)).
+  caller toward the unsafe workaround of cronning a task into silence ([#14](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#14)).
   A gate that makes the safe path harder than the unsafe one is worse than no gate.
   `untrack_task` is the same argument applied to *removal*: gating deletion is only honest if a
   safe way to remove a task from the dashboard exists without the gate, or an agent asked to
@@ -164,7 +164,7 @@ normalization, and honest rendering of lossy conversions.
 
 It **cannot** tell you the wrapper and the API still agree — the stub encodes the response
 shape we *think* the backend returns. If a route's shape moves, the suite stays green while
-the real tool breaks. That's the [#9](../docs/troubleshooting/README.md#9-agent-payload-arrives-with-every-field-empty)
+the real tool breaks. That's the [#9](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#9)
 failure mode one layer up: *both sides green while disagreeing about the wire.* **After
 changing a wrapped route, drive the tool against a running backend by hand.**
 
@@ -175,7 +175,7 @@ Host wiring (Claude Code, Claude Desktop, Codex, opencode, Antigravity, and this
 [MCP Server Guide › Wire it into your assistant](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html#wire-it-into-your-assistant).
 The `cronsole` entry in the root `.mcp.json` is a **product component** beside the dev tooling, and
 the only one that needs a backend and a token, so it is the only one that can fail to start
-([troubleshooting #8](../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token)).
+([troubleshooting #8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8)).
 
 ## Design notes
 

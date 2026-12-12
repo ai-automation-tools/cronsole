@@ -25,7 +25,7 @@ scheduler, or a scheduled task on your Claude account.
 > launched from. If the tools are missing entirely, or every call returns
 > `403 Invalid or expired token`, the token isn't reaching the server — see the
 > [**MCP Server Guide**](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) and
-> [troubleshooting #8](../../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token).
+> [troubleshooting #8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8).
 
 ## 🗂️ The prompt sets
 

@@ -140,7 +140,7 @@ reads as healthy.
 
 **The honesty rule it must not break:** a `fileFresh` or `diskFree` probe measures **the backend's**
 filesystem. In a container that is not the user's disk, and a check reporting healthy about the wrong
-filesystem is worse than no check — this is the [#42](../troubleshooting/README.md) shape (a real
+filesystem is worse than no check — this is the [#42](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#42) shape (a real
 measurement of the wrong thing). The create UI must name the execution host on these probes
 specifically, not just in general.
 
@@ -291,7 +291,7 @@ older install**: `RegistryCatalogSource.fetchAll` threw on the first template it
 the catch falls back to the whole bundled snapshot. The schema extension in this ADR was the trigger
 that would have caused it. Fixed by skipping unreadable templates individually while still throwing
 on a checksum mismatch — the version-gap/integrity distinction is the point. See
-[troubleshooting #58](../troubleshooting/README.md#58-one-unreadable-template-silently-empties-the-whole-hosted-catalog).
+[troubleshooting #58](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#58).
 
 ## Follow-ups
 

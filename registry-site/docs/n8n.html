@@ -107,12 +107,12 @@
           <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
           <li><a href="remote-access.html" data-page>Remote access</a></li>
           <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+          <li><a href="troubleshooting.html" data-page>Troubleshooting</a></li>
         </ul>
       </div>
       <div class="nav-group">
         <p class="nav-label" id="nav-g4">Project</p>
         <ul aria-labelledby="nav-g4">
-          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -304,7 +304,7 @@ the schedule is shown as <strong>unavailable, with that reason</strong> — neve
 it hours off with nothing on screen to say so. Changing the zone takes effect on the next sync.</p>
 <p><strong>Don&#39;t know your instance&#39;s zone?</strong> Read it off a run. A workflow with no Timezone setting of its
 own, scheduled for Friday 9:00, whose executions start at <code>14:00Z</code> in October is running at UTC−5 —
-<code>America/Chicago</code>. (<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#97-one-n8n-workflow-shows-no-schedule-while-the-others-convert-fine">Troubleshooting #97</a>)</p>
+<code>America/Chicago</code>. (<a href="troubleshooting.html#97">Troubleshooting #97</a>)</p>
 <hr>
 <h2 id="run-now" tabindex="-1">Run now</h2>
 <p>n8n&#39;s public REST API has no endpoint that starts a workflow, and calling one of its webhooks would
@@ -425,7 +425,7 @@ replace it whenever they can be read, as below.</p>
 <p><strong>n8n&#39;s public API does not say which folder a workflow is in</strong>: a workflow&#39;s <code>parentFolderId</code> is write-only, <code>/workflows</code> takes no folder filter,
 and the package export that does carry folders needs a licensed feature. The editor&#39;s internal API
 carries it but refuses API keys.
-(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#96-your-n8n-folders-do-not-appear-in-cronsole">Troubleshooting #96</a>)</p>
+(<a href="troubleshooting.html#96">Troubleshooting #96</a>)</p>
 <p><strong>On a self-hosted instance, Cronsole can read folders from n8n&#39;s Postgres database instead.</strong> It
 is optional, and it needs less access than the API key: a role that can read five columns and
 nothing else — no workflow nodes, no credentials, no executions.</p>

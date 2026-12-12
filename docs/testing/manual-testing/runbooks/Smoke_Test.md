@@ -49,7 +49,7 @@ $tasks.Count
 ```
 
 **Expect:** an array (empty is fine on a clean install). A `403` means token/secret mismatch —
-[troubleshooting #2](../../../troubleshooting/README.md#2-403-invalid-or-expired-token-or-agent-rejected).
+[troubleshooting #2](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#2).
 
 ## 5. Database round-trip
 
@@ -85,7 +85,7 @@ docker compose restart backend
 ```
 
 Windows returns to `HEALTHY` within ~15s. Full explanation:
-[troubleshooting #5](../../../troubleshooting/README.md#5-windows-offline-after-running-a-transient-test-agent).
+[troubleshooting #5](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#5).
 
 ## 7. Sync pulls real tasks
 

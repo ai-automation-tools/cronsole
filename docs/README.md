@@ -39,7 +39,7 @@ New to Cronsole? Follow this path in order:
 | [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) | Every source Cronsole supports in one table, each linking to its own guide. |
 | [**🖥️ Docs site**](https://cronsole.ai-automation-tools.dev/docs/) | Use it — dashboard walkthrough, the Windows agent guide, the [MCP server](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html) (drive Cronsole from Claude/Codex/Cursor), [remote access](https://cronsole.ai-automation-tools.dev/docs/remote-access.html) so you can reach your own instance from your phone, and [phone shortcuts](https://cronsole.ai-automation-tools.dev/docs/phone-shortcuts.html) that run one task from your home screen. |
 | [**💬 prompts/**](../prompts/README.md) | Talk to it — copy-paste prompts for driving Cronsole in natural language, grouped by what you're doing: [scheduled scripts](../prompts/mcp-server/windows-tasks.md), [headless coding-agent runs](../prompts/mcp-server/ai-agent-jobs.md), [HTTP and script jobs](../prompts/mcp-server/native-tasks.md), [Claude scheduled tasks](../prompts/mcp-server/claude-routines.md), audits, cleanup — plus the `cronsole` skill and the REST API. |
-| [**🧯 troubleshooting/**](troubleshooting/README.md) | Fix it — symptom → cause → fix for problems we've actually hit. |
+| [**🧯 troubleshooting/**](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) | Fix it — symptom → cause → fix for problems we've actually hit. |
 | [**🛠️ contributing/**](contributing/README.md) | Extend it — how to add a source (a new scheduler) as a connector: which shape it is, the contract, the build order, and which existing connector to copy. |
 | [**🧪 testing/**](testing/README.md) | Verify it — functional, integration, regression, and UAT: what to test, what covers it today, and how to run it. Includes copy-pasteable [manual runbooks](testing/manual-testing/README.md) for what no suite can prove (real Task Scheduler, agent resilience, security at rest). |
 
@@ -94,5 +94,5 @@ New to Cronsole? Follow this path in order:
   <a href="https://cronsole.ai-automation-tools.dev/docs/">User Guides</a> ·
   <a href="../prompts/README.md">Prompts</a> ·
   <a href="testing/README.md">Testing</a> ·
-  <a href="troubleshooting/README.md">Troubleshooting</a>
+  <a href="https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html">Troubleshooting</a>
 </p>

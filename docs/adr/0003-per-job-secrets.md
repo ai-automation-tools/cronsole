@@ -106,7 +106,7 @@ way an unrecognized `jobType` is.
   so create and edit both 400 with the field named.
 - **A ref to a secret that is not set** is a property of the *task right now*. It is refused at
   **run time**, by name, with `ran: false` — nothing executed, so the route answers 502 exactly as
-  it does for any other failure to start ([#59](../troubleshooting/README.md#59-a-check-that-correctly-finds-a-problem-is-reported-as-could-not-run-the-check)).
+  it does for any other failure to start ([#59](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#59)).
 
 It is *not* a create-time refusal, and that is the load-bearing half. Secrets are set through their
 own routes, so "the job names a secret that is not set yet" is an ordinary intermediate state — the
@@ -159,7 +159,7 @@ The **native** export is unaffected and needs no format change: the bundle alrea
 and the job already names its secrets in plain text. Adding a `requiredSecrets` field to the bundle
 would be a second derivation of a fact the file already states — and the trap of a format field
 nothing reads is one this repo has already paid for
-([#65](../troubleshooting/README.md#65-an-exported-task-file-has-nowhere-to-go--and-restore-refuses-it)).
+([#65](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#65)).
 Import derives the list from the job and reports it as `missingSecrets`.
 
 ### 7. MCP sets no secrets, and that is a decision, not an omission

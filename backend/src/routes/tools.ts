@@ -640,7 +640,7 @@ const MAX_HEALTH_ROWS = 500;
  * contradicts itself — and it did: the MCP wrapper filtered client-side and
  * forwarded the server's unfiltered `counts`, printing *"Across 358 task(s): 25
  * critical"* directly above thirteen rows
- * ([#49](../../../docs/troubleshooting/README.md)). A filter applied anywhere
+ * ([#49](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#49)). A filter applied anywhere
  * other than where the counting happens cannot be reconciled afterwards,
  * because neither side knows what the other did.
  *
@@ -2315,7 +2315,7 @@ function bulkIds(taskIds: string[]): string[] {
  * Deliberately takes the rows a route has **already** fetched, rather than doing
  * the query itself with a caller-supplied `select`. That version existed and was
  * wrong: a generic over the select shape can only be satisfied with a cast on a
- * query result, which is [#30](../../docs/troubleshooting/README.md) exactly —
+ * query result, which is [#30](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#30) exactly —
  * the compiler stops checking at the boundary most likely to drift, and the
  * failure moves to a 500 on real data. Each route runs its own `findMany` with a
  * literal select, so Prisma's inference does the checking; the ownership scoping

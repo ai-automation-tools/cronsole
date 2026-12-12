@@ -80,7 +80,7 @@ value for enum`, which surfaces as a bare 500.
 The tell: a feature that fails **uniformly and instantly**, on read routes as well as writes,
 with no message. `PENDING` → `cd backend && npx prisma migrate deploy`. `UNKNOWN` means no
 database was reachable, which is a different answer from "up to date" — start the stack and
-ask again ([#81](../../docs/troubleshooting/README.md#81-a-brand-new-source-returns-internal-server-error-the-moment-you-open-it)).
+ask again ([#81](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#81)).
 
 ### 3. Is the agent connected, and is it the build you think?
 
@@ -110,7 +110,7 @@ Get-ChildItem ".\agent\Cronsole.Agent" -Recurse -Filter *.cs |
 If any `.cs` is **newer** than the dll, the agent is stale — republish it. From any prompt,
 `Start-ScheduledTask -TaskPath '\Cronsole-Stack\' -TaskName 'CronsoleRepublish'` runs
 `scripts/Republish-Agent.ps1` elevated; from an Administrator prompt you can run the script
-directly (see [troubleshooting #7](../../docs/troubleshooting/README.md#7-new-agent-command-502-times-out-until-the-agent-is-republished)).
+directly (see [troubleshooting #7](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#7)).
 A stale agent also says so itself: diagnostics shows *"Elevated: not reported — predates
 elevation reporting"*. **Read `$env:TEMP\cronsole-republish.log` only after it says `DONE`.**
 The agent is stopped before `dotnet publish` starts, so a check made in that window finds
@@ -150,7 +150,7 @@ drops a server that fails to boot. Check `/mcp` for the message.
 If the variable is set at User scope but empty in this process: **the terminal predates the
 change.** A process inherits its parent's environment — close the terminal entirely, open a
 fresh one, relaunch. Restarting the host alone does nothing.
-See [troubleshooting #8](../../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token).
+See [troubleshooting #8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8).
 
 ### 5. Is auth actually broken, or does it just look that way?
 
@@ -187,7 +187,7 @@ measures anyway. Verdicts: `OK` · `STALE` · `NEVER BUILT` · `UNKNOWN`.
 
 | Verdict | Means | Fix |
 |:---|:---|:---|
-| `STALE` | The proxied page is older than the source | `cd frontend && npm run build` — the mount is live, no container restart ([#53](../../docs/troubleshooting/README.md#53-the-proxied-dashboard-is-stale-while-the-dev-server-is-current)) |
+| `STALE` | The proxied page is older than the source | `cd frontend && npm run build` — the mount is live, no container restart ([#53](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#53)) |
 | `NEVER BUILT` | Proxy is up, `dist` absent — the page is a 404, not a stale page | `cd frontend && npm run build` |
 
 > **`cronsole up` starts the proxy and does not rebuild `dist`** — deliberately. Rebuilding on
@@ -206,7 +206,7 @@ shape, so that grep distinguishes nothing.
 What can still bake a wrong origin is an **input**: `VITE_API_URL` set in `frontend/.env.local`,
 which Vite loads in *every* mode and compiles in as a literal. `check-dist-fresh.mjs` reports
 that alongside its verdict. That is the live form of
-[#63](../../docs/troubleshooting/README.md#63-the-proxied-dashboard-loads-on-the-phone-but-cannot-reach-the-backend)
+[#63](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#63)
 — the page loads fine on a phone and reaches no backend.
 
 ## Report format

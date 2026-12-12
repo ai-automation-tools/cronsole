@@ -65,7 +65,7 @@ Invoke-RestMethod http://localhost:3000/api/health
 process is answering.
 
 > If the port listens but nothing answers (`HTTP 000`), the app crashed behind Docker's port
-> proxy — see [troubleshooting #3](../../troubleshooting/README.md#3-port-listening-but-http-000--eaddrinuse).
+> proxy — see [troubleshooting #3](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#3).
 
 ### 3. Get a dev token
 
@@ -92,7 +92,7 @@ Invoke-RestMethod http://localhost:3000/api/tasks -Headers $H
 
 **Expect:** a JSON array of tasks (possibly empty). A **403 `Invalid or expired token`** means
 your token was signed with a different secret than the running backend is using — the classic
-Docker-defaults mismatch, see [troubleshooting #2](../../troubleshooting/README.md#2-403-invalid-or-expired-token-or-agent-rejected).
+Docker-defaults mismatch, see [troubleshooting #2](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#2).
 
 ## 🗺️ Endpoint cheat sheet
 
@@ -163,9 +163,9 @@ Every runbook uses the same shape, so you can follow one half-asleep:
 > **Two stale-process traps will waste your afternoon** if you don't know them. Before
 > concluding "the code is broken":
 > 1. **Backend edits don't hot-reload in Docker** (Windows→Linux bind mounts don't propagate
->    inotify). `docker restart taskhub-backend-1` — [#4](../../troubleshooting/README.md#4-backend-source-edits-not-picked-up-in-docker).
+>    inotify). `docker restart taskhub-backend-1` — [#4](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#4).
 > 2. **The .NET agent never hot-reloads.** A new `task:*` command 502s until you republish it
->    — [#7](../../troubleshooting/README.md#7-new-agent-command-502-times-out-until-the-agent-is-republished).
+>    — [#7](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#7).
 
 ## ➕ Adding a runbook
 

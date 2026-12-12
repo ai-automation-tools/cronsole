@@ -22,7 +22,7 @@
  * - **Windows** — Cronsole asked the agent to start the task. `SUCCESS` means
  *   *"Windows accepted the start"*; the task's own outcome is not in this row,
  *   and `durationMs` measures the round trip, not the work. It is fire-and-forget
- *   ([#12](../../docs/troubleshooting/README.md) is the same lesson: a hung task
+ *   ([#12](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#12) is the same lesson: a hung task
  *   reports SUCCESS too).
  *
  * Every row therefore carries a `runKind` saying which of those it is. A reader

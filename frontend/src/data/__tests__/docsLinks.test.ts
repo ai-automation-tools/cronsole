@@ -6,7 +6,6 @@
 // fails the import, so existence is checked by the module graph and only the
 // anchors need asserting.
 import templatesDoc from '../../../../docs/reports/templates/Templates.md?raw';
-import troubleshooting from '../../../../docs/troubleshooting/README.md?raw';
 import adrPerJobSecrets from '../../../../docs/adr/0003-per-job-secrets.md?raw';
 import adrNativeRunPolicy from '../../../../docs/adr/0004-native-run-policy.md?raw';
 import addingASource from '../../../../docs/contributing/Adding_A_Source.md?raw';
@@ -48,7 +47,6 @@ import { GETTING_STARTED_STEPS, HELP_GUIDES } from '../onboarding';
 /** The repo docs the app deep-links into, keyed by the repo-relative path in the URL. */
 const DOC_SOURCES: Record<string, string> = {
   'docs/reports/templates/Templates.md': templatesDoc,
-  'docs/troubleshooting/README.md': troubleshooting,
   'docs/adr/0003-per-job-secrets.md': adrPerJobSecrets,
   'docs/adr/0004-native-run-policy.md': adrNativeRunPolicy,
   'docs/contributing/Adding_A_Source.md': addingASource,

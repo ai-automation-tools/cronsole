@@ -21,7 +21,7 @@ optional P3 item ([Remote Access Guide](https://cronsole.ai-automation-tools.dev
 |---|---|
 | The plan — shipped, open, prioritized P0→P3 | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 | **Why** any invariant below exists — the full arguments, failures and wrong turns | [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) |
-| Symptom → cause → fix for things we've hit | [`docs/troubleshooting/README.md`](docs/troubleshooting/README.md) |
+| Symptom → cause → fix for things we've hit | [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) |
 | User-visible change log | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
 | Working on the codebase as an agent | the `cronsole` skill → [`skills/cronsole/`](skills/README.md) |
 
@@ -72,8 +72,8 @@ ChatGPT / Grok / Jules / Open Claw / Hermes = quick links only.
 
 ```
 cronsole/
-├── docs/            # ROADMAP · CHANGELOG · DESIGN_NOTES · troubleshooting · install/setup/
-│                    #   testing/ · adr/ · reports/   (the user guides are on the docs site: §11b)
+├── docs/            # ROADMAP · CHANGELOG · DESIGN_NOTES · install/setup/
+│                    #   testing/ · adr/ · reports/   (the user guides and troubleshooting are on the docs site: §11b)
 │                    #   archive/ + local/ are LOCAL-ONLY (gitignored, NOT backed up)
 ├── registry/        # generated template registry artifact — never hand-edit
 ├── registry-site/   # Cronsole's homepage + template gallery (index.html) and docs/ (the user guides, one HTML page each), published with the registry to cronsole.ai-automation-tools.dev
@@ -101,7 +101,7 @@ unapplied migration makes a whole feature 500 with a bare *"Internal server erro
 including reads, while `schema.prisma`, the generated client and the whole test suite hold the new
 value — only the DB does not, so nothing reddens
 (`node scripts/check-migrations-applied.mjs`,
-[#81](docs/troubleshooting/README.md#81-a-brand-new-source-returns-internal-server-error-the-moment-you-open-it)).
+[#81](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#81)).
 A machine that ran **`cronsole mode built`** (marker `.cronsole-built`) runs `node dist/index.js` and
 `vite preview` instead of the dev servers: there the backend does **not** hot-reload, `backend/dist`
 is one more thing that runs stale, and `cronsole status` says when source is newer than the build.
@@ -147,7 +147,7 @@ scope** (`~/.claude/agents/`) since 2026-08-23. `Explore` and `Plan` are built i
   built `dist/`, a running backend, and `CRONSOLE_TOKEN` exported in the environment the host was
   launched from (Windows: a *fresh* terminal). Unset → the literal `${CRONSOLE_TOKEN}` is forwarded,
   the API 403s, and the server refuses to start, so the tools go *missing* rather than erroring
-  ([#8](docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token),
+  ([#8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8),
   [MCP Server Guide](https://cronsole.ai-automation-tools.dev/docs/mcp-server.html)).
 
 MCP rules that don't change: **it owns no logic** — new behavior belongs in a backend route.
@@ -178,7 +178,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   rewrite every task merely opened — and go **unavailable rather than approximate** for an
   expression they cannot hold. They judge no platform's fidelity; that is the server's.
 - **A refusal to convert must state its reason.** Declining to answer and answering "no problem here"
-  must never be the same code path ([#60](docs/troubleshooting/README.md#60-a-schedule-is-stored-78-hours-off-and-the-ui-says-the-timezone-doesnt-matter)).
+  must never be the same code path ([#60](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#60)).
 - **A weekday can be rolled across the UTC boundary; a day of the month cannot.** The agent
   resolves a `Weekly` trigger's UTC day+time to the local day it really lands on, because a week is
   always seven days. A `Monthly` trigger names a *fixed day of the month*, and the same roll would
@@ -201,7 +201,7 @@ Non-negotiable rules. **Every one has a reason recorded in
 - **One gesture may fan out to several routes, but must then report per route.** Partial success is
   the normal case; a single verdict over a fan-out is a lie in one direction or the other.
 - **On live-data screens, object identity is not entity identity** — key resets on the record's `id`
-  ([#52](docs/troubleshooting/README.md#52-an-open-edit-modal-closes-by-itself-discarding-what-you-typed)).
+  ([#52](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#52)).
 
 ### Removal, export & archives
 - **No MCP verb may destroy an artifact on the machine.** `delete_task` wraps
@@ -211,7 +211,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   to `Task` and no cascade — it must outlive the row it describes.
 - **Every artifact Cronsole writes needs a route that reads it.** Grep the format's version constant;
   if every hit writes it, the feature is half-built however green the suite is
-  ([#65](docs/troubleshooting/README.md#65-an-exported-task-file-has-nowhere-to-go--and-restore-refuses-it)).
+  ([#65](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#65)).
   Import and restore both create a **new** task, don't reattach history, and keep the archive.
 - **Export has two formats and they never merge**: `native` (fidelity — Task Scheduler XML or the
   `cronsoleTaskVersion` bundle) and `template` (portability). It reaches no platform, so it records no
@@ -249,7 +249,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   word `schedule` back to a user who never typed it. **And `interaction.input` is written as a string
   but read back as a structured array**, so reading only the write spelling dropped the prompt from
   every synced trigger — including one Cronsole had just created *with* that prompt
-  ([#82](docs/troubleshooting/README.md#82-a-gemini-trigger-loses-its-prompt-on-the-first-sync-and-edit-schedule-fails-with-googles-word)).
+  ([#82](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#82)).
   **The tracked set is declared and constant** (`['Gemini']`)
   because an API key is scoped to one Google Cloud project and sees a flat list — there is nothing to
   name, so `extractCategory` returns a constant for the reason Claude's does.
@@ -260,7 +260,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   definition shared by the connector and `taskHealth`. The first bug hid the second — an always-empty
   list meant the wrong success word could never fire, so a partial fix would have flipped every
   healthy trigger to `critical`
-  ([#83](docs/troubleshooting/README.md#83-a-gemini-trigger-runs-fine-cronsole-shows-no-run-history--then-calls-a-good-run-a-failure)).
+  ([#83](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#83)).
   It **reports run outcomes**,
   so it gets a real `scoreTask` arm plus one signal no observer can produce: a trigger the *platform*
   paused after `max_consecutive_failures`, which is GitHub's silent auto-disable with the count published.
@@ -320,7 +320,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   (GitHub Actions: the watched repositories). Deriving from rows made *adding a repository* unable to
   adopt anything — no rows, empty include-set, every workflow filtered out, **Sync reporting success
   over nothing** with no second gesture to reach for, because the discovery modal talks to the agent
-  ([#75](docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)).
+  ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)).
   It changes only which categories are *included*; it must never clear an exclusion.
   **When the declaration has to be expanded by the platform** (a watched GitHub *owner* names no
   repositories until GitHub is asked), the sync returns the resolved set as
@@ -344,7 +344,7 @@ Non-negotiable rules. **Every one has a reason recorded in
 - **`complete` is `partial`'s mirror: an empty listing retires everything only when the connector
   vouches for it.** The route never reconciles on `[]` by default — an offline agent or a failed
   read also returns nothing — so deleting a source's *last* task was never noticed and every row
-  stayed `ACTIVE` ([#95](docs/troubleshooting/README.md#95-every-claude-routine-was-deleted-and-cronsole-still-shows-them-active)).
+  stayed `ACTIVE` ([#95](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#95)).
   `SyncOutcome.complete` says *"this successful read is the whole platform"*; it lifts the empty
   and retention nets and is never set alongside `partial`. Claude's OAuth read sets it, and a
   malformed 200 is a surface change, not an empty account — otherwise one bad body retires all.
@@ -361,11 +361,11 @@ Non-negotiable rules. **Every one has a reason recorded in
   `lastSync` has exactly one writer. **A surface derives health from `connector.getHealth` when
   asked; it never reads back a cached column** — `PlatformConnection.healthState` is written only by
   the dashboard's poll, so the matrix served a stale `OFFLINE` to every MCP session
-  ([#40](docs/troubleshooting/README.md#40-the-sidebar-says-windows-is-online-and-synced-just-now-while-every-agent-request-times-out),
-  [#42](docs/troubleshooting/README.md#42-the-dashboard-says-synced-7m-ago-over-a-task-list-from-yesterday),
-  [#48](docs/troubleshooting/README.md#48-windows-sits-at-degraded-for-hours-while-the-agent-is-perfectly-healthy),
-  [#62](docs/troubleshooting/README.md#62-windows-reports-not-responding-15-seconds-after-every-successful-request),
-  [#66](docs/troubleshooting/README.md#66-two-cronsole-surfaces-disagree-about-the-agent-in-the-same-second)).
+  ([#40](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#40),
+  [#42](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#42),
+  [#48](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#48),
+  [#62](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#62),
+  [#66](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#66)).
 - **Claude has two doors and keeps both**: the documented per-task fire token (declared registry
   mode) and the undocumented OAuth `/v1/code/triggers` API (full read/write). `unsupportedVerbs` is
   therefore a **getter** — any test asserting Claude's capabilities must mock the credential. Delete
@@ -422,13 +422,13 @@ Non-negotiable rules. **Every one has a reason recorded in
   able to say no, or it is just a way of never reporting a failure.
 - **`runTask` returns `ran` alongside `success`.** A job that ran and failed is a `200` with
   `success: false`; only "could not start" is a `502`
-  ([#59](docs/troubleshooting/README.md#59-a-check-that-correctly-finds-a-problem-is-reported-as-could-not-run-the-check)).
+  ([#59](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#59)).
   `ran` is stamped once, in `executeJob`. **And every reader of that result asks `ran`, not
   `success`** — the `run` capability cell means *"Cronsole can trigger a run here"*, so a check
   that correctly fails is the verb **working** (`runVerbSucceeded`, one definition). Recording it
   as a failure marked a healthy platform broken on the Sources tab and blamed it for a fact about
   the user's disk — #59's shape one layer up, in a line whose own comment stated the right rule
-  ([#77](docs/troubleshooting/README.md#77-the-sources-tab-says-a-verb-failed-and-names-your-own-broken-file)).
+  ([#77](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#77)).
 - **`createTask` returns `refusedBeforeCalling` — the same split, on the create path.** A create can
   fail because the *caller* asked for something impossible (an unknown tool type, a saved MCP server
   that does not exist, a missing prompt) or because the *platform* declined, and one status code
@@ -443,7 +443,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   supplied credential now lives on the platform), §9 requires that confirmation because **reach is
   the consequential half of creating an autonomous task** — and the route replaced it with
   `'Task created successfully'` for every caller, so it reached nobody. `result.message ||` default,
-  not a constant. [#65](docs/troubleshooting/README.md#65-an-exported-task-file-has-nowhere-to-go--and-restore-refuses-it)'s
+  not a constant. [#65](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#65)'s
   shape: grep what you produce, and if every hit writes it, the feature is half-built.
 - **`buildNativeJob` / `validateJob` have one definition**, shared by create, edit and the connector —
   a second definition is how an edit produces a spec creation would have refused.
@@ -506,7 +506,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   `protocolVersion` in the handshake; `protocolRefusal` answers every write with a sentence naming the
   rebuild and `getHealth` reports degraded with it. Unsigned reads keep working. A wire change
   bumps the version at both ends and regenerates the golden vectors in both suites
-  ([#108](docs/troubleshooting/README.md#108-every-windows-write-is-refused-with-a-sentence-about-the-wire-protocol)).
+  ([#108](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#108)).
 - **The agent gets no file-write verb** — it is elevated and local, so that would be a general
   arbitrary-file-write primitive reachable from the backend.
 - **A retirement verb requires a reader that could have seen everything.** The agent's enumeration is
@@ -518,7 +518,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   may **add and refresh rows on a narrowed view but never retire one** — the 50%-retention guard does not
   cover this, because a systematically-blinded snapshot (285/374 = 76%) looks plausible, which is exactly
   what makes it worse than a catastrophically partial one
-  ([#74](docs/troubleshooting/README.md#74-dozens-of-windows-tasks-go-missing-in-one-sync-and-the-agent-is-healthy)).
+  ([#74](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#74)).
 - **Cronsole creates only `\Cronsole`.** Two carve-outs (restore's `createFolders`, create's
   `createFolder`), both `false` by default, both signed, both naming every folder they created.
   `\Microsoft\` is refused in the backend *and* independently in the agent, for every verb that
@@ -550,14 +550,14 @@ Non-negotiable rules. **Every one has a reason recorded in
   the stack** — `cronsole.ps1 up` returns 0 even when something stayed down. **A repetition must
   hang off a time trigger, never the logon trigger**: a logon trigger's repetition starts only at a
   logon, so re-registering mid-session silently disarmed the self-heal for days
-  ([#102](docs/troubleshooting/README.md#102-the-5-minute-self-heal-stops-after-re-registering-cronsolestack)).
+  ([#102](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#102)).
   Restarting is therefore a property of the *script* (`cronsole.ps1 restart`, on-demand elevated as
   `CronsoleRestart`), and **`up` may never be used as a restart** — it is idempotent by design, which
   is the same property that lets the 5-minute self-heal run at all. The name and description are
   **not** the definition: `CronsoleAgent` was registered by two different scripts with incompatible
   actions, `-Force` overwrote as documented, and for months the docs prescribed a bounce that
   returned success while changing nothing — **read a task's registered action**
-  ([#86](docs/troubleshooting/README.md#86-stop-scheduledtask-on-a-launcher-task-reports-success-and-stops-nothing)).
+  ([#86](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#86)).
   The corollary is that **every layer needs a keeper that runs as often as the failure can happen**:
   the Docker engine was started only at logon while the thing that ran every 5 minutes could merely
   warn it was down, so `up` now starts the engine itself.
@@ -577,7 +577,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   **Elevation steps away from the page background**, in whichever direction that theme's page
   sits: light cannot say "lifted" with "lighter" (the page is white), so it steps darker and
   keeps the order. Inverting it put `raised` at 1.04 — flatter than the card it sits above
-  ([#78](docs/troubleshooting/README.md#78-the-light-theme-is-hard-to-read-and-every-value-looks-defensible)).
+  ([#78](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#78)).
   `:root` must equal `.dark` exactly, or the default theme flashes a different palette before
   hydration on every cold load and nothing fails.
 - TanStack Query for all server state; invalidate on `task:updated`. Mobile is first-class — every
@@ -629,7 +629,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   tree is rows**: a source is a card, but its folders inside it stay rows, because they nest and
   their counts scan as a column. The rail carries **no** task total, sync time or online summary:
   the dashboard heading counts the tasks and `HealthStrip` is the one surface for sync state
-  ([#66](docs/troubleshooting/README.md#66-two-cronsole-surfaces-disagree-about-the-agent-in-the-same-second)).
+  ([#66](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#66)).
 - **A source card states its platform on its tile, and health beside it in words** (`platformAccent`
   tile + `sourceAccentGlyph`, the same `PLATFORM_ACCENT` table the Sources tab reads); health is a
   dot *and* a label, never a tint on the identity colour, because reading *which source* and *how it
@@ -700,13 +700,13 @@ Non-negotiable rules. **Every one has a reason recorded in
 - **A judgement has one definition and it is the server's** — `isSystem`, health tier, task source
   (`services/taskSource.ts`), creatability and **deletability** (`usePlatformCreatability` /
   `usePlatformDeletability` over one `verbSupport`, three answers incl. `unknown`). Re-deriving one
-  in the browser is the [#20a](docs/troubleshooting/README.md) shape, and it cuts both ways: the
+  in the browser is the [#20a](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#20a) shape, and it cuts both ways: the
   Delete button's hardcoded `{native, Windows}` pair meant a connector that *could* delete had **no
   delete control**, so the only removal on screen left the task running on its platform. A
   capability-gated control reads `unknown` as *show it* — hiding a destructive button because a
   request has not landed is worse than one the route refuses with a sentence.
 - **A status readout may not change its own geometry** (masking hides colour, not layout —
-  [#43](docs/troubleshooting/README.md#43-a-visual-regression-baseline-fails-on-one-pixel-or-on-a-layout-that-moved-by-itself)).
+  [#43](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#43)).
 - **In-app help summarises a doc and links to it**; `HelpTopic.doc` is required and every link is
   resolved to a real file *and* heading by `docsLinks.test.ts`.
 - **When one word covers two actions, split the controls; ask only if they cannot split.** Either
@@ -832,7 +832,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   takes `timeoutIsHealthEvidence`, false for optional reads added after a published build: silence
   from an agent that predates the verb means *"does not know this word"*, not *"not answering"*, and
   recording it would hold the whole platform at DEGRADED for 15 minutes because someone opened a tab
-  — [#62](docs/troubleshooting/README.md#62-windows-reports-not-responding-15-seconds-after-every-successful-request)'s
+  — [#62](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#62)'s
   shape, manufactured by something that is not a health check. The refusal names the republish.
 - **A platform that records history can be told not to.** Windows Task Scheduler's per-task history
   is a machine-wide switch, off by default on some installs, and a disabled log returns **zero events
@@ -863,7 +863,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   `import.meta.env.DEV` so the branch and its string vanish from a build — a fold, not a convention.
 - **Same-origin is the default for every build**, so one bundle is correct at every address it is
   served from; `setApiOrigin` refuses to store the sentinel
-  ([#63](docs/troubleshooting/README.md#63-the-proxied-dashboard-loads-on-the-phone-but-cannot-reach-the-backend)).
+  ([#63](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#63)).
 - **Remote access is opt-in and single-origin**; the proxy binds loopback and Cloudflare Access is the
   gate. `TRUST_PROXY` stays off unless the proxy is the *only* route in — the test is "can the caller
   also reach `:3000`", so the same proxy yields opposite answers on Tunnel vs Tailscale.
@@ -872,7 +872,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   reader is a Scheduled Task with a bare environment — and `cronsole up` starts the proxy from it, so
   the 5-minute self-heal covers it. `restart: unless-stopped` never undoes a deliberate stop and a
   profile gate blocks a plain `compose up`, so without this the proxy has **no keeper at all**
-  ([#70](docs/troubleshooting/README.md#70-the-tailscale-url-is-dead-for-days-while-every-other-service-is-healthy)).
+  ([#70](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#70)).
 - **A tracked `.env*` file is an allowlist, not a habit.** `.gitignore` denies `.env*` and re-includes
   three `.env.example` files plus `frontend/.env.remote` — a build input (`vite build --mode remote`)
   holding one public routing value. The risk is not today's content but tomorrow's one-line diff to a
@@ -948,7 +948,7 @@ Non-negotiable rules. **Every one has a reason recorded in
   repo, so no test in the suite can see it. `pwsh scripts/publish-registry.ps1` remains the manual
   path and now **refuses to publish from anything but up-to-date `main`** (`-Force` to override):
   it mirrors the working tree, so a branch behind `main` republishes an older catalog and prints
-  *"Published."* ([#68](docs/troubleshooting/README.md#68-the-hosted-registry-goes-backwards-after-a-successful-publish)).
+  *"Published."* ([#68](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#68)).
 - **Who a stale registry actually hurts is narrower than it looks.** `TEMPLATE_REGISTRY_URL` is
   commented out in `backend/.env.example` by default, so a default install reads the compiled-in
   `bundled.ts` and needs no publish at all. The hosted artifact is what the **public gallery** serves
@@ -1014,9 +1014,9 @@ Non-negotiable rules. **Every one has a reason recorded in
 3. **Material design decision:** update `ROADMAP.md` (and the relevant doc) *first*, then implement.
 4. **External library question:** `context7` before writing.
 5. **Setup or runtime failure** (won't build, boot, connect, authenticate): check
-   [`docs/troubleshooting/README.md`](docs/troubleshooting/README.md) **first**, then run `/doctor`.
-   Add a new entry in the same change — the bar is *"it cost you time"*, and a wrong turn is worth
-   logging even when the fix was small.
+   [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) **first**, then run `/doctor`.
+   Add a new entry in the same change (by hand, in `registry-site/docs/troubleshooting.html`) — the bar is
+   *"it cost you time"*, and a wrong turn is worth logging even when the fix was small.
 6. **PR / large diff:** run `code-reviewer` before declaring done.
 7. **Every change updates the records — in the same change** (§11a). Run **`/sync-surfaces`**.
 
@@ -1032,7 +1032,7 @@ three weeks — confidently doing the wrong thing.
 | Added / removed / renamed an MCP tool, or its params | Both tool tables above + the tool list in [`docs/mcp-server.md`](docs/mcp-server.md) + [`skills/cronsole/SKILL.md`](skills/cronsole/SKILL.md) › "The two AI surfaces" + the tiers and prompt sets in [`prompts/mcp-server/`](prompts/mcp-server/README.md) |
 | An MCP env var, or how it's read | [`mcp-server/.env.example`](mcp-server/.env.example) + the config table in **both** READMEs + [`docs/mcp-server.md`](docs/mcp-server.md) |
 | A new invariant or architectural rule | §9 here + the invariants table in `SKILL.md` (rationale → [`DESIGN_NOTES.md`](docs/DESIGN_NOTES.md)) |
-| **Anything that took real digging** | [`troubleshooting/README.md`](docs/troubleshooting/README.md) **and** the traps table in `SKILL.md` |
+| **Anything that took real digging** | [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) **and** the traps table in `SKILL.md` |
 | The catalog (`bundled.ts`, `packs.ts`) | `npm run registry:build` and **commit `registry/`** — merging to `main` publishes it (`publish-registry.yml`), and the daily **Registry drift** check reddens if that ever stops working |
 | A capability or claim the public gallery states | [`registry-site/index.html`](registry-site/README.md) — merging to `main` publishes it in the same job as the registry (`publish-registry.yml`), and **Front door drift** checks the served page daily |
 | A field on a probe or action shape | The gallery's renderer — a *partial* reading is worse than raw JSON; absent and malformed are different facts |
@@ -1065,7 +1065,7 @@ now the registry base — so publishing **fails** when the target has none.
 `check-frontdoor-published.mjs` compares sha256 over the served page bytes, **LF-normalized**: a
 CRLF working tree makes the same commit pass on Linux and fail on Windows, and makes a manual publish
 copy different bytes than CI
-([#69](docs/troubleshooting/README.md#69-a-published-page-check-reports-both-hosts-stale-and-they-are-not)).
+([#69](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#69)).
 `registry-site/**` is pinned `text eol=lf` for the same reason `registry/**` is. **Retired on
 2026-10-23, never publish to or check them:** `cronsole.mikesailab.com` (`michaelschecht/cronsole-site`,
 now a redirect) and `mikesailab.com/cronsole-registry/` (`michaelschecht/cronsole-registry`, an
@@ -1079,7 +1079,7 @@ The user guides are one HTML page each in **`registry-site/docs/`**, served at
 **<https://cronsole.ai-automation-tools.dev/docs/>** (org playbook: `org-docs/Docs/Playbooks/docs-site.md`;
 format: the `docs-site` skill). They moved out of `docs/user-guides/` on 2026-12-08 and the
 Markdown copies are **deleted**: one copy, or the two drift within a week. Project docs (README,
-this file, roadmap, changelog, design notes, ADRs, troubleshooting) stay in the repo, and the
+this file, roadmap, changelog, design notes, ADRs) stay in the repo, and the
 docs sidebar links out to them. The pages are edited **by hand** now; never re-run the converter
 over them. Same repo as the app, so a docs change rides in the same PR (no site pair).
 
@@ -1096,6 +1096,7 @@ model. Refactors, tests and changes no user can notice need none.
 | `windows-task-scheduler.html` · `cronsole-native.html` · `claude-code.html` · `gemini-triggers.html` · `github-actions.html` · `vercel-cron.html` · `n8n.html` | One per source; each opens with **Best for**, **Capabilities at a glance**, **When to use something else** |
 | `mcp-server.html` | The MCP server: tools, wiring, tokens, config (the tool tables also live in `mcp-server/README.md`) |
 | `backup-restore.html` · `remote-access.html` · `phone-shortcuts.html` | Backup and restore; the opt-in proxy; run-one-task phone shortcuts |
+| `troubleshooting.html` | Symptom → cause → fix, one `h2` per entry whose `id` is the entry's number (`#23`, `#20a`): **the number is the deep link, never renumber or retitle it into a new id**. A new entry gets the next free number, a row in the *Quick lookup* table and an outline entry (*Adding a new entry*, at the bottom of the page) |
 
 **How:** edit the HTML. A new `h2`/`h3` needs an `id`, `tabindex="-1"` and an entry in the
 page's outline; a new page goes in **every** page's sidebar (`grep -c data-page registry-site/docs/*.html`

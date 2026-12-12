@@ -15,7 +15,7 @@
  * throws and the error handler renders as `{"error":"Internal server error"}`.
  * Adding the source and pasting a valid API key answered that, and so did the
  * card behind it, which made a perfectly good credential look like the problem
- * ([#81](../docs/troubleshooting/README.md)).
+ * ([#81](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#81)).
  *
  * **Nothing in the repo could see it.** `schema.prisma` has the value, the
  * generated client has the value, `tsc` is happy, and the test suite stubs the

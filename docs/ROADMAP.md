@@ -2491,6 +2491,20 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       before; the MCP Server Guide and both tool tables say which hosts show the view.
       (source: <https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/>, 2026-01-26;
       <https://www.npmjs.com/package/@modelcontextprotocol/ext-apps>, 2026-10-27)
+- [ ] **The MCP tools say which ones only read** *(roadmap refresh 2026-12-11)*. **What:** no tool in
+      `mcp-server/src/tools.ts` declares MCP tool annotations today, so a host has to treat every one
+      of them as a possible write. `registerTools` adds them at the same one door where read-only mode
+      is applied, so a new tool can't forget them: `readOnlyHint: true` on exactly the
+      `READ_ONLY_TOOLS` names, `destructiveHint: true` on `delete_task` and `delete_template`, and
+      `readOnlyHint: false` on every other tool. Annotations are metadata, so no logic moves into
+      `mcp-server/`. Claude Code runs a `readOnlyHint` tool's calls in parallel with other read-only
+      calls, so a question that needs `list_tasks`, `get_task_health` and `get_task_history` no longer
+      waits on each in turn. **Done when:** an `mcp-server` vitest lists the tools through a client
+      and finds `readOnlyHint: true` on every `READ_ONLY_TOOLS` name and on no other tool, and
+      `destructiveHint: true` on both delete tools when `CRONSOLE_MCP_ALLOW_DESTRUCTIVE` is set; the
+      MCP Server Guide says what the hints are and that they change no permission.
+      (source: <https://code.claude.com/docs/en/mcp>, read 2026-12-11;
+      <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>, 2026-07-28)
 
 ---
 

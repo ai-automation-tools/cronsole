@@ -1,5 +1,5 @@
 {
-  "revision": "a405a7d924729e60dd5eeabba16374d6ceab1362",
+  "revision": "b704c5358cd915a341c867f7069c4e48934313d6",
   "files": {
     "agent/Cronsole.Agent/AgentService.cs": "0df7013665718faf3a673bede9d761da2dacb734",
     "backend/prisma/schema.prisma": "1bb06f5acab2721edaec191d452b5115637266a0",

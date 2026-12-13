@@ -8,7 +8,7 @@
     "output": "source-data-flow.html",
     "repository": {
       "url": "https://github.com/ai-automation-tools/cronsole.git",
-      "revision": "a405a7d924729e60dd5eeabba16374d6ceab1362"
+      "revision": "b704c5358cd915a341c867f7069c4e48934313d6"
     }
   },
   "stages": [

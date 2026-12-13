@@ -1,14 +1,14 @@
 {
-  "revision": "a405a7d924729e60dd5eeabba16374d6ceab1362",
+  "revision": "b704c5358cd915a341c867f7069c4e48934313d6",
   "files": {
-    ".github/workflows/publish-registry.yml": "db5d207cf67346400657e4a35edc779ba1cfd3a9",
+    ".github/workflows/publish-registry.yml": "3f6645267bfb65871bfc66d0336dfce453f3a270",
     "backend/prisma/schema.prisma": "1bb06f5acab2721edaec191d452b5115637266a0",
-    "backend/src/catalog/bundled.ts": "952886998a44658574eb800003fc9c4657cc41f1",
-    "backend/src/catalog/catalogSync.ts": "401436f83cf237617dc5f6ad26c01fcdb2bdafb6",
+    "backend/src/catalog/bundled.ts": "b58bedc73eba1b31fc59eca4c1dda82a366dae06",
+    "backend/src/catalog/catalogSync.ts": "1d168e615a278048e86776695f47cfa836cd8c2a",
     "backend/src/catalog/source.ts": "adddfc92eea5629e57dc55074b07febfb7b03475",
     "backend/src/routes/templates.ts": "9e5874b26a86cfee962a7cfed43eda4913cd4870",
-    "registry-site/index.html": "584a681cbc9ada72d7b26bf7f36cb23ca60abc9a",
-    "registry/index.json": "f4b3bee1eb3b9b42b5b3dfeb13b7ab530d476cd7",
+    "registry-site/index.html": "61f169acb0e4d3ed3489c90d27ece97369d92ff4",
+    "registry/index.json": "a9cd37c37f78eff3ad0b6f26a58c633b9d62f317",
     "scripts/check-external-catalogs.mjs": "f4e7414c5bb71c95bd844111957d98df682b8168"
   }
 }

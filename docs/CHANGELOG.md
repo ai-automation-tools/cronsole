@@ -18,6 +18,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   repo's Markdown copy is deleted and every link in the app, the diagnostics panel, the
   code comments and the docs points at the page.
 
+- **Template-catalogs diagram re-pinned** (2026-12-12). Weekly check: line ranges moved in `bundled.ts`, `publish-registry.yml` and the gallery's `index.html`; the diagram's citations and pin now match current `main`. No node or card text changed.
 - **The template gallery drops the AI Security Command Center catalog** (2026-12-10). The project was
   archived and its homepage, which served `/registry/`, taken offline, so its `EXTERNAL_SOURCES` entry would
   only show a failed catalog and fail *Front door drift*. Its four templates leave the gallery.

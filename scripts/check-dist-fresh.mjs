@@ -11,7 +11,7 @@
  * at `:7373` is current the whole time, so the two addresses disagree and only
  * the one nobody is looking at is wrong.
  *
- * It has now cost real time twice: [#53](../docs/troubleshooting/README.md#53-the-proxied-dashboard-is-stale-while-the-dev-server-is-current)
+ * It has now cost real time twice: [#53](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#53)
  * and again on 2026-08-23, when preference sync shipped, passed every suite, was
  * verified by curl against the backend — and did not appear at the Tailscale URL,
  * because the proxy was serving a bundle from four days earlier. The source was
@@ -39,7 +39,7 @@
  * input — `VITE_API_URL` set in `.env.local`, which Vite loads in every mode —
  * so that is what is reported instead. Checking the cause beats pattern-matching
  * a minifier's output shape, which changes without warning
- * ([#63](../docs/troubleshooting/README.md#63-the-proxied-dashboard-loads-on-the-phone-but-cannot-reach-the-backend)).
+ * ([#63](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#63)).
  *
  * Exit codes: 0 fresh or omitted · 1 stale · 2 never built · 3 cannot measure.
  */
@@ -205,7 +205,7 @@ if (existsSync(envLocal)) {
         '    literal and overrides the same-origin default — one build then only works at one\n' +
         '    address, and the proxied page loads fine on a phone while reaching no backend.\n' +
         '    Unset it (or set it to same-origin) unless you specifically need a fixed origin.\n' +
-        '    See docs/troubleshooting/README.md#63';
+        '    See https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#63';
     }
   }
 }
@@ -221,7 +221,7 @@ if (skew > 0) {
     '  dev server on :7373 is current — so the two addresses disagree and only the one you\n' +
     '  are not looking at is wrong. `cronsole up` starts the proxy but never rebuilds dist.\n\n' +
     '  Fix:  cd frontend && npm run build      (the mount is live; no container restart)\n' +
-    '  See:  docs/troubleshooting/README.md#53' +
+    '  See:  https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#53' +
     originNote
   );
   process.exit(1);

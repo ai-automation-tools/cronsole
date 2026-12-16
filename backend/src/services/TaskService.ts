@@ -174,7 +174,7 @@ export class TaskService {
       throw new Error(
         'Generated Prisma client is stale: TaskStatus.MISSING is undefined, so the status write ' +
         'would be silently dropped. Run: docker compose exec backend npx prisma generate ' +
-        '&& docker restart taskhub-backend-1 (see docs/troubleshooting/README.md #22)'
+        '&& docker restart taskhub-backend-1 (see https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#22)'
       );
     }
 

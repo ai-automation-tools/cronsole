@@ -15,7 +15,7 @@ Section numbers skip on purpose: code, docs and `/sync-surfaces` cite §8, §8a,
 | What to work on; open decisions | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 | Every invariant in full, by area | [`docs/INVARIANTS.md`](docs/INVARIANTS.md) |
 | Why a rule exists | [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/adr/`](docs/adr/README.md) |
-| Symptom → cause → fix | [`docs/troubleshooting/README.md`](docs/troubleshooting/README.md) |
+| Symptom → cause → fix | [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) |
 | Mental model, traps, routing | the `cronsole` skill ([`skills/cronsole/`](skills/README.md)) |
 
 ## Commands
@@ -41,7 +41,7 @@ Most "impossible" behaviour is a stale process, not your code:
   (`node scripts/check-dist-fresh.mjs`).
 - **The database schema**: an unapplied migration 500s every route of a feature while the schema, the
   client and every test agree (`node scripts/check-migrations-applied.mjs`,
-  [#81](docs/troubleshooting/README.md#81-a-brand-new-source-returns-internal-server-error-the-moment-you-open-it)).
+  [#81](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#81)).
 
 After a pull: `cronsole update` (`-NoRestart` builds only; the agent rebuilds only elevated), then `/doctor`.
 
@@ -56,7 +56,7 @@ After a pull: `cronsole update` (`-NoRestart` builds only; the agent rebuilds on
 - **The `cronsole` MCP server** needs a built `dist/`, a running backend and `CRONSOLE_TOKEN` in the
   environment the host launched from (a fresh terminal on Windows). Without the token the server
   refuses to start, so its tools are missing rather than erroring
-  ([#8](docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token)).
+  ([#8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8)).
 - **`mcp-server/` owns no logic**; new behaviour is a backend route. Two separate switches:
   `CRONSOLE_MCP_ALLOW_DESTRUCTIVE` gates only `delete_task` and `delete_template`, which are absent
   from `tools/list` when it is off. `CRONSOLE_MCP_READONLY` registers only `READ_ONLY_TOOLS`
@@ -109,7 +109,8 @@ Never commit `.env*` (only the allowlisted examples), `*.msi`, `bin/`, `obj/`, `
 ## 11. Workflow
 
 - A design decision updates `docs/ROADMAP.md` (and the relevant doc) before the code.
-- A setup or runtime failure: troubleshooting first, then `/doctor`; what cost you time gets an entry.
+- A setup or runtime failure: the [Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) first, then `/doctor`; what cost you
+  time gets an entry, by hand in `registry-site/docs/troubleshooting.html`.
 - Run `/sync-surfaces` (or follow `.claude/commands/sync-surfaces.md`) before committing.
 
 ### 11a. Mirror surfaces
@@ -121,7 +122,7 @@ These describe Cronsole and fail no test when they drift. Update them in the sam
 | A route an MCP tool wraps; a tool or its params | `tools.ts` + `client.ts`; the tool tables in `mcp-server/README.md`, `docs/mcp-server.md` and `registry-site/docs/mcp-server.html`; `SKILL.md` › "The two AI surfaces"; `prompts/mcp-server/` |
 | An MCP env var | `mcp-server/.env.example` + the config tables in both READMEs and `docs/mcp-server.md` |
 | An invariant | `docs/INVARIANTS.md`, a §9 line if it is a new area, `SKILL.md`'s table; the reason in `DESIGN_NOTES.md` |
-| Anything that took real digging | `docs/troubleshooting/README.md` + `SKILL.md` › Traps |
+| Anything that took real digging | `registry-site/docs/troubleshooting.html` + `SKILL.md` › Traps |
 | The catalog (`bundled.ts`, `packs.ts`) | `npm run registry:build`, commit `registry/` |
 | A claim the public gallery makes; a probe or action field | `registry-site/index.html` and its renderer (a partial reading is worse than raw JSON) |
 | A new source | `registry-site/docs/<source>.html`, `SOURCE_DOCS` (`frontend/src/data/docs.ts`), `SOURCE_PAGES` (tests fail if missed); [Adding a source](docs/contributing/Adding_A_Source.md) |
@@ -148,6 +149,7 @@ API/MCP tool, or changes the security model.
 | `sources.html` + one page per source | Overview; each source's *Best for*, *Capabilities*, *When to use something else* |
 | `mcp-server.html` | MCP tools, wiring, tokens, config |
 | `backup-restore.html` · `remote-access.html` · `phone-shortcuts.html` | As named |
+| `troubleshooting.html` | Symptom → cause → fix; each entry's `id` is its number (`#23`, `#20a`) and is never renumbered. A new entry takes the next number, a *Quick lookup* row and an outline entry |
 
 Layout rules: the `docs-site` skill. A new heading needs an `id` (text lowercased, punctuation
 dropped, spaces to hyphens), `tabindex="-1"` and an outline entry; a new page goes in every page's

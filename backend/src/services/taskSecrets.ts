@@ -82,7 +82,7 @@ export async function readTaskSecrets(taskId: string): Promise<Record<string, st
  * `updatedAt` is per row rather than per secret, and the field is named
  * `secretsUpdatedAt` on the wire for exactly that reason: a per-name timestamp
  * would be a real timestamp of the wrong event, which is the
- * [#42](../../docs/troubleshooting/README.md) shape this codebase has paid for
+ * [#42](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#42) shape this codebase has paid for
  * more than once.
  */
 export async function listTaskSecretNames(

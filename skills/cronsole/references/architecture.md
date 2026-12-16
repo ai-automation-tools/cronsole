@@ -19,8 +19,8 @@ Control the whole stack with `pwsh scripts/cronsole.ps1 <up|down|restart|status|
 (`down -All` also stops the Docker database). It exists so you stop wondering which part is
 down. `status` asks each service directly (`/api/health`, HTTP `GET /`, `pg_isready`, a RESP
 `PING`) and prints the signal it used; a bare port check is corroboration only, having been
-wrong in both directions ([#23](../../../docs/troubleshooting/README.md#23-network-error-after-a-reboot--the-database-system-is-starting-up)
-/ [#23a](../../../docs/troubleshooting/README.md#23a-and-the-same-probe-reported-four-services-down-while-all-four-were-serving)).
+wrong in both directions ([#23](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#23)
+/ [#23a](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#23a)).
 
 ## Data model
 
@@ -92,7 +92,7 @@ createTask(name, schedule, command, config, options?): Promise<{ success, extern
   a folder in the discovery modal and the rows are the only record you did. GitHub keeps that record
   in its config, and deriving from rows made *adding a repository* unable to adopt anything — empty
   include-set, every workflow filtered out, **Sync reporting success over nothing**
-  ([#75](../../../docs/troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)).
+  ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)).
   When the platform has to expand the declaration first (a watched GitHub **owner**), return the
   resolved set as `SyncOutcome.trackedCategories` instead — it outranks this method.
   It changes inclusion only; it must never clear a `TaskExclusion`.
@@ -105,7 +105,7 @@ createTask(name, schedule, command, config, options?): Promise<{ success, extern
   `partial` is #74's rule off the agent — **a narrowed reader may add and refresh, never retire.**
   `complete` is its mirror — **the connector vouches that a successful read is the whole platform**,
   so an *empty* listing still reconciles (the route otherwise never retires on `[]`). Without it,
-  deleting a source's last task is never noticed ([#95](../../../docs/troubleshooting/README.md#95-every-claude-routine-was-deleted-and-cronsole-still-shows-them-active)).
+  deleting a source's last task is never noticed ([#95](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#95)).
   Never set both.
 
 **`getHealth` has a contract beyond its signature, and every connector broke it the same way.**
@@ -137,8 +137,8 @@ first-hand, absent without evidence, correctly stale when the agent went quiet. 
 writes a status field and whether that is what the label names.
 
 See the invariants table in [`SKILL.md`](../SKILL.md),
-[troubleshooting #40](../../../docs/troubleshooting/README.md#40-the-sidebar-says-windows-is-online-and-synced-just-now-while-every-agent-request-times-out)
-and [#42](../../../docs/troubleshooting/README.md#42-the-dashboard-says-synced-7m-ago-over-a-task-list-from-yesterday).
+[troubleshooting #40](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#40)
+and [#42](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#42).
 
 **Optional** methods (note the `?`) — a connector only declares what it can honestly do:
 
@@ -203,7 +203,7 @@ Claude's only endpoint **fires the scheduled task*, so "check whether this works
 nightly job" are the same request — a probing `getHealth` would burn their daily run cap on every
 poll. It therefore reads back the `PlatformCapability` evidence the run route already writes.
 Where no read-only probe exists, the record of real runs is the only honest health signal there
-is. See [troubleshooting #45](../../../docs/troubleshooting/README.md#45-cronsole-cant-list-pause-or-create-claude-code-routines).
+is. See [troubleshooting #45](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#45).
 
 ## Agent ↔ Server protocol
 
@@ -231,13 +231,13 @@ is. See [troubleshooting #45](../../../docs/troubleshooting/README.md#45-cronsol
   "no result", it produces **a confident lie about a different subsystem**, pointing you at the
   socket while the real cause (a disabled task) is one click away. `task:run` did exactly this
   until 2026-07-15: it emitted only on success, and logged failures to a console nobody reads
-  (the agent is launched hidden). ([#15](../../../docs/troubleshooting/README.md#15-run_task-times-out-instead-of-saying-the-task-is-disabled))
+  (the agent is launched hidden). ([#15](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#15))
   - **The one deliberate silence** is a command that fails signature verification: a forger
     should learn nothing, and the server's timeout is the correct outcome there.
 - **Every signed command carries a per-command `nonce`, inside the message, just before `ts`.**
   `ts` is only second-granular, so without it two identical commands in one second were
   byte-identical — indistinguishable from a replay, and the guard dropped the second silently
-  (fixed 2026-07-15; [#16](../../../docs/troubleshooting/README.md#16-a-second-identical-agent-command-within-one-second-is-dropped)).
+  (fixed 2026-07-15; [#16](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#16)).
   It is **inside** the signature for the same reason `folder` and `trigger` are: an unsigned
   nonce could be rewritten in flight to turn a captured frame into a "fresh" command.
   - **Signed AND sent.** The agent rebuilds the message locally, so it needs the exact nonce.
@@ -248,7 +248,7 @@ is. See [troubleshooting #45](../../../docs/troubleshooting/README.md#45-cronsol
     **required** parameter — that's the enforcement that one always exists.
   - Anything else that signs commands (`agent/test-server/index.js`) must add it too.
   - **Corollary for debugging:** `Agent trigger timeout` has at least three causes — a stale
-    agent with no handler ([#7](../../../docs/troubleshooting/README.md#7-new-agent-command-502-times-out-until-the-agent-is-republished)),
+    agent with no handler ([#7](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#7)),
     a silent failure path (#15), and the replay guard (#16). It is the backend's *default*, not
     a diagnosis. **To see what the agent actually did, run `agent/publish/Cronsole.Agent.exe` in
     the foreground** — it replaces the hidden elevated instance in the backend's registry, so it
@@ -322,7 +322,7 @@ app.use ('/api/tools',     authenticateToken, toolsRoutes)   // cross-task: expo
 | `DELETE` | `/api/tasks/:id` · `/:id/native` | DB row only goes **after** platform confirms. Both archive the definition first (`archiveTaskBeforeDelete`) and **refuse the delete if the archive write fails**; `/native` is the MCP path and 400s every platform but `TASKHUB_NATIVE`. |
 | `POST` | `/api/tasks/import` | A `cronsoleTaskVersion` bundle → a **new** native task. Refuses other platforms by name. |
 | `GET`/`POST` | `/api/tools/task-archives[/:id]` · `/:id/restore` | Read a deleted task's archived definition; rebuild it as a **new** task (history not reattached, archive kept) |
-| `GET` | `/api/tools/platforms` | The capability matrix. Health is derived per request from `connector.getHealth` — **never read back from `PlatformConnection.healthState`**, whose only writer is the poll in `GET /api/tasks/health` ([#66](../../../docs/troubleshooting/README.md#66-two-cronsole-surfaces-disagree-about-the-agent-in-the-same-second)) |
+| `GET` | `/api/tools/platforms` | The capability matrix. Health is derived per request from `connector.getHealth` — **never read back from `PlatformConnection.healthState`**, whose only writer is the poll in `GET /api/tasks/health` ([#66](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#66)) |
 | `POST` | `/api/tasks/:id/save-as-template` | → a real `Template` (`managed: false`). Same `buildTemplateFromTask` as `export?format=template`; the difference is only the side effect. |
 | `GET` | `/api/templates` · `/templates/discover` | Catalog |
 | `POST` | `/api/templates/:id/preview` · `/:id/apply` | See shapes below |

@@ -109,12 +109,12 @@
           <li><a href="backup-restore.html" data-page>Backup and restore</a></li>
           <li><a href="remote-access.html" data-page>Remote access</a></li>
           <li><a href="phone-shortcuts.html" data-page>Phone shortcuts</a></li>
+          <li><a href="troubleshooting.html" data-page>Troubleshooting</a></li>
         </ul>
       </div>
       <div class="nav-group">
         <p class="nav-label" id="nav-g4">Project</p>
         <ul aria-labelledby="nav-g4">
-          <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md" class="ext">Troubleshooting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/DESIGN_NOTES.md" class="ext">Design notes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -603,7 +603,7 @@ newly-set variable needs a <strong>fresh terminal</strong> — a process inherit
 <div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>Prefer &quot;never expires&quot; for a machine you control, and revoke rather than rotate.</strong> An expired
 token makes the MCP server <em>refuse to start</em>, so its tools go <strong>missing</strong> rather than erroring —
 which reads as &quot;the integration is broken&quot; rather than &quot;my credential lapsed&quot;
-(<a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token">troubleshooting #8</a>).
+(<a href="troubleshooting.html#8">troubleshooting #8</a>).
 A never-expiring token removes that failure mode entirely, and is only safe to offer <em>because</em>
 you can revoke it: <strong>Settings → Account → API tokens → Revoke</strong> kills one token immediately,
 without touching any other client.</p>
@@ -732,7 +732,7 @@ agent host — <strong>Tools → Schedule tester</strong>.</p>
 </tr>
 <tr>
 <td align="left"><code>CRONSOLE_TOKEN was passed through unexpanded as the literal &quot;${CRONSOLE_TOKEN}&quot;</code></td>
-<td align="left">Your host resolved <code>${CRONSOLE_TOKEN}</code> against an environment where it isn&#39;t set, so it forwarded the raw text. Export it and start the host from a <strong>fresh terminal</strong>. See <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token">troubleshooting #8</a>.</td>
+<td align="left">Your host resolved <code>${CRONSOLE_TOKEN}</code> against an environment where it isn&#39;t set, so it forwarded the raw text. Export it and start the host from a <strong>fresh terminal</strong>. See <a href="troubleshooting.html#8">troubleshooting #8</a>.</td>
 </tr>
 <tr>
 <td align="left"><strong>The <code>cronsole</code> tools don&#39;t appear at all</strong></td>

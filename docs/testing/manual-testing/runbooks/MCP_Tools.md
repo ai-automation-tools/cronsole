@@ -9,7 +9,7 @@ precise:
 > **`mcp-server`'s own suite stubs the HTTP client.** It drives the real tools through a real MCP
 > client over an in-memory transport — so it proves what the wrapper *does*, and it **cannot**
 > prove that the wrapper and the API still **agree**. Move a route's response shape and the stub
-> stays green while the real tool breaks. That is [#9](../../../troubleshooting/README.md#9-agent-payload-arrives-with-every-field-empty)
+> stays green while the real tool breaks. That is [#9](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#9)
 > one layer up: *both sides green while disagreeing about the wire.*
 
 So the only thing that closes it is calling the tools **through a host, against a running backend**.
@@ -32,7 +32,7 @@ cd mcp-server; npm run build
 references it as `${CRONSOLE_TOKEN}` so the committed config never holds the secret. If it is
 unset, the literal text is forwarded, the API answers `403`, and the server **refuses to start** —
 so the tools go *missing* rather than erroring, which is a much more confusing symptom
-([#8](../../../troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token)).
+([#8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8)).
 On Windows a newly set variable needs a **fresh terminal**: a process inherits its parent's
 environment, so restarting the host inside an old one will not pick it up.
 
@@ -88,7 +88,7 @@ machine.
 > **`convert_schedule` deserves a real attempt to break it.** Give it `0 4 1 1 *` (once a year) and
 > confirm the response says the trigger was **replaced** with an hourly one, in words — not merely
 > a `0.7`. A score alone conflates *approximated* with *replaced*, and those call for opposite
-> actions ([#14](../../../troubleshooting/README.md#14-a-rare-cron-becomes-an-hourly-trigger)).
+> actions ([#14](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#14)).
 
 ## 3. Create — and clean up after yourself
 
@@ -120,7 +120,7 @@ Get-ScheduledTask -TaskPath '\Cronsole\' | Where-Object TaskName -like 'mcp-runb
 **A failing check should come back as a result, not an error.** Point `create_native_check_task` at
 a closed port, `run_task` it, and confirm the host reports *"the check ran and failed"* rather than
 *"I could not run the check"* — a `502` there would make "your disk is full" and "monitoring is
-broken" the same message ([#59](../../../troubleshooting/README.md#59-a-check-that-correctly-finds-a-problem-is-reported-as-could-not-run-the-check)).
+broken" the same message ([#59](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#59)).
 
 ## 4. Modify, import, and remove
 
@@ -146,7 +146,7 @@ Use import_task on this Windows task bundle: {"cronsoleTaskVersion":"1.0","task"
 **Expect:** refused *by name*, pointing at Tools → Restore — not a generic failure. Try a template
 catalog export too; it should point at the Templates tab. A refusal that cannot say which of
 Cronsole's three JSON formats you handed it is the defect
-([#65](../../../troubleshooting/README.md#65-an-exported-task-file-has-nowhere-to-go--and-restore-refuses-it)).
+([#65](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#65)).
 
 ## 5. Claude scheduled tasks — read `session.mode` first
 

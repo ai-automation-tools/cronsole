@@ -63,7 +63,7 @@ Nothing here publishes to either, and neither is checked. Do not add them back a
 > The page comparison is **LF-normalized**, and `registry-site/**` is pinned `text eol=lf`. A CRLF
 > working tree makes the identical commit pass on a Linux runner and fail on a Windows machine, and
 > makes a manual publish copy different bytes than CI does — see
-> [troubleshooting #69](../../troubleshooting/README.md#69-a-published-page-check-reports-both-hosts-stale-and-they-are-not).
+> [troubleshooting #69](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#69).
 
 ## One-time setup: the deploy key
 
@@ -187,6 +187,6 @@ Publish because the gallery is advertising a catalog it does not have.
 
 <p align="center">
   <a href="../README.md">↩ Install docs</a> ·
-  <a href="../../troubleshooting/README.md">Troubleshooting</a> ·
+  <a href="https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html">Troubleshooting</a> ·
   <a href="../../../registry/README.md">registry/ folder notes</a>
 </p>

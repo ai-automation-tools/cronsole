@@ -57,7 +57,7 @@ io.use((socket, next) => {
 // so a stub that forgot it would just look like the agent had stopped
 // responding. It exists because `ts` is second-granular, so two identical
 // commands in one second would otherwise sign identically and the agent's replay
-// guard would drop the second (docs/troubleshooting/README.md #16).
+// guard would drop the second (https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#16).
 const frame = (fields) => fields.map((f) => `${String(f).length}:${f}`).join("");
 
 function emitSigned(socket, event, fields, signed) {

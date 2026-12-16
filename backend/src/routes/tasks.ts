@@ -1500,7 +1500,7 @@ router.delete('/missing', async (req: Request, res: Response) => {
       500,
       'Generated Prisma client is stale: TaskStatus.MISSING is undefined, so this delete would ' +
       'match every task instead of only the missing ones. Run: docker compose exec backend ' +
-      'npx prisma generate && docker restart taskhub-backend-1 (see docs/troubleshooting/README.md #22)'
+      'npx prisma generate && docker restart taskhub-backend-1 (see https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#22)'
     );
   }
 

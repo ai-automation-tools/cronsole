@@ -607,7 +607,7 @@ function scoreGeminiRuns(
   // it through, so it is excluded here too rather than trusted: an unfinished
   // run is not an outcome, and scoring one as a failure is the same mistake in a
   // second place.
-  // ([#83](../troubleshooting/README.md))
+  // ([#83](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#83))
   if (status && !isSuccessStatus(status) && !isPendingStatus(status)) {
     const chosen = status === 'cancelled';
     add(

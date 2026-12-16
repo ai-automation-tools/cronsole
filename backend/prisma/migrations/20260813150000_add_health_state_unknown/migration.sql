@@ -10,7 +10,7 @@
 -- over an agent that answered immediately when finally asked.
 --
 -- See docs/ROADMAP.md › "HealthState has no UNKNOWN, so 'never checked' has to
--- borrow a verdict", and docs/troubleshooting/README.md #48.
+-- borrow a verdict", and https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#48.
 --
 -- Split from the default change that follows it on purpose: PostgreSQL allows
 -- ALTER TYPE ... ADD VALUE inside a transaction, but refuses to *use* the new

@@ -12,9 +12,8 @@
  * resolves every one of them back to a real file and a real heading for exactly
  * that reason; see `frontend/src/data/__tests__/docsLinks.test.ts`.
  *
- * The **user guides** live on the docs site (`registry-site/docs/`, served at
- * `SITE_DOCS`) and are linked through `siteDoc`; everything else (ADRs, the
- * troubleshooting log, TRUST) is a repo doc on GitHub, linked through `docLink`.
+ * The **user guides** and the troubleshooting log live on the docs site (`registry-site/docs/`, served at
+ * `SITE_DOCS`) and are linked through `siteDoc`; everything else (ADRs, TRUST) is a repo doc on GitHub, linked through `docLink`.
  * The test resolves both kinds: a site link against the page's heading ids, a
  * repo link against the Markdown's heading slugs.
  */

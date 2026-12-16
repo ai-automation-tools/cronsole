@@ -15,7 +15,7 @@ This file holds only the developer traps and guards the docs do not.
 > `npx tsc --noEmit` in `frontend/` **always passes** — the root `tsconfig.json` is a solution
 > file (`files: []` + `references`) and a plain `tsc` invocation doesn't follow references, so
 > it compiles an empty program. Only `tsc -b` (what `npm run build` runs, and what CI runs)
-> actually checks the app. [#25](../../../docs/troubleshooting/README.md#25-npx-tsc---noemit-in-frontend-passes-while-cis-build-fails-on-a-type-error)
+> actually checks the app. [#25](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#25)
 
 - **Integration setup:** `tests/integration/globalSetup.ts` creates and migrates `taskhub_test` on
   the server named by `TEST_DATABASE_URL`; `setupEach.ts` gives each test a clean slate.
@@ -40,7 +40,7 @@ This file holds only the developer traps and guards the docs do not.
   an empty frame that *still* breaks whenever a row's height changes.
 
 Three things that look like flake and are not
-([#43](../../../docs/troubleshooting/README.md#43-a-visual-regression-baseline-fails-on-one-pixel-or-on-a-layout-that-moved-by-itself)):
+([#43](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#43)):
 
 1. **`maxDiffPixels` defaults to 0** and GPU antialiasing is not deterministic.
    `playwright.config.ts` sets **40** — far above one-pixel noise, far below a one-character shift.
@@ -75,7 +75,7 @@ accidentally. **Know these before changing the catalog.**
 | **IDOR sweep** (`idor.integration.test.ts`) | A route leaks across tenants — **add every new route here** |
 | **Connect Pack drift** (`connectPack.test.ts`) | `connectPackBundled.ts` doesn't match `connect-pack/` — run `npm run connectpack:build` |
 | **MCP tool surface** (`mcp-server/.../tools.test.ts`) | A tool is added, removed, or renamed. Deliberate: that change obligates both README tool tables + the skill (AGENTS.md §11a), and those surfaces never break loudly on their own. **Update the expected list *and* the docs in the same change** — don't just make it pass. |
-| **Unexpanded `${CRONSOLE_TOKEN}`** (`mcp-server/.../client.test.ts`) | The literal-passthrough guard stops refusing to start — the bug that made every MCP tool 403 like an expired JWT ([#8](../../../docs/troubleshooting/README.md#8-every-mcp-tool-returns-403-invalid-or-expired-token)) |
+| **Unexpanded `${CRONSOLE_TOKEN}`** (`mcp-server/.../client.test.ts`) | The literal-passthrough guard stops refusing to start — the bug that made every MCP tool 403 like an expired JWT ([#8](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#8)) |
 
 ## Where tests live
 
@@ -105,7 +105,7 @@ mcp-server/src/__tests__/       unit (vitest) — tools via a real MCP client
    forever beats one test per template — and it keeps holding as the catalog grows.
 4. **A bug fix ships with a test that failed before the fix.** Write it first so you know it
    catches the bug.
-5. **Every `docs/troubleshooting/` entry is a candidate** — each is a *proven* escape, not a
+5. **Every troubleshooting-page entry is a candidate** — each is a *proven* escape, not a
    hypothetical.
 6. **Never delete a failing test to go green.** Either the test is wrong (fix it) or the code
    is (fix that). Deleting converts a known bug into an unknown one.

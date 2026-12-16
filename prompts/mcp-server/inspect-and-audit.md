@@ -266,7 +266,7 @@ Excel mangles non-ASCII task names.
 |:---|:---|
 | [**⚙️ Manage tasks**](manage-tasks.md) | Acting on what you found here. |
 | [**🌐 REST API prompts**](../rest-api/README.md) | Analytics, CSV export, archives — the read surfaces MCP doesn't wrap. |
-| [**🧯 Troubleshooting**](../../docs/troubleshooting/README.md) | When the answer is "that's a known trap". |
+| [**🧯 Troubleshooting**](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) | When the answer is "that's a known trap". |
 | [**🧪 Testing**](../../docs/testing/README.md) | The runbooks for proving a stack is alive rather than assuming it. |
 
 ---

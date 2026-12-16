@@ -113,7 +113,7 @@ Every one of these has cost someone real time. They are not style preferences.
 - **A sync that says what it looked at.** Return a `SyncOutcome` with `notes` whenever importing
   zero can be *correct* — a repository whose workflows are all push-triggered imports nothing and is
   working perfectly, which is the same empty screen as a broken sync. That ambiguity hid a real
-  defect until the database was read by hand ([#75](../troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)).
+  defect until the database was read by hand ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)).
 
 ---
 
@@ -150,7 +150,7 @@ skip it.
    config — repositories, projects, accounts — rather than by picking folders off a machine,
    implement **`trackedCategories(config)`**. Otherwise a plain Sync filters out everything you just
    read and reports success, forever, with no second gesture to reach for
-   ([#75](../troubleshooting/README.md#75-a-github-repository-is-watched-sync-succeeds-and-no-workflows-ever-arrive)).
+   ([#75](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#75)).
 8. **Can the platform report run outcomes?** Put `reportsRunResult` in every task's metadata —
    **present-and-`false`**, never absent, because `services/taskHealth.ts` reads an absent key as
    *"Cronsole never asked"* rather than *"the platform has nothing to say"*. Then give the platform
@@ -283,7 +283,7 @@ cd ../mcp-server && npm run build && npx vitest run
 run` and `tsc --noEmit` both pass straight through an ESLint error — and the frontend job lints
 *before* it tests, so one violation means the suite and the build never ran either. A red CI with
 every other job green is usually this
-([#80](../troubleshooting/README.md#80-ci-is-red-on-a-commit-whose-tests-and-typecheck-both-passed-locally)).
+([#80](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#80)).
 
 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) has the rest — commit format, branch roles, and what a
 review looks at.

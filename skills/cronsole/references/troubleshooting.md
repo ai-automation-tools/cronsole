@@ -2,7 +2,7 @@
 
 Load when something won't build, boot, connect, or authenticate.
 
-> **[`docs/troubleshooting/README.md`](../../../docs/troubleshooting/README.md) is canonical**
+> **[Troubleshooting page](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) is canonical**
 > — symptom → cause → fix, with full commands. **Check it first.** This file is the triage
 > layer: how to tell these apart fast, and the meta-lessons behind them.
 
@@ -75,7 +75,7 @@ Cuts across several traps. The real agent runs **elevated** (RunLevel Highest):
 
 ## Diagnosing something new
 
-1. **Check `docs/troubleshooting/README.md` first.** Seriously.
+1. **Check `https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` first.** Seriously.
 2. **Isolate the layer.** DB-only path (Cronsole-native) vs. agent-backed path (Windows) is the
    sharpest split available — if native works and Windows hangs, it's the agent.
 3. **Distinguish "route missing" from "handler missing":** a bad id returning your handler's
@@ -87,7 +87,7 @@ Cuts across several traps. The real agent runs **elevated** (RunLevel Highest):
 ## Adding an entry
 
 When you solve a new one that **took real digging or is likely to recur**, add it to
-`docs/troubleshooting/README.md` while it's fresh. Keep it short and greppable:
+`https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html` while it's fresh. Keep it short and greppable:
 
 1. **Symptom** — exact error text / observable behavior (searchable)
 2. **Cause** — the underlying reason **and the tell** that distinguishes it

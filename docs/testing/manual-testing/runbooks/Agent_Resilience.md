@@ -111,7 +111,7 @@ Invoke-RestMethod http://localhost:3000/api/tasks/health -Headers $H | ConvertTo
 ```
 
 **Expect:** `HEALTHY` within ~15s. Full write-up:
-[troubleshooting #5](../../../troubleshooting/README.md#5-windows-offline-after-running-a-transient-test-agent).
+[troubleshooting #5](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#5).
 
 > [!TIP]
 > This is **documented behavior, not a passing test.** If you're testing whether it's been
@@ -133,7 +133,7 @@ pwsh .\scripts\cronsole.ps1 up
 silent no-op. The tell that this is skew and not a missing route: the route **exists** (a bad
 id returns `{"error":"Task not found"}`, not an Express "Cannot GET"), and only the
 **agent-backed** path times out — a DB-only Cronsole-native path works instantly. See
-[troubleshooting #7](../../../troubleshooting/README.md#7-new-agent-command-502-times-out-until-the-agent-is-republished).
+[troubleshooting #7](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#7).
 
 ## 8. Failure notifications fire
 

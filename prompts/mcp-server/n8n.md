@@ -123,7 +123,7 @@ Removing a task from Cronsole changes nothing in n8n. To hide every on-demand wo
 
 | Symptom | What's going on |
 |:---|:---|
-| Every schedule is blank | No instance time zone on the connection. n8n's API does not report it, so Cronsole asks rather than guess. ([#97](../../docs/troubleshooting/README.md#97-one-n8n-workflow-shows-no-schedule-while-the-others-convert-fine)) |
+| Every schedule is blank | No instance time zone on the connection. n8n's API does not report it, so Cronsole asks rather than guess. ([#97](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#97)) |
 | `run_task` says what to set up | No MCP access token on the connection, or the workflow is not marked *Available in MCP*. |
 | No next-run time | n8n does not publish one, and a time computed from the cron would disagree with n8n's scheduler. |
 | A schedule is an hour off after a clock change | The UTC cron uses today's offset and corrects itself on the next refresh. |

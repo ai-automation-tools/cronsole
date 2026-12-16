@@ -134,7 +134,7 @@ cd /tmp/gallery && python -m http.server 8791
 > **Re-copy `index.html` after every edit, and hard-reload — not a route change.** This preview
 > serves a *copy*, and the gallery is a hash-router SPA, so navigating to the same `#/…` URL
 > re-fetches nothing. Together they make a correct fix look like it failed; see
-> [troubleshooting #64](../docs/troubleshooting/README.md#64-a-gallery-change-doesnt-show-up-in-the-local-preview).
+> [troubleshooting #64](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#64).
 
 > Do **not** hand-edit the published copy in the public repo — the next publish overwrites it.
 > The registry JSON (`index.json`, `templates/*.json`) is generated; see `registry/README.md`.

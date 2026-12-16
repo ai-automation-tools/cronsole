@@ -301,7 +301,7 @@ date **unchanged** — "left alone" has to mean untouched, not rewritten identic
 > **Heads-up for cleanup:** the restore ran through the **elevated** agent, so the restored task
 > (and any folder it created) now carry an administrator ACE. An unelevated
 > `Unregister-ScheduledTask` will fail with `Access is denied` — delete it through Cronsole, or
-> from an elevated Task Scheduler. See [#28](../../../troubleshooting/README.md#28-a-restored-task-or-the-folder-it-landed-in-cant-be-deleted-access-is-denied).
+> from an elevated Task Scheduler. See [#28](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#28).
 
 ## 13. Delete, and verify it's really gone
 

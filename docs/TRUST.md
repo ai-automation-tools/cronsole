@@ -51,7 +51,7 @@ bounded by the token doing the enumerating, not by the machine. Unelevated, the 
 one real machine that was **86 of 371 tasks**, invisible, with every layer of the stack reporting
 success. A dashboard that silently cannot see a quarter of your scheduled tasks is worse than no
 dashboard, because you would trust it
-([the incident](troubleshooting/README.md#74-dozens-of-windows-tasks-go-missing-in-one-sync-and-the-agent-is-healthy)).
+([the incident](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#74)).
 
 Cronsole's response to that was not only to take the elevation. It was to make the agent **report
 its own integrity level**, and to forbid retirement of any task from a view that might be narrowed —

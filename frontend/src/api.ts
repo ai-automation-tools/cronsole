@@ -41,7 +41,7 @@ const SAME_ORIGIN = 'same-origin';
  * report success, and `npm run build` is the obvious command — so the wrong one
  * won twice, each time producing a page that loads perfectly on a phone and
  * cannot reach the API, because on that phone `localhost:3000` is the phone
- * ([#63](../../docs/troubleshooting/README.md)). There is no longer a wrong
+ * ([#63](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#63)). There is no longer a wrong
  * command to run: both scripts now produce the same correct bundle.
  *
  * `import.meta.env.DEV` is statically `true` for `vite dev` and `false` for

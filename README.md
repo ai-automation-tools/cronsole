@@ -157,7 +157,7 @@ Full documentation lives in **[`docs/`](docs/README.md)**. The main sections:
 | [**🖥️ User Guides**](https://cronsole.ai-automation-tools.dev/docs/) | Day-to-day guides for using Cronsole once it's running. |
 | [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) | Every source in one table, with a guide for each: connecting it, what Cronsole can do there, and the traps. |
 | [**💬 Prompt Library**](prompts/README.md) | Copy-paste prompts for driving Cronsole in plain English — scheduled scripts, headless coding-agent runs, HTTP jobs, audits. |
-| [**🧯 Troubleshooting**](docs/troubleshooting/README.md) | Symptom → cause → fix for problems we've actually hit. |
+| [**🧯 Troubleshooting**](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html) | Symptom → cause → fix for problems we've actually hit. |
 | [**🧪 Testing**](docs/testing/README.md) | What to test and how to run it — functional, integration, regression, and UAT, plus step-by-step manual runbooks. |
 | [**🗺️ Roadmap**](docs/ROADMAP.md) | What's shipped and what's next, in priority order. |
 

@@ -183,7 +183,7 @@ reads `.templates` and ignores the rest.
 > **Internet Explorer engine that Windows 11 no longer ships** — so it died on a
 > `NullReferenceException`, and under Task Scheduler **hung forever** instead of exiting (its
 > `*/15` default would strand a `powershell.exe` every 15 minutes). See
-> [troubleshooting #12](../../../docs/troubleshooting/README.md#12-a-template-passes-every-test-and-still-hangs-on-the-target).
+> [troubleshooting #12](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#12).
 >
 > Authoring rules that follow from it:
 > - **`Invoke-WebRequest` → always `-UseBasicParsing`.** Prefer `Invoke-RestMethod` for

@@ -1620,8 +1620,9 @@ components over 1,000 lines.
       the Help panel (`docsLinks.test.ts`) and other repos' deep links, and
       `scripts/check-doc-links.mjs` is clean.
 - [ ] **Shorten changelog entries to what the user sees.** Three exceed 4,000 characters.
-- [ ] **Trim `AGENTS.md` §9 to one-line rules that link to `DESIGN_NOTES.md`.** It is 93 KB and
-      loads into every agent session.
+- [x] **Trim `AGENTS.md` §9 to one-line rules that link to `DESIGN_NOTES.md`.** It is 93 KB and
+      loads into every agent session. — done 2026-12-16: the full §9 moved verbatim to
+      `docs/INVARIANTS.md`; `AGENTS.md` keeps one line per area and is 1,139 → ~150 lines.
 - [ ] **A fresh install's Compose project and database are named `cronsole`**, with `taskhub` kept
       by an override for an existing volume.
 - [ ] `small` **Remove what the rename left behind**: `scripts/rename-stage1.mjs`,
@@ -2530,7 +2531,7 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
 > list in this section, re-checked every run, so "it has no API" is a finding with a date rather
 > than a reason to stop looking. First finding while setting it up: **OpenClaw and Hermes both
 > ship a built-in `cron` command** (list, create, pause, run), so their jobs live inside the
-> harness where no current source can see them. Both are still quick-link only in `AGENTS.md` §2,
+> harness where no current source can see them. Both are still quick-link only,
 > and the Scout is told to judge them first. A harness whose jobs are Windows Task Scheduler tasks
 > (such as a DeepSeek harness) is already covered by the Windows source.
 

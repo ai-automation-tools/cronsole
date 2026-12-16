@@ -53,7 +53,7 @@ npm run registry:build      # rebuild registry/ after editing the catalog
 | [**⚙️ Setup & Configuration**](../docs/setup/README.md) | Environment variables, `DATABASE_URL`, running it without Docker. |
 | [**🔌 Sources**](https://cronsole.ai-automation-tools.dev/docs/sources.html) | What each connector does, from the user's side. |
 | [**🛠️ Adding a source**](../docs/contributing/Adding_A_Source.md) | The connector contract and build order. |
-| [**🤖 AGENTS.md**](../AGENTS.md) | §9 is the list of rules this code must keep. |
+| [**🛡️ INVARIANTS.md**](../docs/INVARIANTS.md) | The rules this code must keep (`AGENTS.md` §9 indexes them). |
 
 ---
 

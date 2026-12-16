@@ -17,6 +17,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   link on every docs page. Each entry's `id` is its number, so `#23` and `#20a` are the deep links; the
   repo's Markdown copy is deleted and every link in the app, the diagnostics panel, the
   code comments and the docs points at the page.
+- **`AGENTS.md` slimmed to what an agent cannot infer** (2026-12-16). The full §9 invariants moved verbatim to `docs/INVARIANTS.md` (same area headings; the auth rules from the old tech-stack table joined *Security*), and `AGENTS.md` §9 keeps one line per area. Status, tech stack, repo layout and the generic workflow steps are gone (the roadmap, the manifests and `README.md` hold them); the publishing details moved to `skills/cronsole/references/workflows.md`. Comments and docs that cited `AGENTS.md §9` now cite `docs/INVARIANTS.md`. The garbled MCP gating sentence in §8 is fixed.
 
 - **Template-catalogs diagram re-pinned** (2026-12-12). Weekly check: line ranges moved in `bundled.ts`, `publish-registry.yml` and the gallery's `index.html`; the diagram's citations and pin now match current `main`. No node or card text changed.
 - **The template gallery drops the AI Security Command Center catalog** (2026-12-10). The project was

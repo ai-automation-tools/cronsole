@@ -65,7 +65,8 @@ New to Cronsole? Follow this path in order:
 | [**🔒 PRIVACY.md**](PRIVACY.md) | Which outbound connections exist, when, and to where. A default install initiates none; this is how to check that. |
 | [**🗺️ ROADMAP.md**](ROADMAP.md) | The living plan — what's shipped and what's next (P0 → P3), plus open decisions. |
 | [**🔗 UPSTREAMS.md**](UPSTREAMS.md) | Every external platform, library and host Cronsole depends on, what the code assumes about each, and when that was last checked. |
-| [**🧠 DESIGN_NOTES.md**](DESIGN_NOTES.md) | The reasoning archive — the long-form arguments, failures and wrong turns behind every invariant listed in [`AGENTS.md`](../AGENTS.md) §9. Read it before arguing with a rule, or removing one. |
+| [**🛡️ INVARIANTS.md**](INVARIANTS.md) | Every rule the code must keep, by area, with its edge cases and incident links. `AGENTS.md` §9 is the one-line-per-area index. |
+| [**🧠 DESIGN_NOTES.md**](DESIGN_NOTES.md) | The reasoning archive — the long-form arguments, failures and wrong turns behind every invariant in [`INVARIANTS.md`](INVARIANTS.md). Read it before arguing with a rule, or removing one. |
 
 > [!NOTE]
 > Two folders here are **local-only and not tracked in git**, so they will be absent from a fresh

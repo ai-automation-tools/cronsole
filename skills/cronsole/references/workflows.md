@@ -170,7 +170,7 @@ pwsh .\scripts\cronsole.ps1 up
     `frontend/src/data/help.ts` pointing at **the source's own guide** via `sourceDoc(platform, anchor?)`
     (`docsLinks.test.ts` checks the file and anchor resolve), the `ALL_PLATFORMS` enum and the platform sentences in
     `mcp-server/src/tools.ts`, the `list_tasks` / `list_platforms` rows in **both** MCP tool tables,
-    the platform line in AGENTS.md §2, and CHANGELOG + ROADMAP.
+    the platform list in AGENTS.md's opening line, and CHANGELOG + ROADMAP.
 
 ## Add an API route
 
@@ -268,6 +268,19 @@ It always clones fresh into `%TEMP%` and refuses any target but the org repo. It
 `README.md`** and **`CNAME`** (the public repo owns its front page, and CNAME decides which domain
 a Pages repo answers on — losing it would take the registry URL down). It does not regenerate the registry: run
 `cd backend && npm run registry:build` first if `bundled.ts` changed.
+
+Moved from `AGENTS.md` §11a:
+
+- **One job, one repo.** `publish-registry.yml` publishes the registry and the gallery in one job,
+  because two jobs pushing the same branch race; `registry-drift.yml` and `frontdoor-drift.yml` check
+  the served copy daily. The manual script **refuses any branch that is not up-to-date `main`**.
+- **Both paths replace `templates/` + `packs/` wholesale.** `CNAME` is infrastructure, not content,
+  so publishing **fails** when the target has none.
+- **`check-frontdoor-published.mjs` compares sha256 over the served bytes, LF-normalized**: a CRLF
+  working tree makes the same commit pass on Linux and fail on Windows, and makes a manual publish
+  copy different bytes than CI
+  ([#69](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#69)).
+  `registry-site/**` is pinned `text eol=lf` for the same reason `registry/**` is.
 
 ## Run the tests
 

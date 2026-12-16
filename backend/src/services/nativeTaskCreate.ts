@@ -40,7 +40,7 @@ export interface NativeTaskInput {
   /** Cronsole label. Defaults to `Cronsole` — the platform owns neither name nor category. */
   category?: string;
   /**
-   * 5-field cron, **UTC** — the storage contract (AGENTS.md §9 › Data model).
+   * 5-field cron, **UTC** — the storage contract (docs/INVARIANTS.md › Data model).
    * Optional only for a task that runs after another one: that task is what
    * starts it, so a schedule of its own is a second trigger, not a requirement.
    */

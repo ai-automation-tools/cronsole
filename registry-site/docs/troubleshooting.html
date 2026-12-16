@@ -3800,7 +3800,7 @@ way that says &quot;ignore this and try again&quot;. The same applies to a <code
 happened, and its exit code is the answer.</p>
 <p><strong>The tell</strong> is that Cronsole-native is the only platform that can reach this — it is the only one
 where dispatch and execution are the same act, so <code>success</code> means something different there than it
-does everywhere else in the codebase (see <code>ExecutionLog</code>&#39;s rule in AGENTS.md §9).</p>
+does everywhere else in the codebase (see <code>ExecutionLog</code>&#39;s rule in <a href="https://github.com/ai-automation-tools/cronsole/blob/main/docs/INVARIANTS.md">docs/INVARIANTS.md</a>).</p>
 <p><strong>Fix.</strong> Say which question <code>success</code> is answering. <code>PlatformConnector.runTask</code> gained <strong><code>ran</code></strong>,
 orthogonal to <code>success</code>:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>

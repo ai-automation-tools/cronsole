@@ -188,7 +188,7 @@ weeks later as someone confidently doing the wrong thing.
 - `ALL_PLATFORMS` and the platform sentences in `mcp-server/src/tools.ts`, plus the `list_tasks` and
   `list_platforms` rows in **both** MCP tool tables (`mcp-server/README.md` and
   `https://cronsole.ai-automation-tools.dev/docs/mcp-server.html`).
-- The platform line in `AGENTS.md` §2, and any new invariant in §9.
+- The platform list in `AGENTS.md`'s opening line, and any new invariant in `docs/INVARIANTS.md`.
 - [`docs/CHANGELOG.md`](../CHANGELOG.md) and [`docs/ROADMAP.md`](../ROADMAP.md), dated.
 
 ### The source's guide
@@ -295,7 +295,7 @@ review looks at.
 ---
 
 *See also: [Sources](https://cronsole.ai-automation-tools.dev/docs/sources.html) for what each shipped source
-does, [`AGENTS.md`](../../AGENTS.md) §9 for the full invariant list, and
+does, [`INVARIANTS.md`](../INVARIANTS.md) for the full invariant list, and
 [`DESIGN_NOTES.md`](../DESIGN_NOTES.md) for the argument behind any rule you want to push back on.*
 
 *Last Updated: August 24, 2026*

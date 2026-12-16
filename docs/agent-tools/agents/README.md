@@ -46,16 +46,15 @@ they are listed rather than linked.
 `Explore` and `Plan` are built into Claude Code and need no definition file.
 
 > [!TIP]
-> The full mapping of subagents to skills and MCP servers is maintained in
-> [`AGENTS.md`](../../../AGENTS.md) (§8). Treat that as the source of truth; this page is the
-> quick index.
+> The repo's own skills, subagents and MCP rules are in [`AGENTS.md`](../../../AGENTS.md) (§8).
+> Treat that as the source of truth; this page is the quick index.
 
 ## 🔗 Related
 
 | Resource | Why you'd go there |
 |:---|:---|
 | [**🛠️ Agent Tools home**](../README.md) | MCP servers, CLIs, and subagents overview. |
-| [**🤖 AGENTS.md** (§8)](../../../AGENTS.md) | Skills, subagents, and MCP servers in full. |
+| [**🤖 AGENTS.md** (§8)](../../../AGENTS.md) | The repo's own skills, subagents and MCP rules. |
 
 ---
 

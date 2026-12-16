@@ -4026,7 +4026,7 @@ happened, and its exit code is the answer.
 
 **The tell** is that Cronsole-native is the only platform that can reach this — it is the only one
 where dispatch and execution are the same act, so `success` means something different there than it
-does everywhere else in the codebase (see `ExecutionLog`'s rule in AGENTS.md §9).
+does everywhere else in the codebase (see `ExecutionLog`'s rule in docs/INVARIANTS.md).
 
 **Fix.** Say which question `success` is answering. `PlatformConnector.runTask` gained **`ran`**,
 orthogonal to `success`:

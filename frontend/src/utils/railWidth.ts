@@ -1,7 +1,7 @@
 /**
  * The source rail's width, when expanded on a desktop.
  *
- * **A fact about the device, so it stays in the browser** (AGENTS.md §9: a
+ * **A fact about the device, so it stays in the browser** (docs/INVARIANTS.md: a
  * preference follows the account; only a fact about the device stays local).
  * A width in pixels is an answer to *how big is this screen*: 420px is a
  * comfortable rail on a 4K monitor and most of a laptop's dashboard, so syncing

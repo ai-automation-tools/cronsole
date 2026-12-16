@@ -54,7 +54,7 @@ import { posix } from 'node:path';
 /**
  * Paths deliberately absent from a clone.
  *
- * `docs/archive/` and `docs/local/` are gitignored by design (AGENTS.md §4), so
+ * `docs/archive/` and `docs/local/` are gitignored by design (docs/README.md), so
  * a link to them is correct *and* unresolvable here. Keep this list SHORT — every
  * entry is a hole, and the failure mode it hides is a link nobody can follow.
  */

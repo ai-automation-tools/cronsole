@@ -12,6 +12,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Added
+
+- **Four more Windows templates** (2026-12-17): `mon-unexpected-shutdowns`, `mon-shared-folders-audit`,
+  `mon-largest-files` and `bkp-scheduled-tasks-export`. The catalog is now 156 templates.
+
 - **Backend lockfile moves `semver` to 7.8.6** (2026-12-17). `npm audit --omit=dev` flagged 7.8.1 for a
   range-parsing ReDoS ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)); run
   `npm ci` in `backend/` to pick it up.

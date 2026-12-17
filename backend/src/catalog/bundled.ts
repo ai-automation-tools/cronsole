@@ -2176,6 +2176,76 @@ const extendedPack: RegistryTemplate[] = [
       { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\stopped-auto-services.log', required: true, help: 'Where to append each snapshot. Some automatic services, such as delayed-start or trigger-start ones, are normally stopped, so compare lines over time and treat a new name as the signal.' }
     ],
     compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-unexpected-shutdowns',
+    name: 'Log Unexpected Shutdowns and Crashes',
+    description: 'Once a week, search the System event log for Kernel-Power 41 and EventLog 6008 entries from the last seven days and append them to a log file, so a machine that lost power or blue-screened leaves a record even when nobody was at the keyboard.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'event-log', 'reliability'],
+    icon: 'Activity',
+    trigger: sched('0 7 * * 1'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Get-WinEvent -FilterHashtable @{LogName=\'System\'; Id=41,6008; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName | Format-Table -AutoSize | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\unexpected-shutdowns.log', required: true, help: 'Where to append each weekly result. A week with no unexpected shutdown appends nothing, so an empty stretch in the file is the healthy case; the same event can repeat across runs when it falls inside two seven-day windows.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'bkp-scheduled-tasks-export',
+    name: 'Export Task Scheduler Tasks to XML',
+    description: 'Export every Task Scheduler task outside the built-in Microsoft folders to one XML file each in a backup folder on a schedule, so a rebuilt machine can re-import your own jobs with schtasks or the Task Scheduler import dialog. Existing files with the same task name are overwritten.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'backup',
+    tags: ['backup', 'windows', 'task-scheduler', 'restore'],
+    icon: 'Archive',
+    trigger: sched('30 3 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "New-Item -ItemType Directory -Force -Path \'{{backupFolder}}\' | Out-Null; Get-ScheduledTask | Where-Object { $_.TaskPath -notlike \'\\Microsoft\\*\' } | ForEach-Object { Export-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath | Out-File -Encoding utf8 (Join-Path \'{{backupFolder}}\' ($_.TaskName + \'.xml\')) }"',
+    parameters: [
+      { key: 'backupFolder', label: 'Backup folder', type: 'path', default: 'D:\\backups\\scheduled-tasks', required: true, help: 'The folder to write one XML file per task into; it is created if missing. Tasks in different folders that share a name overwrite each other, and tasks that run under another account may export without their stored password.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-shared-folders-audit',
+    name: 'Log Network Shares Exposed by This PC',
+    description: 'Once a day, list every SMB share this Windows machine is offering, including its path and description, and append it to a log file, so an unexpected new share shows up as a changed list instead of going unnoticed.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'security', 'shares'],
+    icon: 'Activity',
+    trigger: sched('0 6 * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Get-Date -Format s | Out-File -Append \'{{logPath}}\'; Get-SmbShare | Select-Object Name, Path, Description | Format-Table -AutoSize | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\smb-shares.log', required: true, help: 'Where to append each dated snapshot. The built-in administrative shares such as C$ and IPC$ always appear, so compare the named shares across days and treat a new name as the signal.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-largest-files',
+    name: 'Log the Largest Files in a Folder',
+    description: 'Once a week, find the biggest files under a folder tree and append their sizes and paths to a log file, so you can see what is quietly filling a drive before it runs out of space. It only reports and never deletes anything.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'disk', 'storage'],
+    icon: 'HardDrive',
+    trigger: sched('0 5 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "Get-ChildItem -Path \'{{scanFolder}}\' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First {{topCount}} @{n=\'MB\';e={[math]::Round($_.Length/1MB,1)}}, FullName | Format-Table -AutoSize | Out-File -Append \'{{logPath}}\'"',
+    parameters: [
+      { key: 'scanFolder', label: 'Folder to scan', type: 'path', default: 'C:\\Users', required: true, help: 'The folder tree to search. Scanning a whole drive can take many minutes, and folders the agent account cannot read are skipped without error.' },
+      { key: 'topCount', label: 'Files to list', type: 'number', default: '20', required: true, help: 'How many of the largest files to record each run.' },
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\largest-files.log', required: true, help: 'Where to append each weekly list.' }
+    ],
+    compatibleTargets: ['windows']
   }
 ];
 

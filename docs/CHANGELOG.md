@@ -12,6 +12,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+- **Backend lockfile moves `semver` to 7.8.6** (2026-12-17). `npm audit --omit=dev` flagged 7.8.1 for a
+  range-parsing ReDoS ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)); run
+  `npm ci` in `backend/` to pick it up.
+
 - **The troubleshooting guide moves onto the docs site** (2026-12-11). It is now one page,
   <https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html>, with the same entries and a sidebar
   link on every docs page. Each entry's `id` is its number, so `#23` and `#20a` are the deep links; the

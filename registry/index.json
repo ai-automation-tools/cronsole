@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-12-10T22:01:43.334Z",
+  "updatedAt": "2026-12-17T22:02:28.587Z",
   "templates": [
     {
       "id": "tpl_daily_database_backup",
@@ -2220,6 +2220,82 @@
       "sha256": "c03c4809d8669f297731628e1deb4918a3d98474e47a769a32bfbba17afc8e6d"
     },
     {
+      "id": "mon-unexpected-shutdowns",
+      "name": "Log Unexpected Shutdowns and Crashes",
+      "description": "Once a week, search the System event log for Kernel-Power 41 and EventLog 6008 entries from the last seven days and append them to a log file, so a machine that lost power or blue-screened leaves a record even when nobody was at the keyboard.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "event-log",
+        "reliability"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-unexpected-shutdowns.json",
+      "sha256": "75f68bf7381d08b1c6fdd0cc4b0bfcba1d441971cceae7f4dd20c7938f4edcb9"
+    },
+    {
+      "id": "bkp-scheduled-tasks-export",
+      "name": "Export Task Scheduler Tasks to XML",
+      "description": "Export every Task Scheduler task outside the built-in Microsoft folders to one XML file each in a backup folder on a schedule, so a rebuilt machine can re-import your own jobs with schtasks or the Task Scheduler import dialog. Existing files with the same task name are overwritten.",
+      "category": "backup",
+      "tags": [
+        "backup",
+        "windows",
+        "task-scheduler",
+        "restore"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/bkp-scheduled-tasks-export.json",
+      "sha256": "944a23844d0be29565d5ac66cdd9c5b7a8e42d0e8d60e5da4343a4f5db6f027b"
+    },
+    {
+      "id": "mon-shared-folders-audit",
+      "name": "Log Network Shares Exposed by This PC",
+      "description": "Once a day, list every SMB share this Windows machine is offering, including its path and description, and append it to a log file, so an unexpected new share shows up as a changed list instead of going unnoticed.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "security",
+        "shares"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-shared-folders-audit.json",
+      "sha256": "c6f6203b191b02fe0c0b69a7ee9f30cbc5c96bc4203d90ca683b15ed07877a9e"
+    },
+    {
+      "id": "mon-largest-files",
+      "name": "Log the Largest Files in a Folder",
+      "description": "Once a week, find the biggest files under a folder tree and append their sizes and paths to a log file, so you can see what is quietly filling a drive before it runs out of space. It only reports and never deletes anything.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "disk",
+        "storage"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-largest-files.json",
+      "sha256": "41a58a3aa702bd93ea320c5a02ca1671e5b4588161b0a005a20eeca32f170bfa"
+    },
+    {
       "id": "native-run-program",
       "name": "Run a Program (Cronsole)",
       "description": "Run any executable with arguments on the machine hosting Cronsole — no agent, no Task Scheduler entry. Cronsole schedules and runs it itself.",
@@ -3041,6 +3117,7 @@
         "bkp-mongodump",
         "bkp-redis-bgsave",
         "bkp-wsl-export",
+        "bkp-scheduled-tasks-export",
         "bkp-driver-export",
         "cln-pip-cache-purge",
         "bkp-system-restore-point",
@@ -3053,7 +3130,7 @@
         "sys-postgres-vacuum"
       ],
       "path": "packs/backup-cleanup.json",
-      "sha256": "90b70687bf45421d89b0dad0065dada6c09c2610484c408e6dad6291c2fb4843"
+      "sha256": "225f6b02cfec9fe2ea3473e557b0b1e4678f1a9d55c09144da2714f4ecf35ada"
     },
     {
       "id": "monitoring",
@@ -3084,6 +3161,9 @@
         "mon-failed-logons",
         "mon-public-ip-log",
         "mon-stopped-auto-services",
+        "mon-unexpected-shutdowns",
+        "mon-shared-folders-audit",
+        "mon-largest-files",
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
         "native-script-domain-expiry",
@@ -3092,7 +3172,7 @@
         "tpl_starter_webhook_macos"
       ],
       "path": "packs/monitoring.json",
-      "sha256": "5e09efb761a08630d39e317e95ed84c47e98abfc3e9f783b58f165aad5a73d08"
+      "sha256": "376f553ec0492a69576577422ab34aed689503c4cc63e25902b60ac5bb3d5ad8"
     },
     {
       "id": "cronsole-native",

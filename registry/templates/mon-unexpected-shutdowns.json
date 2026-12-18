@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mon-unexpected-shutdowns",
+  "name": "Log Unexpected Shutdowns and Crashes",
+  "description": "Once a week, search the System event log for Kernel-Power 41 and EventLog 6008 entries from the last seven days and append them to a log file, so a machine that lost power or blue-screened leaves a record even when nobody was at the keyboard.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "monitoring",
+  "tags": [
+    "monitoring",
+    "windows",
+    "event-log",
+    "reliability"
+  ],
+  "icon": "Activity",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 7 * * 1"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName | Format-Table -AutoSize | Out-File -Append '{{logPath}}'\"",
+  "parameters": [
+    {
+      "key": "logPath",
+      "label": "Log file path",
+      "type": "path",
+      "default": "C:\\logs\\unexpected-shutdowns.log",
+      "required": true,
+      "help": "Where to append each weekly result. A week with no unexpected shutdown appends nothing, so an empty stretch in the file is the healthy case; the same event can repeat across runs when it falls inside two seven-day windows."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

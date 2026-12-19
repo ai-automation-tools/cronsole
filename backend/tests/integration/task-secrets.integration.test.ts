@@ -363,4 +363,25 @@ describe('task secrets', () => {
     expect(res.body.unreadable).toBe(true);
     expect(res.body.stored).toEqual([]);
   });
+
+  it('keeps every secret when many are set at once (audit S19)', async () => {
+    const task = await createNativeTask(owner.user.id, { name: 'Parallel writes' });
+    const names = Array.from({ length: 8 }, (_, i) => `TOKEN_${i}`);
+
+    await Promise.all(
+      names.map((name) =>
+        request(app)
+          .put(`/api/tasks/${task.id}/secrets/${name}`)
+          .set('Authorization', owner.auth)
+          .send({ value: `v-${name}` })
+          .expect(200)
+      )
+    );
+
+    const listed = await request(app)
+      .get(`/api/tasks/${task.id}/secrets`)
+      .set('Authorization', owner.auth)
+      .expect(200);
+    expect(listed.body.stored).toEqual([...names].sort());
+  });
 });

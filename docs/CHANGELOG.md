@@ -45,6 +45,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 - Docs sweep: `docs/install/README.md` and `docs/testing/manual-testing/README.md` link their sub-folder indexes (`guides/`, `runbooks/`), which no page linked before.
 
+### Fixed
+
+- **Setting or deleting a task secret is one transaction** (2026-12-18, audit S19). Two parallel writes to the
+  same task each read the old set and the second overwrote the first, silently losing a secret. The
+  read-modify-write now runs under a per-task Postgres advisory lock. No API change.
+
 ### Added
 
 - **Four Windows templates** (2026-12-10): `sys-sfc-verify-only`, `sys-ssd-retrim` (System & Utilities pack), `cln-windows-temp-purge` (Backup & Cleanup pack) and `mon-stopped-auto-services` (Monitoring pack), all extended tier.

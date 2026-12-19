@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { prisma } from '../db.js';
 import { encryptConfig, decryptConfig } from '../auth/encryption.js';
 import {
@@ -58,8 +59,11 @@ export class TaskSecretDecryptError extends Error {
  * nothing may put the result anywhere that outlives the call. No route returns
  * it; `listTaskSecretNames` is what a reader gets.
  */
-export async function readTaskSecrets(taskId: string): Promise<Record<string, string>> {
-  const row = await prisma.taskSecret.findUnique({ where: { taskId } });
+export async function readTaskSecrets(
+  taskId: string,
+  db: Db = prisma
+): Promise<Record<string, string>> {
+  const row = await db.taskSecret.findUnique({ where: { taskId } });
   if (!row) return {};
   let parsed: unknown;
   try {
@@ -101,14 +105,35 @@ export async function listTaskSecretNames(
   }
 }
 
+type Db = Prisma.TransactionClient;
+
+/**
+ * Run a read-modify-write of one task's secret set under a per-task lock.
+ *
+ * The set is one encrypted blob, so two parallel writes each read the old set and
+ * the second overwrites the first (audit S19). A transaction-scoped advisory lock
+ * works where `FOR UPDATE` cannot: the row may not exist yet. It is released at
+ * commit or rollback.
+ */
+async function withTaskSecretLock<T>(taskId: string, fn: (tx: Db) => Promise<T>): Promise<T> {
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'task-secret:' + taskId}))`;
+    return fn(tx);
+  });
+}
+
 /** Write the whole set, or delete the row when the set is empty. */
-async function writeTaskSecrets(taskId: string, secrets: Record<string, string>): Promise<void> {
+async function writeTaskSecrets(
+  taskId: string,
+  secrets: Record<string, string>,
+  db: Db = prisma
+): Promise<void> {
   if (!Object.keys(secrets).length) {
-    await prisma.taskSecret.deleteMany({ where: { taskId } });
+    await db.taskSecret.deleteMany({ where: { taskId } });
     return;
   }
   const data = encryptConfig(secrets);
-  await prisma.taskSecret.upsert({
+  await db.taskSecret.upsert({
     where: { taskId },
     create: { taskId, data },
     update: { data }
@@ -125,25 +150,29 @@ async function writeTaskSecrets(taskId: string, secrets: Record<string, string>)
  */
 export async function setTaskSecret(taskId: string, name: string, value: string): Promise<string[]> {
   validateSecret(name, value);
-  const current = await readTaskSecrets(taskId);
-  if (!Object.prototype.hasOwnProperty.call(current, name) &&
-      Object.keys(current).length >= MAX_SECRETS_PER_TASK) {
-    throw new TaskSecretError(
-      `A task may hold at most ${MAX_SECRETS_PER_TASK} secrets, and this one already has that many.`
-    );
-  }
-  const next = { ...current, [name]: value };
-  await writeTaskSecrets(taskId, next);
-  return Object.keys(next).sort();
+  return withTaskSecretLock(taskId, async (tx) => {
+    const current = await readTaskSecrets(taskId, tx);
+    if (!Object.prototype.hasOwnProperty.call(current, name) &&
+        Object.keys(current).length >= MAX_SECRETS_PER_TASK) {
+      throw new TaskSecretError(
+        `A task may hold at most ${MAX_SECRETS_PER_TASK} secrets, and this one already has that many.`
+      );
+    }
+    const next = { ...current, [name]: value };
+    await writeTaskSecrets(taskId, next, tx);
+    return Object.keys(next).sort();
+  });
 }
 
 /** Remove one secret. Returns whether there was one to remove. */
 export async function deleteTaskSecret(taskId: string, name: string): Promise<boolean> {
-  const current = await readTaskSecrets(taskId);
-  if (!Object.prototype.hasOwnProperty.call(current, name)) return false;
-  delete current[name];
-  await writeTaskSecrets(taskId, current);
-  return true;
+  return withTaskSecretLock(taskId, async (tx) => {
+    const current = await readTaskSecrets(taskId, tx);
+    if (!Object.prototype.hasOwnProperty.call(current, name)) return false;
+    delete current[name];
+    await writeTaskSecrets(taskId, current, tx);
+    return true;
+  });
 }
 
 /**

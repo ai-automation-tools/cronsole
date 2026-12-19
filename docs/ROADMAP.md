@@ -1559,7 +1559,9 @@ components over 1,000 lines.
 - [x] `small` **Boot does not wait on the registry fetch** [S15]. Add a timeout and stop awaiting it
       before `listen`. — done 2026-12-08: `startCatalogRefresh(bootWaitMs = 5000)` races the first sync against a 5 s wait, and
       `RegistryCatalogSource` gives every fetch a 10 s `AbortSignal.timeout`, so a silent registry host falls back to the bundled snapshot.
-- [ ] `small` **Setting a task secret is one transaction** [S19]. Two parallel writes lose one.
+- [x] `small` **Setting a task secret is one transaction** [S19]. Two parallel writes lose one. — done 2026-12-18:
+      `setTaskSecret` and `deleteTaskSecret` run read-modify-write inside `prisma.$transaction` under
+      `pg_advisory_xact_lock` (`services/taskSecrets.ts`); an integration test fires eight parallel PUTs.
 - [ ] `small` **Login: a second limiter keyed on email, and rehash old hashes at sign-in** [S13, S14].
 - [ ] **A read-only API token** [B1]. `CRONSOLE_MCP_READONLY` hides tools; the token itself can
       still do everything.

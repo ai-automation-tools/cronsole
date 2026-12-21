@@ -407,7 +407,9 @@
       .nav-search { order: 10; flex-basis: 100%; margin: 0; }
       /* 16px stops iOS zooming into the field on focus (site checks: usable on a phone). */
       .nav-search input { font-size: 16px; }
-      .nav-links.open { top: auto; }
+      /* The wrapped nav is taller than 56px: drop the menu just below it. `top: auto` left it
+         centred on the nav, so its first links sat above the screen (site checks: phone menu). */
+      .nav-links.open { top: 100%; }
     }
 
     .search-box { position: relative; margin-bottom: 16px; }

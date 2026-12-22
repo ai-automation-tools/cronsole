@@ -47,6 +47,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Fixed
 
+- **The homepage's phone menu opens below the nav** (2026-12-21). Under 620px the open menu was
+  centred on the wrapped nav, so Home and Docs sat above the top of the screen and could not be
+  tapped (site checks: phone menu opens and navigates). It now drops from the nav's bottom edge.
+
 - **Setting or deleting a task secret is one transaction** (2026-12-18, audit S19). Two parallel writes to the
   same task each read the old set and the second overwrote the first, silently losing a secret. The
   read-modify-write now runs under a per-task Postgres advisory lock. No API change.

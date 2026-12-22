@@ -2917,65 +2917,139 @@ Shipped P2 work is in [Part II](#completed--p2-product-value).
       generation. Source:
       <https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/reference/http-apis/automations/>.
 
+- [ ] 🔒 Needs owner — **Claude scheduled deployments (Managed Agents) — hosted controller** *(found by
+      the Source Scout 2026-12-22)*. **What:** a deployment starts a Claude agent session on a cron,
+      in the Claude API (beta header `managed-agents-2026-04-01`). Separate from the Claude Code
+      scheduled tasks Cronsole already reads. **Why it is a door:** `GET`/`POST /v1/deployments`,
+      `GET`/`POST /v1/deployments/{id}`, `POST …/run`, `…/pause`, `…/unpause`, `…/archive`, and run
+      history at `GET /v1/deployment_runs?deployment_id=…` (`session_id` or `error`, with a
+      `has_error` filter). The schedule is **cron plus an IANA `timezone`** (literal wall clock across
+      DST), Gemini's shape, so `shiftCronToUtc` applies. Auth is `x-api-key`. **Rank:** claude.ai is #3
+      on [Similarweb, November 2026](https://www.similarweb.com/top-websites/ai-chatbots-and-tools/), and 13.2% of generative AI web traffic
+      ([as reported](https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/)).
+      **Size:** about Gemini-sized. **Open questions:** (1) a run with a `session_id` only proves a
+      session was created, so is health scored from the session's outcome or left `unknown`? (2) no
+      read-only key was seen on the pages read; (3) it is beta. **Done when:** a deployment made
+      through the API appears with its cron and zone, status and last run, `run` / `pause` / `unpause`
+      round-trip, `access` is declared, and its page on the docs site
+      (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**,
+      **🧰 Capabilities at a glance**, **🚫 When to use something else**). *Best-for first draft:* the page's own weekly
+      compliance scan (`0 20 * * 5`, `America/New_York`). Sources:
+      <https://platform.claude.com/docs/en/managed-agents/scheduled-deployments>,
+      <https://platform.claude.com/docs/en/api/beta/deployments>.
+
+- [ ] 🔒 Needs owner — **Perplexity Monitors — hosted controller** *(found by the Source Scout
+      2026-12-22)*. **What:** the Monitor API runs a web search, a page-change check or an Agent API
+      task on a schedule. It is the developer API, **not** the consumer Computer Automations, which
+      stay on 👀 Watching. **Why it is a door:** `GET /v1/monitors`, get, create, `PATCH`, delete,
+      pause, resume, run now, and `GET /v1/monitors/{id}/runs` with `status`
+      `queued`|`running`|`succeeded`|`failed`|`skipped` and `trigger` `schedule`|`manual`, so it
+      **reports outcomes**. Schedule is either **5-field cron plus zone** (UTC by default) or an
+      `interval` of `1m`–`31d`; an interval with no exact cron is `null` **with its reason**. Auth is
+      a Bearer API key. **Rank:** perplexity.ai is #9 on [Similarweb, November 2026](https://www.similarweb.com/top-websites/ai-chatbots-and-tools/). **Size:** about Gemini-sized. **Open
+      questions:** (1) no read-only key was seen; (2) is run-now the real scheduled invocation for
+      saved state (a manual run may consume the findings the next scheduled run would report)?
+      **Done when:** a monitor appears with its schedule, status and last outcome, pause / resume /
+      run round-trip, `access` is declared, and its page on the docs site
+      (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**,
+      **🧰 Capabilities at a glance**, **🚫 When to use something else**). *Best-for first draft:* a daily "latest stable
+      Go release" agent monitor (`1d`), a weekly AI-news search (`1w`), a weekday `0 9 * * 1-5` page
+      check. Sources: <https://docs.perplexity.ai/docs/monitors/overview>,
+      <https://docs.perplexity.ai/api-reference/monitors-list-get>.
+
+- [ ] 🔒 Needs owner — **GitHub Copilot automations — hosted controller** *(found by the Source Scout
+      2026-12-22)*. **What:** Copilot cloud agent runs saved prompts hourly, daily or weekly.
+      **Why it is a door:** a public-preview REST API lists them (`GET /agents/automations`,
+      `GET /agents/repos/{owner}/{repo}/automations`), with get, create, `PATCH`, delete, run
+      (`POST …/{id}/tasks`, `event: manual`) and `GET …/{id}/tasks` whose `state` includes
+      `completed`, `failed` and `timed_out`. A fine-grained token with **"Agent tasks" read** is enough
+      to observe. `schedules` are UTC (`cadence`, `hour_utc`, `day_of_week`, `minute_utc`), so daily
+      and weekly convert exactly; **hourly has no documented minute** and is `null` with that reason.
+      **Limits:** private or internal repositories only; paid Copilot plans. **Rank:** not on the
+      chatbot traffic list (it lives inside GitHub); no usage figure read this run. **Size:** about
+      GitHub Actions-sized, and it can reuse that source's tracked repositories. **Open questions:**
+      (1) part of the GitHub source or its own? (2) its run is `manual`, not the interval trigger, so
+      is *Run now* honest or refused as GitHub Actions' is? **Done when:** an automation appears with
+      its cron (or refusal reason), enabled state and last task state, `access` is declared, and
+      its page on the docs site
+      (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**,
+      **🧰 Capabilities at a glance**, **🚫 When to use something else**). *Best-for first draft:* a daily issue-triage prompt, a weekly dependency review.
+      Sources: <https://docs.github.com/en/rest/agent-automations/agent-automations>,
+      <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations>.
+
+- [ ] 🔒 Needs owner — **Hermes cron — controller over its loopback API** *(promoted from 👀 Watching
+      by the Source Scout 2026-12-22)*. **What:** Hermes keeps scheduled jobs inside the harness.
+      **Why it is a door:** its API server documents `GET`/`POST /api/jobs`, `GET`/`PATCH`/`DELETE
+      /api/jobs/{id}` (the get returns last-run state), and `POST …/pause`, `…/resume`, `…/run`, on
+      `127.0.0.1:8642` with a Bearer `API_SERVER_KEY`. Off until `API_SERVER_ENABLED=true`. Schedules
+      are 5-field cron, `every 2h` intervals or one-shots, with a per-job IANA `timezone` (else the
+      agent's). **Rank:** a local tool, outside any traffic ranking. **Size:** n8n-sized; a
+      machine-local reader, the Windows-agent pattern (shares that question with OpenClaw above).
+      **Open questions:** (1) the one key also drives chat and tools, and no read-only key is
+      documented; (2) is the agent's default zone readable over the API? If not, the user declares
+      it, as for n8n. **Done when:** a Hermes job appears with its schedule, status and last run,
+      pause / resume / run round-trip, `access` is declared, and its page on the docs site
+      (`registry-site/docs/<source>.html`, listed in `sources.html`) is written (**🎯 Best for**,
+      **🧰 Capabilities at a glance**, **🚫 When to use something else**). *Best-for first draft:* the
+      docs' own `every 2h` "Check server status" and a `0 9 * * 1-5` market-open brief. Sources:
+      <https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server>,
+      <https://hermes-agent.nousresearch.com/docs/user-guide/features/cron>.
+
 <a id="-watching--ai-tools-that-schedule-work-but-have-no-door-yet"></a>
 
 #### 👀 Watching — AI tools that schedule work but have no door yet
 
-- **Hermes** (local harness, no ranking; official docs) — schedules: `every 2h`, `weekdays at 9am`,
-  5-field cron, ISO one-shots, run by the gateway daemon from `~/.hermes/cron/jobs.json`. Missing: a
-  documented machine-readable output (`--json`) on `hermes cron list` / `runs` / `status` — the
-  page documents none, and the docs advise against reading the jobs file directly. Has `list`,
-  `pause`, `resume`, `run`, `runs`, `status`. **2026-11-10: a timezone is now documented** (a
-  profile `timezone:` default, or `--timezone <IANA>` per job), which answers the old zone
-  question. A third-party guide lists an API-server `GET /api/jobs` (list, pause, resume, run) but
-  the official page read does not, so it is unconfirmed. 2026-11-24: still no `--json` on `list` /
-  `runs` / `status` on either the cron guide or the cron-internals page; the only HTTP endpoints
-  named are writes (`POST /api/cron/jobs`, `POST /api/jobs`, `…/cancel`). 2026-12-08: still no
-  `--json` on the cron guide. Checked 2026-12-08,
-  <https://hermes-agent.nousresearch.com/docs/user-guide/features/cron>,
-  <https://hermes-agent.nousresearch.com/docs/developer-guide/cron-internals>.
-- **Grok Automations** (xAI; not in the top four of StatCounter's October 2026 pageview share, no
-  global figure found this run) — schedules: recurring Tasks /
-  Automations in the Grok app, per press coverage. Missing: any documented list API; the
-  `docs.x.ai` index (Inference, Collections, Management APIs) names none, and the Grok Bot
-  "skills, routines and automations" page was not opened. Checked 2026-11-24,
-  <https://docs.x.ai/llms.txt>, <https://docs.x.ai/grok-bot/skills-routines-and-automations.md>.
+- **Grok Automations / Grok Bot routines** (xAI; 1.8% of generative AI web traffic, November 2026)
+  — schedules: routines on a schedule or an app event, created by asking a Bot; pause, resume, test.
+  Missing: any documented list API; the routines page names none. Checked 2026-12-22,
+  <https://docs.x.ai/grok-bot/skills-routines-and-automations.md>.
 - **Kimi** (rank not in the top four of Business Today's June 2026 visit ranking; no global figure
   found) — schedules: daily, weekly, monthly or one-time prompts, cloud or in the Kimi Work desktop
-  app. Missing: any API or CLI; the help page mentions neither. Checked 2026-11-10 (unchanged),
+  app. Missing: any API or CLI; the help page mentions neither. Checked 2026-12-22 (unchanged),
   <https://www.kimi.com/en/help/features/scheduled-tasks>.
-- **Perplexity** (no global rank found this run) — schedules: recurring background Scheduled Tasks on
-  the Automations dashboard (replaced Perplexity Tasks). Missing: any API. Checked 2026-10-13,
+- **Perplexity Computer Automations** (perplexity.ai #9, Similarweb November 2026) — schedules:
+  recurring background work on a schedule or an app event, on the Automations dashboard. Missing: a
+  documented API for these (the developer Monitor API is queued above and is a different thing).
+  Checked 2026-12-22,
   <https://www.perplexity.ai/help-center/en/articles/11521526-perplexity-tasks>.
 - **Manus** (no rank found this run) — schedules: recurring or one-off tasks in natural language,
-  plus event triggers, under Automations. Missing: any API or CLI. Checked 2026-10-13,
+  plus event triggers, under Automations. Missing: any API or CLI. Checked 2026-12-22 (the
+  [API docs index](https://open.manus.ai/docs/llms.txt) lists no schedules endpoint),
   <https://manus.im/docs/automations>.
 - **Cursor Automations** (no rank found this run) — schedules: preset or cron-expression triggers,
   plus Slack / PR / webhook triggers. Missing: a documented list API (the docs page read names
   none). 2026-10-27: the page names an "API or Terraform provider" that creates automations but
   documents no list or read call; webhook triggers only start runs. Still true 2026-11-10 (a forum
-  request says scheduled agents are not addressable from API/MCP). Checked 2026-11-10,
+  request says scheduled agents are not addressable from API/MCP). Checked 2026-12-22 (the page
+  now redirects to *Grok Build Automations* on docs.grok.com; cron triggers, still no list API),
   <https://cursor.com/docs/cloud-agent/automations>.
 - **Codex scheduled tasks** (inside ChatGPT, rank 1 by traffic) — schedules: UI controls or an RFC
   5545 `RRULE`; event triggers from Gmail, Slack and GitHub. Missing: any list API or CLI — the docs
-  say the CLI and IDE extension have no management interface. Checked 2026-11-10 (unchanged).
+  say the CLI and IDE extension have no management interface. Checked 2026-12-22.
   Note OpenAI's separate Agents API *does* list automations (see the queued item above) but
   covers only automations made through that API, not these. <https://learn.chatgpt.com/docs/automations?surface=app>.
 - **Jules** (Google; no rank found) — schedules: recurring Scheduled Tasks managed from a Scheduled
   tab in the dashboard. Missing: a schedules resource — the v1alpha reference lists only sources,
   sessions and activities. Moved here from the quick-links-only line under Open decisions so it is dated and
-  re-checked. Checked 2026-11-10, <https://jules.google/docs/scheduled-tasks/>,
+  re-checked. Checked 2026-12-22, <https://jules.google/docs/scheduled-tasks/>,
   <https://jules.google/docs/api/reference/>.
 - **Microsoft Copilot Cowork** (no rank found this run) — schedules: natural-language scheduled
   prompts and event-driven tasks in a Scheduled view (edit, pause, resume, delete); preview. Missing:
-  any list API found. Checked 2026-11-10,
+  any list API found. Checked 2026-12-22,
   <https://support.microsoft.com/microsoft-365-copilot/cowork-manage-tasks-schedule-prompts>.
 - **DeepSeek** — no first-party scheduled-task feature found for its chat app (only third-party
   extensions). Not watched as a source; a DeepSeek harness whose jobs are Task Scheduler tasks is
-  already covered by Windows. Checked 2026-10-13.
-- **Muse** (<https://muse.ai/>) — not assessed: the site redirected to a sign-in/redirect chain
-  that could not be read (still a 307 to a sign-in page on 2026-10-27; likely not a scheduler).
-  Re-check next run.
+  already covered by Windows. chat.deepseek.com is #4
+  (Similarweb, November 2026). Checked 2026-12-22.
+- **Muse** (Meta; muse.ai #10, Similarweb November 2026) — schedules: reminders and recurring tasks
+  such as daily check-ins or weekly summaries, listed under *Upcoming*. Missing: any documented API.
+  Checked 2026-12-22, <https://muse.ai/>,
+  <https://www.meta.com/help/superintelligence/1484325780075655/>.
+- **Mistral Vibe** (formerly Le Chat; no rank found) — schedules: once, daily, weekly and other
+  recurring prompts on a *Scheduled* page (public preview). Missing: an API for these prompts.
+  Mistral's separate *Workflows* schedules do have one (`GET /v1/workflows/schedules`), for code
+  workflows rather than these prompts. Checked 2026-12-22,
+  <https://docs.mistral.ai/llms/vibe/work/web/scheduled-tasks/llms.txt>.
 
 ---
 

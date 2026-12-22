@@ -10,7 +10,12 @@
     { "id": "perplexity", "name": "Perplexity Scheduled Tasks", "url": "https://www.perplexity.ai/computer/automations", "iconType": "custom" },
     { "id": "kimi", "name": "Kimi Scheduled Tasks", "url": "https://www.kimi.com/", "iconType": "custom" },
     { "id": "manus", "name": "Manus Automations", "url": "https://manus.im/app", "iconType": "custom" },
-    { "id": "cursor", "name": "Cursor Automations", "url": "https://cursor.com/automations", "iconType": "custom" }
+    { "id": "cursor", "name": "Cursor Automations", "url": "https://cursor.com/automations", "iconType": "custom" },
+    { "id": "muse", "name": "Muse Tasks", "url": "https://muse.ai/", "iconType": "custom" },
+    { "id": "grok", "name": "Grok Automations", "url": "https://grok.com/automations", "iconType": "custom" },
+    { "id": "jules", "name": "Jules Scheduled Tasks", "url": "https://jules.google.com/", "iconType": "custom" },
+    { "id": "mistral", "name": "Mistral Vibe Scheduled", "url": "https://chat.mistral.ai/", "iconType": "custom" },
+    { "id": "copilot-cowork", "name": "Copilot Cowork", "url": "https://m365.cloud.microsoft/", "iconType": "custom" }
   ],
   "noWebConsole": {
     "WINDOWS_TASK_SCHEDULER": "Task Scheduler is a desktop app on the machine, not a web page.",

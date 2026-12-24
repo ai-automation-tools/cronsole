@@ -136,6 +136,7 @@ export const bundledPacks: BundledPack[] = [
       'bkp-wsl-export',
       'bkp-scheduled-tasks-export',
       'bkp-driver-export',
+      'bkp-zip-integrity-test',
       'cln-pip-cache-purge',
       'bkp-system-restore-point',
       'cln-old-files',
@@ -180,6 +181,7 @@ export const bundledPacks: BundledPack[] = [
       'mon-unexpected-shutdowns',
       'mon-shared-folders-audit',
       'mon-largest-files',
+      'mon-device-errors',
       'native-check-healthchecks-badge',
       'native-script-content-freshness',
       'native-script-domain-expiry',
@@ -226,7 +228,8 @@ export const bundledPacks: BundledPack[] = [
       'native-script-log-rotate',
       'native-check-healthchecks-badge',
       'native-script-content-freshness',
-      'native-script-domain-expiry'
+      'native-script-domain-expiry',
+      'native-script-empty-folder-sweep'
     ]
   },
   {
@@ -314,7 +317,8 @@ export const bundledPacks: BundledPack[] = [
       'sys-dism-health-check',
       'sys-winget-upgrade-report',
       'sys-sfc-verify-only',
-      'sys-ssd-retrim'
+      'sys-ssd-retrim',
+      'data-download-file'
     ]
   }
 ];

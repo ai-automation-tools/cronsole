@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bkp-zip-integrity-test",
+  "name": "Test the Newest Backup Zip",
+  "description": "Once a week, open the newest .zip file in a backup folder, read every entry and verify its checksum, so a corrupt or truncated archive fails the run while you can still make another. Nothing is extracted to disk.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "backup",
+  "tags": [
+    "backup",
+    "windows",
+    "zip",
+    "integrity",
+    "restore"
+  ],
+  "icon": "Archive",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 7 * * 0"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"$ErrorActionPreference = 'Stop'; $z = Get-ChildItem -Path '{{backupFolder}}' -Filter *.zip -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $z) { Write-Error 'No zip file found in the backup folder' }; $ErrorActionPreference = 'Continue'; & $env:SystemRoot\\System32\\tar.exe -cf NUL ('@' + $z.FullName); $ErrorActionPreference = 'Stop'; if ($LASTEXITCODE -ne 0) { Write-Error ('Archive failed verification: ' + $z.Name) }; Write-Output ('Verified ' + $z.FullName)\"",
+  "parameters": [
+    {
+      "key": "backupFolder",
+      "label": "Backup folder",
+      "type": "path",
+      "default": "D:\\backups",
+      "required": true,
+      "help": "The folder holding your .zip backups. Only the most recently written one is tested, subfolders are not searched, and password-protected archives fail the check. Requires the tar.exe built into Windows 10 and later."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

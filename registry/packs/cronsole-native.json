@@ -1001,6 +1001,43 @@
       "compatibleTargets": [
         "cronsole-native"
       ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "native-script-empty-folder-sweep",
+      "name": "Remove Empty Folders (Cronsole)",
+      "description": "Delete the empty directories left under a folder tree on the machine hosting Cronsole, deepest first. It never deletes a file and keeps the top folder you name.",
+      "runtime": "node",
+      "os": "cross-platform",
+      "category": "cleanup",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "cleanup",
+        "folders"
+      ],
+      "icon": "Trash2",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 4 * * 0"
+      },
+      "action": {
+        "kind": "script",
+        "interpreter": "node",
+        "body": "// Runs on the machine hosting the Cronsole backend.\n// Removes directories that are empty, deepest first. rmdir refuses a folder\n// with anything in it, and links and junctions are never followed.\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst root = \"{{root}}\";\nlet removed = 0;\nlet failed = 0;\n\nfunction sweep(dir) {\n  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n    if (!entry.isDirectory()) continue;\n    const full = path.join(dir, entry.name);\n    try {\n      sweep(full);\n      if (fs.readdirSync(full).length === 0) {\n        fs.rmdirSync(full);\n        removed++;\n      }\n    } catch (err) {\n      console.error(\"Skipped \" + full + \": \" + err.message);\n      failed++;\n    }\n  }\n}\n\ntry {\n  sweep(root);\n  console.log(\"Removed \" + removed + \" empty folder(s), skipped \" + failed + \".\");\n  if (failed) process.exitCode = 1;\n} catch (err) {\n  console.error(\"Sweep of \" + root + \" failed: \" + err.message);\n  process.exitCode = 1;\n}\n"
+      },
+      "parameters": [
+        {
+          "key": "root",
+          "label": "Folder to sweep",
+          "type": "string",
+          "required": true,
+          "help": "The top folder, written with forward slashes, for example D:/Downloads. Every empty folder below it is removed, including ones an application expects to exist, so point it at a tree you know."
+        }
+      ],
+      "compatibleTargets": [
+        "cronsole-native"
+      ]
     }
   ]
 }

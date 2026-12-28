@@ -872,7 +872,7 @@ can&#39;t verify a token signed with the rotated one → 403. Same story for the
 <p><strong>Fix</strong> — create a <strong>root <code>.env</code></strong> (next to <code>docker-compose.yml</code>, gitignored) mirroring the
 secret values from <code>backend/.env</code>. Compose interpolates it automatically:</p>
 <div class="code"><div class="code-bar"><span>dotenv</span><button type="button" class="copy" aria-label="Copy dotenv code">Copy</button></div><pre tabindex="0"><code>JWT_SECRET=&lt;same as backend/.env&gt;
-ENCRYPTION_KEY=&lt;same as backend/.env, exactly 32 chars&gt;
+ENCRYPTION_KEY=&lt;same as backend/.env, at least 32 chars&gt;
 AGENT_PAIRING_SECRET=&lt;same as backend/.env&gt;
 ALLOWED_ORIGINS=http://localhost:5173
 </code></pre></div>
@@ -5680,7 +5680,7 @@ the restore said anything was wrong.</p>
 <p><strong>Cause.</strong> The credentials in that dump are ciphertext, and the key is not in the dump.</p>
 <p><code>PlatformConnection.config</code> (API keys, tokens, pairing secrets) and <code>TaskSecret</code> values are
 <strong>AES-256-GCM encrypted at the application layer</strong> before they are stored, so a dump carries them as
-<code>iv:ciphertext</code>:</p>
+<code>v2:iv:tag:ciphertext</code> (values saved by an older release have no <code>v2:</code> prefix and still read):</p>
 <div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>GITHUB_ACTIONS|&quot;26cf31517be5c46621f95a215580442e:22050013cd92569d0d81d26cd0…
 </code></pre></div>
 <p>They are decrypted with <strong><code>ENCRYPTION_KEY</code></strong> from the backend&#39;s environment — which lives in your
@@ -5694,6 +5694,8 @@ one source at a time as each sync fails.</p>
 <li><strong>Changing the key on purpose is <code>npm run rotate-key</code></strong> (in <code>backend/</code>, backend stopped), never an
 edit to <code>.env</code>. It re-encrypts everything and then swaps the key. A dump made before the
 rotation still needs the old key.</li>
+<li><strong>Going back to an older release</strong> after a credential was saved or rotated by a newer one leaves that
+value unreadable there: releases before the <code>v2:</code> prefix cannot read it. Update again, or re-enter it.</li>
 <li><strong>Record <code>ENCRYPTION_KEY</code> somewhere that survives the disk you are protecting against</strong> — a
 password manager, not a file next to the dump.</li>
 <li><strong>Do not store it with the dump.</strong> The key is the only thing that makes that ciphertext safe to

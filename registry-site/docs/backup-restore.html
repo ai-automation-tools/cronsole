@@ -174,7 +174,8 @@ describes is gone; nothing else anywhere has it.</p>
 <strong>AES-256-GCM encrypted before they are stored</strong>. In a dump they look like this:</p>
 <div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>GITHUB_ACTIONS|&quot;26cf31517be5c46621f95a215580442e:22050013cd92569d0d81d26cd0…
 </code></pre></div>
-<p>That is <code>iv:ciphertext</code>, and it is decrypted with <strong><code>ENCRYPTION_KEY</code></strong> from your backend
+<p>That is <code>v2:iv:tag:ciphertext</code> (older releases wrote it without the <code>v2:</code>, and those still read).
+It is decrypted with <strong><code>ENCRYPTION_KEY</code></strong> from your backend
 environment. Restore this dump onto a machine with a different key and the restore <em>succeeds</em> —
 every row is there, every count matches — and every platform connection is permanently unreadable.
 You would find out one source at a time.</p>

@@ -41,9 +41,8 @@ export interface SecretPlan {
   legacyEncryptionKey: boolean;
 }
 
-const generate = (name: SecretName): string =>
-  // ENCRYPTION_KEY must be exactly 32 characters (it is used as the AES-256 key).
-  name === 'ENCRYPTION_KEY' ? randomBytes(24).toString('base64url') : randomBytes(32).toString('hex');
+// 32 random bytes. ENCRYPTION_KEY is derived from, not used raw (auth/encryption.ts).
+const generate = (): string => randomBytes(32).toString('hex');
 
 /**
  * Decide what each secret is for this run. Pure: `hasEncryptedData` is only called
@@ -69,7 +68,7 @@ export async function planSecrets(
       plan.legacyEncryptionKey = true;
       continue;
     }
-    plan.values[name] = generate(name);
+    plan.values[name] = generate();
     plan.generated.push(name);
   }
   return plan;

@@ -1543,8 +1543,10 @@ components over 1,000 lines.
       grows the table without bound. A setting for how long to keep them, and a daily prune. — done 2026-11-20:
       `services/RunRetention.ts` prunes at boot and daily, window from `EXECUTION_LOG_RETENTION_DAYS` (default 90, `0` = keep).
       An env var, not a Settings control; a per-user setting in the UI is still open.
-- [ ] **Derive the encryption key and version the ciphertext** [S10]. The 32-character key is used
-      raw. Accept 32 random bytes, add a version prefix, migrate with `npm run rotate-key`.
+- [x] **Derive the encryption key and version the ciphertext** [S10]. The 32-character key is used
+      raw. Accept 32 random bytes, add a version prefix, migrate with `npm run rotate-key`. — done 2026-12-27:
+      `auth/encryption.ts` writes `v2:` values under an HKDF-derived key and still reads unversioned ones;
+      `ENCRYPTION_KEY` is 32 characters or more (generated ones are 64 hex); `rotate-key` moves old values over.
 - [ ] **Generate the database password** [issue 7]. It is `password` on a loopback-only port.
       New installs only; an existing volume keeps its password.
 - [x] **Agent: ignore `workingDirectory` on create, or sign it** [A7]. It is honoured and unsigned.
@@ -2124,8 +2126,7 @@ no-shell execution held up; the gaps are in defaults and deployment.
       `config/secrets.ts`. Compose carries no default values any more.
 - [x] **A re-encrypting `ENCRYPTION_KEY` rotation** — done 2026-11-11: `npm run rotate-key`
       (`backend/scripts/rotate-encryption-key.ts`): new key to `.env` first, one transaction, then
-      the swap; a rerun finishes an interrupted one. Open: the key is still used raw (no KDF,
-      no ciphertext version).
+      the swap; a rerun finishes an interrupted one. The KDF and version prefix followed 2026-12-27.
 - [x] **Run only the agent elevated** — done 2026-11-11: `CronsoleStack` is Limited; the new
       `CronsoleAgentKeeper` starts the agent at Highest. The backend reports its own rights in
       `executionHost`. Admin work is a Windows Task Scheduler task, never a native job.

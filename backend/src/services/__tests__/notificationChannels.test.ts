@@ -67,7 +67,7 @@ describe('notificationChannels', () => {
     });
     // The ciphertext, not the plaintext, is what actually lands in the column.
     expect(stored.config).not.toContain('secret');
-    expect(stored.config).toMatch(/^[0-9a-f]+:[0-9a-f]+:[0-9a-f]+$/);
+    expect(stored.config).toMatch(/^v2:[0-9a-f]+:[0-9a-f]+:[0-9a-f]+$/);
 
     const read = await getNotificationChannel('u1');
     expect(read?.config).toEqual(saved.config);

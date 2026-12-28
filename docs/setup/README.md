@@ -98,7 +98,7 @@ Then fill in `backend/.env` (the [table above](#-key-environment-variables) has 
 |:---|:---|:---|
 | `DATABASE_URL` | Already points at the Compose database; change it for your own instance. | — |
 | `JWT_SECRET` | Leave empty to have it generated on first boot. Your own: ≥ 16 chars | `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
-| `ENCRYPTION_KEY` | Leave empty to have it generated on first boot. Your own: **exactly** 32 chars | `node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"` |
+| `ENCRYPTION_KEY` | Leave empty to have it generated on first boot. Your own: ≥ 32 chars | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `AGENT_PAIRING_SECRET` | Leave empty to have it generated on first boot. Your own: ≥ 16 chars; the agent must use the same value | `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"` |
 
 **3. Run each piece**, one terminal each:

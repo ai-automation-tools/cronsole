@@ -9,7 +9,7 @@ import { createUser } from './helpers.js';
 // AES-256-GCM ciphertext (never plaintext), round-trips back, rejects tampering,
 // and still reads legacy plaintext rows.
 
-const HEX_TRIPLE = /^[0-9a-f]+:[0-9a-f]+:[0-9a-f]+$/;
+const HEX_TRIPLE = /^v2:[0-9a-f]+:[0-9a-f]+:[0-9a-f]+$/;
 
 describe('PlatformConnection.config encryption at rest', () => {
   it('stores an encrypted string in the DB column, not plaintext', async () => {

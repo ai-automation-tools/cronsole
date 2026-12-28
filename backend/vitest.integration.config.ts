@@ -23,7 +23,7 @@ export default defineConfig({
     env: {
       DATABASE_URL: TEST_DATABASE_URL,
       // The app's fail-fast config guards need these present; integration-safe
-      // fixed values (ENCRYPTION_KEY must be exactly 32 chars).
+      // fixed values (ENCRYPTION_KEY must be at least 32 chars).
       JWT_SECRET: process.env.JWT_SECRET ?? 'integration-test-jwt-secret-value',
       ENCRYPTION_KEY: process.env.ENCRYPTION_KEY ?? '0123456789abcdef0123456789abcdef',
       AGENT_PAIRING_SECRET:

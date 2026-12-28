@@ -17,7 +17,7 @@ describe('planSecrets', () => {
   it('generates all three on a fresh install, with a 32-character encryption key', async () => {
     const plan = await planSecrets({ JWT_SECRET: '' }, {}, noData);
     expect(plan.generated).toEqual(['JWT_SECRET', 'ENCRYPTION_KEY', 'AGENT_PAIRING_SECRET']);
-    expect(plan.values.ENCRYPTION_KEY).toHaveLength(32);
+    expect(plan.values.ENCRYPTION_KEY).toMatch(/^[0-9a-f]{64}$/);
     expect(plan.values.JWT_SECRET!.length).toBeGreaterThanOrEqual(32);
     expect(plan.values.JWT_SECRET).not.toBe(plan.values.AGENT_PAIRING_SECRET);
   });

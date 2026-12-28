@@ -19,6 +19,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   saved earlier still read; `npm run rotate-key` (backend stopped) moves them over. An older release
   cannot read a `v2:` value, so take a database backup before updating if you may roll back.
 
+- **Diagrams re-pinned** (2026-12-28): both code diagrams checked against current `main`; line references
+  in the template catalogs diagram updated.
+
 - **Four more templates** (2026-12-24): `bkp-zip-integrity-test`, `mon-device-errors`,
   `data-download-file` and `native-script-empty-folder-sweep`. The catalog is now 160 templates.
 

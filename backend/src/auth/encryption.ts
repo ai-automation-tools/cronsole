@@ -3,12 +3,17 @@ import crypto from 'crypto';
 const ALGORITHM = 'aes-256-gcm';
 const IV_LENGTH = 16;
 const TAG_LENGTH = 16;
+/** Marks a value encrypted under the derived key. Without it, the key was used raw. */
+export const CIPHERTEXT_VERSION = 'v2';
 
 const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY;
 
-if (!ENCRYPTION_KEY || ENCRYPTION_KEY.length !== 32) {
-  throw new Error('ENCRYPTION_KEY must be 32 characters long');
+if (!ENCRYPTION_KEY || ENCRYPTION_KEY.length < 32) {
+  throw new Error('ENCRYPTION_KEY must be at least 32 characters long');
 }
+
+// HKDF, not a password KDF: the key is random (64 hex characters when generated), not chosen by a person.
+const derive = (key: string) => Buffer.from(crypto.hkdfSync('sha256', key, '', 'cronsole:stored-credential:v2', 32));
 
 /**
  * Encrypts a string using AES-256-GCM
@@ -20,15 +25,15 @@ export function encrypt(text: string): string {
 /** The same, under a key given by the caller. Only key rotation needs this. */
 export function encryptWith(key: string, text: string): string {
   const iv = crypto.randomBytes(IV_LENGTH);
-  const cipher = crypto.createCipheriv(ALGORITHM, Buffer.from(key), iv);
-  
+  const cipher = crypto.createCipheriv(ALGORITHM, derive(key), iv);
+
   let encrypted = cipher.update(text, 'utf8', 'hex');
   encrypted += cipher.final('hex');
   
   const tag = cipher.getAuthTag();
   
-  // Format: iv:tag:encrypted
-  return `${iv.toString('hex')}:${tag.toString('hex')}:${encrypted}`;
+  // Format: v2:iv:tag:encrypted
+  return `${CIPHERTEXT_VERSION}:${iv.toString('hex')}:${tag.toString('hex')}:${encrypted}`;
 }
 
 /**
@@ -40,8 +45,10 @@ export function decrypt(encryptedText: string): string {
 
 /** The same, under a key given by the caller. Only key rotation needs this. */
 export function decryptWith(key: string, encryptedText: string): string {
-  const [ivHex, tagHex, encryptedData] = encryptedText.split(':');
-  
+  const parts = encryptedText.split(':');
+  const versioned = parts[0] === CIPHERTEXT_VERSION;
+  const [ivHex, tagHex, encryptedData] = versioned ? parts.slice(1) : parts;
+
   if (!ivHex || !tagHex || !encryptedData) {
     throw new Error('Invalid encrypted text format');
   }
@@ -52,7 +59,9 @@ export function decryptWith(key: string, encryptedText: string): string {
   if (tag.length !== TAG_LENGTH) {
     throw new Error('Invalid encrypted text format');
   }
-  const decipher = crypto.createDecipheriv(ALGORITHM, Buffer.from(key), iv, { authTagLength: TAG_LENGTH });
+  // Unversioned values predate the derivation: the key's 32 characters were the AES key.
+  const aesKey = versioned ? derive(key) : Buffer.from(key);
+  const decipher = crypto.createDecipheriv(ALGORITHM, aesKey, iv, { authTagLength: TAG_LENGTH });
   
   decipher.setAuthTag(tag);
   

@@ -14,6 +14,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Stored credentials use a derived key and a version prefix** (2026-12-27). New values are written as
+  `v2:…` under a key derived from `ENCRYPTION_KEY`, which may now be 32 characters or longer. Values
+  saved earlier still read; `npm run rotate-key` (backend stopped) moves them over. An older release
+  cannot read a `v2:` value, so take a database backup before updating if you may roll back.
+
 - **Diagrams re-pinned** (2026-12-28): both code diagrams checked against current `main`; line references
   in the template catalogs diagram updated.
 

@@ -65,6 +65,7 @@ await import('../src/config/secrets.js');
 const { PUBLISHED_DEFAULTS } = await import('../src/config/secrets.js');
 const { reencryptAll, keyReadsAll } = await import('../src/auth/keyRotation.js');
 const { prisma } = await import('../src/db.js');
+const { CIPHERTEXT_VERSION } = await import('../src/auth/encryption.js');
 type Row = import('../src/auth/keyRotation.js').StoredCiphertext;
 
 const currentKey = process.env.ENCRYPTION_KEY!;
@@ -101,6 +102,8 @@ console.log(`\n  Stored credentials: ${count('PlatformConnection')} source conne
 console.log(`  Current key: ${currentKey === PUBLISHED_DEFAULTS.ENCRYPTION_KEY
   ? 'the one Cronsole used to publish. Anyone with a copy of the database can read these.'
   : 'private to this install.'}`);
+const unversioned = rows.filter(r => !r.value.startsWith(`${CIPHERTEXT_VERSION}:`)).length;
+if (unversioned > 0) console.log(`  ${unversioned} still in the old format (key used raw). Rotating moves them to the new one.`);
 
 const pending = readEnvFile().ENCRYPTION_KEY_NEXT;
 
@@ -127,8 +130,7 @@ if (pending && !keyReadsAll(rows, currentKey)) {
   newKey = pending;
   console.log('  Finishing an interrupted rotation: the data is already under the new key.');
 } else {
-  // 32 characters exactly: the value is used as the AES-256 key as it stands.
-  newKey = pending && pending.length === 32 ? pending : randomBytes(24).toString('base64url');
+  newKey = pending && pending.length >= 32 ? pending : randomBytes(32).toString('hex');
   const next = reencryptAll(rows, currentKey, newKey);
   editEnvFile({ ENCRYPTION_KEY_NEXT: newKey });
   await prisma.$transaction(next.map(row =>

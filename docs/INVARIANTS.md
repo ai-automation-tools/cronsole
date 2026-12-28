@@ -756,6 +756,9 @@ here, with its reason in `DESIGN_NOTES.md`; `AGENTS.md` §9 gets a line only for
   install with data under the published key keeps it and warns at every boot, until `npm run rotate-key` moves it (backend stopped; all three encrypted stores in one transaction). An unwritable
   `.env` is a refusal to start, never an in-memory secret. Never add a default back to
   `docker-compose.yml`, and keep `:-` rather than `:?` there.
+- **Stored credentials carry a format version.** `encrypt` writes `v2:iv:tag:data` under a key
+  derived (HKDF) from `ENCRYPTION_KEY`; an unversioned value is read with the key raw. A new format
+  takes a new prefix and keeps both readers: a value nothing reads is a lost credential.
 - **The API listens on loopback unless `BIND_HOST` says otherwise.** It can run commands on the
   machine, so it is not offered to the LAN by default, and the Vite dev server follows the same
   rule. The container sets `0.0.0.0` because its published port is what is pinned to `127.0.0.1`.

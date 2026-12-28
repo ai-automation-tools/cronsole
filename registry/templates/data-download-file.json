@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "id": "data-download-file",
+  "name": "Download a File on a Schedule",
+  "description": "Save a timestamped copy of a file from a URL into a local folder once a day, for data feeds, exports and published reports that are overwritten at the source. The run fails when the download does not succeed.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "data-sync",
+  "tags": [
+    "data",
+    "windows",
+    "download",
+    "http",
+    "sync"
+  ],
+  "icon": "Download",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 6 * * *"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; New-Item -ItemType Directory -Force -Path '{{destFolder}}' | Out-Null; $out = Join-Path '{{destFolder}}' ((Get-Date -Format yyyyMMdd-HHmmss) + '-{{fileName}}'); Invoke-WebRequest -Uri '{{url}}' -OutFile $out -UseBasicParsing; Write-Output ('Saved ' + $out)\"",
+  "parameters": [
+    {
+      "key": "url",
+      "label": "URL",
+      "type": "url",
+      "default": "",
+      "required": true,
+      "help": "The direct link to the file. It must be downloadable without signing in."
+    },
+    {
+      "key": "destFolder",
+      "label": "Destination folder",
+      "type": "path",
+      "default": "D:\\data\\downloads",
+      "required": true,
+      "help": "The folder to save into; it is created if missing. Old copies are never removed, so pair it with a cleanup task."
+    },
+    {
+      "key": "fileName",
+      "label": "File name",
+      "type": "text",
+      "default": "data.csv",
+      "required": true,
+      "help": "The name to save as, with its extension. A date and time are put in front of it on every run."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

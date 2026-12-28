@@ -14,6 +14,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four more templates** (2026-12-24): `bkp-zip-integrity-test`, `mon-device-errors`,
+  `data-download-file` and `native-script-empty-folder-sweep`. The catalog is now 160 templates.
+
 - **Four more Windows templates** (2026-12-17): `mon-unexpected-shutdowns`, `mon-shared-folders-audit`,
   `mon-largest-files` and `bkp-scheduled-tasks-export`. The catalog is now 156 templates.
 

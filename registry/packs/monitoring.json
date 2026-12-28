@@ -1014,6 +1014,40 @@
     },
     {
       "schemaVersion": "1.0",
+      "id": "mon-device-errors",
+      "name": "Flag Devices with Driver Errors",
+      "description": "Once a day, list connected hardware that Windows reports in an error or degraded state, append it to a log file and fail the run when any is found, so a broken driver or failing peripheral does not sit unnoticed in Device Manager.",
+      "runtime": "powershell",
+      "os": "windows",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "hardware",
+        "drivers"
+      ],
+      "icon": "Activity",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 8 * * *"
+      },
+      "commandTemplate": "powershell.exe -NoProfile -Command \"$ErrorActionPreference = 'Stop'; $d = @(Get-PnpDevice -PresentOnly | Where-Object { $_.Status -in 'Error', 'Degraded' }); ((Get-Date -Format s) + ' devices with problems: ' + $d.Count) | Out-File -Append '{{logPath}}'; if ($d.Count) { $d | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize | Out-String -Width 250 | Out-File -Append '{{logPath}}'; exit 1 }\"",
+      "parameters": [
+        {
+          "key": "logPath",
+          "label": "Log file path",
+          "type": "path",
+          "default": "C:\\logs\\device-errors.log",
+          "required": true,
+          "help": "Where to append each daily result. Devices you disabled on purpose are also reported as errors by Windows, so expect them in the list."
+        }
+      ],
+      "compatibleTargets": [
+        "windows"
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
       "id": "native-check-healthchecks-badge",
       "name": "Healthchecks.io Status Check (Cronsole)",
       "description": "Read a Healthchecks.io status badge and fail the run unless every check behind it is up — a second, independent reader for a cron fleet that runs somewhere else, so a silent outage shows up in Cronsole instead of waiting on an alert email.",

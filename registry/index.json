@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-12-17T22:02:28.587Z",
+  "updatedAt": "2026-12-24T22:02:31.080Z",
   "templates": [
     {
       "id": "tpl_daily_database_backup",
@@ -2296,6 +2296,65 @@
       "sha256": "41a58a3aa702bd93ea320c5a02ca1671e5b4588161b0a005a20eeca32f170bfa"
     },
     {
+      "id": "bkp-zip-integrity-test",
+      "name": "Test the Newest Backup Zip",
+      "description": "Once a week, open the newest .zip file in a backup folder, read every entry and verify its checksum, so a corrupt or truncated archive fails the run while you can still make another. Nothing is extracted to disk.",
+      "category": "backup",
+      "tags": [
+        "backup",
+        "windows",
+        "zip",
+        "integrity",
+        "restore"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/bkp-zip-integrity-test.json",
+      "sha256": "6025049643cc796637910aafc3017d0349d09d0880302d630b4a888ee044b498"
+    },
+    {
+      "id": "mon-device-errors",
+      "name": "Flag Devices with Driver Errors",
+      "description": "Once a day, list connected hardware that Windows reports in an error or degraded state, append it to a log file and fail the run when any is found, so a broken driver or failing peripheral does not sit unnoticed in Device Manager.",
+      "category": "monitoring",
+      "tags": [
+        "monitoring",
+        "windows",
+        "hardware",
+        "drivers"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/mon-device-errors.json",
+      "sha256": "d8ae85e7aaaee9be4436087b0689478232f58574b7b98111067dd425bcb5a00a"
+    },
+    {
+      "id": "data-download-file",
+      "name": "Download a File on a Schedule",
+      "description": "Save a timestamped copy of a file from a URL into a local folder once a day, for data feeds, exports and published reports that are overwritten at the source. The run fails when the download does not succeed.",
+      "category": "data-sync",
+      "tags": [
+        "data",
+        "windows",
+        "download",
+        "http",
+        "sync"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/data-download-file.json",
+      "sha256": "9c39ecddb9c37bf4584fbeb98c157d21082909f39ea3b097a892dd755f5af8f3"
+    },
+    {
       "id": "native-run-program",
       "name": "Run a Program (Cronsole)",
       "description": "Run any executable with arguments on the machine hosting Cronsole — no agent, no Task Scheduler entry. Cronsole schedules and runs it itself.",
@@ -2745,6 +2804,25 @@
       "sha256": "30405b3e1c64bafedb8a83ea83be433d4aa964c2223d79b566717969180e6b68"
     },
     {
+      "id": "native-script-empty-folder-sweep",
+      "name": "Remove Empty Folders (Cronsole)",
+      "description": "Delete the empty directories left under a folder tree on the machine hosting Cronsole, deepest first. It never deletes a file and keeps the top folder you name.",
+      "category": "cleanup",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "cleanup",
+        "folders"
+      ],
+      "runtime": "node",
+      "os": "cross-platform",
+      "compatibleTargets": [
+        "cronsole-native"
+      ],
+      "path": "templates/native-script-empty-folder-sweep.json",
+      "sha256": "fca76ca8a3bf402b300694d832d62652c1357c4a08dd323205be62c52a4b8967"
+    },
+    {
       "id": "claude-routine-issue-triage",
       "name": "Claude Scheduled Task: Issue Triage",
       "description": "A Claude Code scheduled task that reads new issues each morning, labels them by area and severity, and flags anything that looks like a regression.",
@@ -3119,6 +3197,7 @@
         "bkp-wsl-export",
         "bkp-scheduled-tasks-export",
         "bkp-driver-export",
+        "bkp-zip-integrity-test",
         "cln-pip-cache-purge",
         "bkp-system-restore-point",
         "cln-old-files",
@@ -3130,7 +3209,7 @@
         "sys-postgres-vacuum"
       ],
       "path": "packs/backup-cleanup.json",
-      "sha256": "225f6b02cfec9fe2ea3473e557b0b1e4678f1a9d55c09144da2714f4ecf35ada"
+      "sha256": "7e0807a91a0c8c6bb7f3ea2250c4b5349dca89ecbc02d587b7263acc36b36c15"
     },
     {
       "id": "monitoring",
@@ -3164,6 +3243,7 @@
         "mon-unexpected-shutdowns",
         "mon-shared-folders-audit",
         "mon-largest-files",
+        "mon-device-errors",
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
         "native-script-domain-expiry",
@@ -3172,7 +3252,7 @@
         "tpl_starter_webhook_macos"
       ],
       "path": "packs/monitoring.json",
-      "sha256": "376f553ec0492a69576577422ab34aed689503c4cc63e25902b60ac5bb3d5ad8"
+      "sha256": "e453451082b6fe36622b1b563118ff7b5a9b07f03f3e668b91a57b5ed6e04d90"
     },
     {
       "id": "cronsole-native",
@@ -3201,10 +3281,11 @@
         "native-script-log-rotate",
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
-        "native-script-domain-expiry"
+        "native-script-domain-expiry",
+        "native-script-empty-folder-sweep"
       ],
       "path": "packs/cronsole-native.json",
-      "sha256": "2bdbcb2580863db40f81c870c8d6a043cf124aa836a3d65cc8791ef402091da9"
+      "sha256": "09adce5bd286f669192a414a489b8728d4f29003ff58e087525e862bfa312522"
     },
     {
       "id": "claude-routines",
@@ -3270,10 +3351,11 @@
         "sys-dism-health-check",
         "sys-winget-upgrade-report",
         "sys-sfc-verify-only",
-        "sys-ssd-retrim"
+        "sys-ssd-retrim",
+        "data-download-file"
       ],
       "path": "packs/system-utilities.json",
-      "sha256": "ca62166c0d4231551ee03ef2d5f17dd7739c873175a9d5c8389d515e7a6bd954"
+      "sha256": "a4af1292aa48d434258d1fe1158187b64eb93a4b69add1ec9dafbca0b5ae7d73"
     }
   ]
 }

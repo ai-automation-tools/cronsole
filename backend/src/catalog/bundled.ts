@@ -2246,6 +2246,59 @@ const extendedPack: RegistryTemplate[] = [
       { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\largest-files.log', required: true, help: 'Where to append each weekly list.' }
     ],
     compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'bkp-zip-integrity-test',
+    name: 'Test the Newest Backup Zip',
+    description: 'Once a week, open the newest .zip file in a backup folder, read every entry and verify its checksum, so a corrupt or truncated archive fails the run while you can still make another. Nothing is extracted to disk.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'backup',
+    tags: ['backup', 'windows', 'zip', 'integrity', 'restore'],
+    icon: 'Archive',
+    trigger: sched('0 7 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "$ErrorActionPreference = \'Stop\'; $z = Get-ChildItem -Path \'{{backupFolder}}\' -Filter *.zip -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $z) { Write-Error \'No zip file found in the backup folder\' }; $ErrorActionPreference = \'Continue\'; & $env:SystemRoot\\System32\\tar.exe -cf NUL (\'@\' + $z.FullName); $ErrorActionPreference = \'Stop\'; if ($LASTEXITCODE -ne 0) { Write-Error (\'Archive failed verification: \' + $z.Name) }; Write-Output (\'Verified \' + $z.FullName)"',
+    parameters: [
+      { key: 'backupFolder', label: 'Backup folder', type: 'path', default: 'D:\\backups', required: true, help: 'The folder holding your .zip backups. Only the most recently written one is tested, subfolders are not searched, and password-protected archives fail the check. Requires the tar.exe built into Windows 10 and later.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'mon-device-errors',
+    name: 'Flag Devices with Driver Errors',
+    description: 'Once a day, list connected hardware that Windows reports in an error or degraded state, append it to a log file and fail the run when any is found, so a broken driver or failing peripheral does not sit unnoticed in Device Manager.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'monitoring',
+    tags: ['monitoring', 'windows', 'hardware', 'drivers'],
+    icon: 'Activity',
+    trigger: sched('0 8 * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "$ErrorActionPreference = \'Stop\'; $d = @(Get-PnpDevice -PresentOnly | Where-Object { $_.Status -in \'Error\', \'Degraded\' }); ((Get-Date -Format s) + \' devices with problems: \' + $d.Count) | Out-File -Append \'{{logPath}}\'; if ($d.Count) { $d | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize | Out-String -Width 250 | Out-File -Append \'{{logPath}}\'; exit 1 }"',
+    parameters: [
+      { key: 'logPath', label: 'Log file path', type: 'path', default: 'C:\\logs\\device-errors.log', required: true, help: 'Where to append each daily result. Devices you disabled on purpose are also reported as errors by Windows, so expect them in the list.' }
+    ],
+    compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'data-download-file',
+    name: 'Download a File on a Schedule',
+    description: 'Save a timestamped copy of a file from a URL into a local folder once a day, for data feeds, exports and published reports that are overwritten at the source. The run fails when the download does not succeed.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'data-sync',
+    tags: ['data', 'windows', 'download', 'http', 'sync'],
+    icon: 'Download',
+    trigger: sched('0 6 * * *'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "$ErrorActionPreference = \'Stop\'; $ProgressPreference = \'SilentlyContinue\'; New-Item -ItemType Directory -Force -Path \'{{destFolder}}\' | Out-Null; $out = Join-Path \'{{destFolder}}\' ((Get-Date -Format yyyyMMdd-HHmmss) + \'-{{fileName}}\'); Invoke-WebRequest -Uri \'{{url}}\' -OutFile $out -UseBasicParsing; Write-Output (\'Saved \' + $out)"',
+    parameters: [
+      { ...P.url, help: 'The direct link to the file. It must be downloadable without signing in.' },
+      { key: 'destFolder', label: 'Destination folder', type: 'path', default: 'D:\\data\\downloads', required: true, help: 'The folder to save into; it is created if missing. Old copies are never removed, so pair it with a cleanup task.' },
+      { key: 'fileName', label: 'File name', type: 'text', default: 'data.csv', required: true, help: 'The name to save as, with its extension. A date and time are put in front of it on every run.' }
+    ],
+    compatibleTargets: ['windows']
   }
 ];
 
@@ -3322,6 +3375,71 @@ const nativeScriptCheckPack: RegistryTemplate[] = [
         default: '30',
         required: true,
         help: 'Fail the run when fewer than this many days remain before the registration expires.'
+      }
+    ],
+    compatibleTargets: ['cronsole-native']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'native-script-empty-folder-sweep',
+    name: 'Remove Empty Folders (Cronsole)',
+    description:
+      'Delete the empty directories left under a folder tree on the machine hosting Cronsole, deepest first. It never deletes a file and keeps the top folder you name.',
+    runtime: 'node',
+    os: 'cross-platform',
+    category: 'cleanup',
+    tags: ['cronsole-native', 'script', 'cleanup', 'folders'],
+    icon: 'Trash2',
+    trigger: sched('0 4 * * 0'),
+    action: {
+      kind: 'script',
+      interpreter: 'node',
+      body: [
+        '// Runs on the machine hosting the Cronsole backend.',
+        '// Removes directories that are empty, deepest first. rmdir refuses a folder',
+        '// with anything in it, and links and junctions are never followed.',
+        'const fs = require("fs");',
+        'const path = require("path");',
+        '',
+        'const root = "{{root}}";',
+        'let removed = 0;',
+        'let failed = 0;',
+        '',
+        'function sweep(dir) {',
+        '  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {',
+        '    if (!entry.isDirectory()) continue;',
+        '    const full = path.join(dir, entry.name);',
+        '    try {',
+        '      sweep(full);',
+        '      if (fs.readdirSync(full).length === 0) {',
+        '        fs.rmdirSync(full);',
+        '        removed++;',
+        '      }',
+        '    } catch (err) {',
+        '      console.error("Skipped " + full + ": " + err.message);',
+        '      failed++;',
+        '    }',
+        '  }',
+        '}',
+        '',
+        'try {',
+        '  sweep(root);',
+        '  console.log("Removed " + removed + " empty folder(s), skipped " + failed + ".");',
+        '  if (failed) process.exitCode = 1;',
+        '} catch (err) {',
+        '  console.error("Sweep of " + root + " failed: " + err.message);',
+        '  process.exitCode = 1;',
+        '}',
+        ''
+      ].join('\n')
+    },
+    parameters: [
+      {
+        key: 'root',
+        label: 'Folder to sweep',
+        type: 'string',
+        required: true,
+        help: 'The top folder, written with forward slashes, for example D:/Downloads. Every empty folder below it is removed, including ones an application expects to exist, so point it at a tree you know.'
       }
     ],
     compatibleTargets: ['cronsole-native']

@@ -1,19 +1,19 @@
 {
-  "revision": "b704c5358cd915a341c867f7069c4e48934313d6",
+  "revision": "ecad51c94bae5491525d931720e2b98147b5bb9c",
   "files": {
-    "agent/Cronsole.Agent/AgentService.cs": "0df7013665718faf3a673bede9d761da2dacb734",
+    "agent/Cronsole.Agent/AgentService.cs": "4d96d73efa6093b2c759d3c78fa5c103959d4346",
     "backend/prisma/schema.prisma": "1bb06f5acab2721edaec191d452b5115637266a0",
     "backend/src/connectors/ClaudeConnector.ts": "426daafc860e0de29e67351b4cbe9194cd3f0c2e",
     "backend/src/connectors/GeminiTriggersConnector.ts": "b8b8af9ee4fb27f67631c0251827f7f3518ace78",
     "backend/src/connectors/GitHubActionsConnector.ts": "8dbffbf56c0b41bcc48db7a9e9ae964885a03251",
     "backend/src/connectors/N8nConnector.ts": "c1c0a6c9c9e37a4785dca7f01b07455cc5623c79",
-    "backend/src/connectors/WindowsAgentConnector.ts": "8d3c4058dc006ba9b901fba1171da99bd35a9485",
-    "backend/src/routes/tasks.ts": "89ae81ea3e3e318132847ec76a62ee2f23121c6c",
+    "backend/src/connectors/WindowsAgentConnector.ts": "c7109c752a7be1948ff5349e86676d9559ab9319",
+    "backend/src/routes/tasks.ts": "deaadb0d995219f131d64daf68284dd5cf78f472",
     "backend/src/services/AutoSync.ts": "675d3ea3aa415d16a232e5a0d8e36d978aacba9f",
     "backend/src/services/NativeScheduler.ts": "caafab551f4ccb5522edec1c22cb958e24e740bb",
     "backend/src/services/NativeTaskExecutor.ts": "a886e0bf3786ea5ce6eb04324c51a8cd13a35c95",
-    "backend/src/services/TaskService.ts": "b9d0bbd9f7597a1ec3dc062264dfc9afc73c2927",
-    "backend/src/services/syncConnection.ts": "7ab7198241cfda2fbe202867d53da0e366188a34",
+    "backend/src/services/TaskService.ts": "efaac6f986b451a5ba113816c46f0585b0e57929",
+    "backend/src/services/syncConnection.ts": "7297e73444da7de83716d683a935f414180ece61",
     "frontend/src/hooks/useLiveTaskUpdates.ts": "7274d1ad9ee1f3212b2b68492821733efe99201a"
   }
 }

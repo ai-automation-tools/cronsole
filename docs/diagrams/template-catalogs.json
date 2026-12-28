@@ -9,7 +9,7 @@
     "repository": {
       "url": "https://github.com/ai-automation-tools/cronsole",
       "provider": "github",
-      "revision": "b704c5358cd915a341c867f7069c4e48934313d6"
+      "revision": "ecad51c94bae5491525d931720e2b98147b5bb9c"
     },
     "legend": {
       "entries": {
@@ -61,7 +61,7 @@
       "sources": [
         {
           "path": "backend/src/catalog/bundled.ts",
-          "line": 3606,
+          "line": 3794,
           "label": "bundledCatalog"
         }
       ]
@@ -197,12 +197,12 @@
       "sources": [
         {
           "path": "registry-site/index.html",
-          "line": 701,
+          "line": 703,
           "label": "EXTERNAL_SOURCES"
         },
         {
           "path": "registry-site/index.html",
-          "line": 1978,
+          "line": 1980,
           "label": "addCatalog"
         },
         {

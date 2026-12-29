@@ -78,7 +78,7 @@ Cronsole-native tasks the cron is used exactly as written, so the question doesn
 ```text
 Using Cronsole, the command for "Update AI Lab Repos" points at the wrong script.
 Show me its current action, then repoint it at
-D:\AI_Agents\_maintenance\update-repos.ps1 — keep everything else the same.
+C:\Scripts\update-repos.ps1 — keep everything else the same.
 ```
 
 ```text

@@ -81,7 +81,7 @@ python /srv/scripts/reconcile.py --full every night at 1am UTC, working director
 
 ```text
 Using Cronsole, create a native task that runs
-git -C "D:\AI_Agents\Projects\my-app" pull --ff-only every six hours. I want the
+git -C "C:\Projects\my-app" pull --ff-only every six hours. I want the
 real exit code recorded so I can tell a failed pull from a skipped one.
 ```
 

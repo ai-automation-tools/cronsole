@@ -62,7 +62,7 @@ an assistant that has the matching surface available.
 **A headless coding agent, on a schedule** → [more](mcp-server/ai-agent-jobs.md#-update-a-local-repo-on-a-schedule)
 ```text
 Use the Cronsole MCP server to create a Windows task that runs Claude Code
-headlessly against D:\AI_Agents\Projects\my-app at 3am Pacific: print mode,
+headlessly against C:\Projects\my-app at 3am Pacific: print mode,
 --permission-mode dontAsk, tools scoped to Read,Edit,Write,Grep,Glob and
 Bash(git add *),Bash(git commit *), --max-turns 10, output captured to
 C:\logs\my-app-fix.log. The prompt: fix lint and type errors, run the tests, and
@@ -86,7 +86,7 @@ and a JSON body of {"scope":"all"}.
 **A script the backend runs, with a real exit code** → [more](mcp-server/native-tasks.md#-create-a-script-task)
 ```text
 Using Cronsole, create a native script task that runs
-git -C "D:\AI_Agents\Projects\my-app" pull --ff-only every six hours, with a
+git -C "C:\Projects\my-app" pull --ff-only every six hours, with a
 five-minute timeout. I want the real exit code in the history.
 ```
 

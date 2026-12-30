@@ -53,7 +53,7 @@ run a coding agent against a local repo, and which of those can write.
 
 ```text
 Using Cronsole, apply the "Claude Code Repo Digest" template to
-D:\AI_Agents\Projects\my-app. Run it Mondays at 7am Pacific, write the digest to
+C:\Projects\my-app. Run it Mondays at 7am Pacific, write the digest to
 C:\reports\my-app-digest.md, and keep the read-only tool allowlist as it is.
 ```
 
@@ -86,7 +86,7 @@ have nothing to do with the agent, and you want to see which half broke.
 
 ```text
 Using Cronsole, create a Cronsole-native task called "Pull my-app" that runs
-git -C "D:\AI_Agents\Projects\my-app" pull --ff-only every six hours. I want the
+git -C "C:\Projects\my-app" pull --ff-only every six hours. I want the
 real exit code in the history, so use the native script path, not Windows.
 ```
 
@@ -94,7 +94,7 @@ real exit code in the history, so use the native script path, not Windows.
 
 ```text
 Use the Cronsole MCP server to create a Windows task named "my-app nightly fix"
-that runs Claude Code headlessly against D:\AI_Agents\Projects\my-app at 3am
+that runs Claude Code headlessly against C:\Projects\my-app at 3am
 Pacific.
 
 The command should Set-Location to the repo, then run claude in print mode with
@@ -163,7 +163,7 @@ it.
 
 ```text
 Using Cronsole, create a Windows task "my-app digest" that runs Claude Code
-headlessly against D:\AI_Agents\Projects\my-app every Monday at 7am Pacific:
+headlessly against C:\Projects\my-app every Monday at 7am Pacific:
 print mode, --permission-mode dontAsk, --allowedTools 'Read,Grep,Glob',
 --max-turns 8, --model sonnet, --bare, output captured to
 C:\reports\my-app-digest.md. Prompt: summarize notable changes, open TODOs, and
@@ -286,7 +286,7 @@ These are the ones worth scheduling without hesitation.
 
 ```text
 Using Cronsole, schedule a weekly Claude Code run that reads
-D:\AI_Agents\Projects\my-app and writes a Markdown digest of notable changes,
+C:\Projects\my-app and writes a Markdown digest of notable changes,
 open TODOs, and anything that looks risky. Read-only tools only — Read, Grep,
 Glob and nothing else. Mondays at 7am Pacific.
 ```

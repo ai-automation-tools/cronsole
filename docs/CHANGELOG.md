@@ -14,6 +14,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Example prompts use neutral paths** (2026-12-29). The prompt library's sample tasks pointed at folders
+  on the maintainer's machine; they now say `C:\Projects\my-app` and `C:\Scripts\update-repos.ps1`.
+
 - **Stored credentials use a derived key and a version prefix** (2026-12-27). New values are written as
   `v2:…` under a key derived from `ENCRYPTION_KEY`, which may now be 32 characters or longer. Values
   saved earlier still read; `npm run rotate-key` (backend stopped) moves them over. An older release

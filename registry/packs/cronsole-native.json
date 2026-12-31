@@ -1038,6 +1038,133 @@
       "compatibleTargets": [
         "cronsole-native"
       ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "native-script-git-unpushed-work",
+      "name": "Find Uncommitted and Unpushed Git Work (Cronsole)",
+      "description": "Check every Git repository directly inside a folder and fail the run when any has uncommitted changes or commits that are on no remote, so work that exists on only one disk is noticed. It reads only and never commits, fetches or pushes.",
+      "runtime": "node",
+      "os": "cross-platform",
+      "category": "dev-workflow",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "git",
+        "dev"
+      ],
+      "icon": "GitBranch",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 17 * * 5"
+      },
+      "action": {
+        "kind": "script",
+        "interpreter": "node",
+        "body": "// Runs on the machine hosting the Cronsole backend. Needs git on PATH.\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst { execFileSync } = require(\"child_process\");\n\nconst root = \"{{root}}\";\n\ntry {\n  const dirs = [root].concat(fs.readdirSync(root, { withFileTypes: true })\n    .filter((e) => e.isDirectory()).map((e) => path.join(root, e.name)));\n  const repos = dirs.filter((d) => fs.existsSync(path.join(d, \".git\")));\n  let dirty = 0;\n  for (const repo of repos) {\n    // fsmonitor off: a repository config must not get to start a program here.\n    const git = (...args) => execFileSync(\"git\", [\"-c\", \"core.fsmonitor=false\", \"-C\", repo, ...args], { encoding: \"utf8\" }).trim();\n    try {\n      const changed = git(\"status\", \"--porcelain\").split(\"\\n\").filter(Boolean).length;\n      const unpushed = Number(git(\"rev-list\", \"--count\", \"--branches\", \"--not\", \"--remotes\"));\n      if (changed || unpushed) {\n        console.log(repo + \": \" + changed + \" uncommitted path(s), \" + unpushed + \" unpushed commit(s)\");\n        dirty++;\n      }\n    } catch (err) {\n      console.error(\"Could not read \" + repo + \": \" + err.message);\n      dirty++;\n    }\n  }\n  console.log(\"Checked \" + repos.length + \" repositories, \" + dirty + \" need attention.\");\n  if (dirty || !repos.length) process.exitCode = 1;\n} catch (err) {\n  console.error(\"Could not scan \" + root + \": \" + err.message);\n  process.exitCode = 1;\n}\n"
+      },
+      "parameters": [
+        {
+          "key": "root",
+          "label": "Projects folder",
+          "type": "string",
+          "required": true,
+          "help": "The folder holding your repositories, written with forward slashes, for example D:/Projects. Only that folder and its direct subfolders are checked, and finding no repository fails the run."
+        }
+      ],
+      "compatibleTargets": [
+        "cronsole-native"
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "native-script-file-integrity",
+      "name": "Detect Silent File Corruption (Cronsole)",
+      "description": "Hash every file under a folder and fail the run when a file has different content while its size and modified time are unchanged, which points to disk corruption or tampering. Meant for photo libraries and archives that should not change.",
+      "runtime": "node",
+      "os": "cross-platform",
+      "category": "backup",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "backup",
+        "integrity",
+        "checksum"
+      ],
+      "icon": "ShieldCheck",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 2 1 * *"
+      },
+      "action": {
+        "kind": "script",
+        "interpreter": "node",
+        "body": "// Runs on the machine hosting the Cronsole backend.\n// A suspect file keeps its old hash in the manifest, so it keeps failing\n// until you restore it or delete its entry.\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst crypto = require(\"crypto\");\n\nconst root = \"{{root}}\";\nconst manifestPath = path.resolve(\"{{manifestPath}}\");\n\nfunction hash(file) {\n  const h = crypto.createHash(\"sha256\");\n  const buf = Buffer.alloc(1048576);\n  const fd = fs.openSync(file, \"r\");\n  try {\n    let n;\n    while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) h.update(buf.subarray(0, n));\n  } finally {\n    fs.closeSync(fd);\n  }\n  return h.digest(\"hex\");\n}\n\ntry {\n  const old = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, \"utf8\")) : {};\n  const next = {};\n  let checked = 0;\n  let bad = 0;\n  const walk = (dir) => {\n    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n      const full = path.join(dir, entry.name);\n      if (entry.isDirectory()) { walk(full); continue; }\n      if (!entry.isFile() || path.resolve(full) === manifestPath) continue;\n      const key = path.relative(root, full);\n      const prev = Object.prototype.hasOwnProperty.call(old, key) ? old[key] : null;\n      try {\n        const stat = fs.statSync(full);\n        const now = { size: stat.size, mtime: stat.mtimeMs, sha256: hash(full) };\n        checked++;\n        if (prev && prev.size === now.size && prev.mtime === now.mtime && prev.sha256 !== now.sha256) {\n          console.error(\"Content changed without a new modified time: \" + full);\n          bad++;\n          next[key] = prev;\n        } else {\n          next[key] = now;\n        }\n      } catch (err) {\n        console.error(\"Could not read \" + full + \": \" + err.message);\n        bad++;\n        if (prev) next[key] = prev;\n      }\n    }\n  };\n  walk(root);\n  fs.writeFileSync(manifestPath, JSON.stringify(next));\n  console.log(\"Checked \" + checked + \" file(s), \" + bad + \" problem(s).\");\n  if (bad) process.exitCode = 1;\n} catch (err) {\n  console.error(\"Integrity check failed: \" + err.message);\n  process.exitCode = 1;\n}\n"
+      },
+      "parameters": [
+        {
+          "key": "root",
+          "label": "Folder to verify",
+          "type": "string",
+          "required": true,
+          "help": "The folder to hash, written with forward slashes, for example D:/Photos. Every file below it is read on every run, so large trees take a while."
+        },
+        {
+          "key": "manifestPath",
+          "label": "Manifest file",
+          "type": "string",
+          "required": true,
+          "help": "Where to keep the recorded hashes, for example D:/logs/photos-hashes.json. Its folder must exist. The first run only records a baseline."
+        }
+      ],
+      "compatibleTargets": [
+        "cronsole-native"
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "native-script-github-release-watch",
+      "name": "New GitHub Release Watch (Cronsole)",
+      "description": "Check the latest release of a public GitHub repository once a day and fail the run one time when a new tag appears, so an update to a tool you depend on shows up in Cronsole. No token is needed and nothing is downloaded.",
+      "runtime": "node",
+      "os": "cross-platform",
+      "category": "monitoring",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "monitoring",
+        "github",
+        "releases"
+      ],
+      "icon": "Bell",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 9 * * *"
+      },
+      "action": {
+        "kind": "script",
+        "interpreter": "node",
+        "body": "// Runs on the machine hosting the Cronsole backend (Node 18+ for fetch).\nconst fs = require(\"fs\");\nconst repo = \"{{repo}}\";\nconst stateFile = \"{{stateFile}}\";\n\n(async () => {\n  const res = await fetch(\"https://api.github.com/repos/\" + repo + \"/releases/latest\", {\n    headers: { accept: \"application/vnd.github+json\", \"user-agent\": \"Cronsole release watch\" },\n    signal: AbortSignal.timeout(20000)\n  });\n  if (!res.ok) {\n    console.error(\"GitHub returned \" + res.status + \" for \" + repo + \" (404 means no published release or no such repository).\");\n    process.exitCode = 1;\n    return;\n  }\n  const release = await res.json();\n  const last = fs.existsSync(stateFile) ? fs.readFileSync(stateFile, \"utf8\").trim() : \"\";\n  fs.writeFileSync(stateFile, release.tag_name);\n  if (last && last !== release.tag_name) {\n    console.error(\"New release of \" + repo + \": \" + release.tag_name + \" (was \" + last + \") \" + release.html_url);\n    process.exitCode = 1;\n  } else {\n    console.log(\"Latest release of \" + repo + \" is \" + release.tag_name + \".\");\n  }\n})().catch((err) => {\n  console.error(\"Release check for \" + repo + \" failed: \" + err.message);\n  process.exitCode = 1;\n});\n"
+      },
+      "parameters": [
+        {
+          "key": "repo",
+          "label": "Repository",
+          "type": "string",
+          "required": true,
+          "help": "Written as owner/name, for example nodejs/node. Pre-releases are not counted."
+        },
+        {
+          "key": "stateFile",
+          "label": "State file",
+          "type": "string",
+          "required": true,
+          "help": "Where to remember the last tag seen, for example D:/logs/node-release.txt. Its folder must exist, and each watched repository needs its own file."
+        }
+      ],
+      "compatibleTargets": [
+        "cronsole-native"
+      ]
     }
   ]
 }

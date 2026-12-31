@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "native-script-git-unpushed-work",
+  "name": "Find Uncommitted and Unpushed Git Work (Cronsole)",
+  "description": "Check every Git repository directly inside a folder and fail the run when any has uncommitted changes or commits that are on no remote, so work that exists on only one disk is noticed. It reads only and never commits, fetches or pushes.",
+  "runtime": "node",
+  "os": "cross-platform",
+  "category": "dev-workflow",
+  "tags": [
+    "cronsole-native",
+    "script",
+    "git",
+    "dev"
+  ],
+  "icon": "GitBranch",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 17 * * 5"
+  },
+  "action": {
+    "kind": "script",
+    "interpreter": "node",
+    "body": "// Runs on the machine hosting the Cronsole backend. Needs git on PATH.\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst { execFileSync } = require(\"child_process\");\n\nconst root = \"{{root}}\";\n\ntry {\n  const dirs = [root].concat(fs.readdirSync(root, { withFileTypes: true })\n    .filter((e) => e.isDirectory()).map((e) => path.join(root, e.name)));\n  const repos = dirs.filter((d) => fs.existsSync(path.join(d, \".git\")));\n  let dirty = 0;\n  for (const repo of repos) {\n    // fsmonitor off: a repository config must not get to start a program here.\n    const git = (...args) => execFileSync(\"git\", [\"-c\", \"core.fsmonitor=false\", \"-C\", repo, ...args], { encoding: \"utf8\" }).trim();\n    try {\n      const changed = git(\"status\", \"--porcelain\").split(\"\\n\").filter(Boolean).length;\n      const unpushed = Number(git(\"rev-list\", \"--count\", \"--branches\", \"--not\", \"--remotes\"));\n      if (changed || unpushed) {\n        console.log(repo + \": \" + changed + \" uncommitted path(s), \" + unpushed + \" unpushed commit(s)\");\n        dirty++;\n      }\n    } catch (err) {\n      console.error(\"Could not read \" + repo + \": \" + err.message);\n      dirty++;\n    }\n  }\n  console.log(\"Checked \" + repos.length + \" repositories, \" + dirty + \" need attention.\");\n  if (dirty || !repos.length) process.exitCode = 1;\n} catch (err) {\n  console.error(\"Could not scan \" + root + \": \" + err.message);\n  process.exitCode = 1;\n}\n"
+  },
+  "parameters": [
+    {
+      "key": "root",
+      "label": "Projects folder",
+      "type": "string",
+      "required": true,
+      "help": "The folder holding your repositories, written with forward slashes, for example D:/Projects. Only that folder and its direct subfolders are checked, and finding no repository fails the run."
+    }
+  ],
+  "compatibleTargets": [
+    "cronsole-native"
+  ]
+}

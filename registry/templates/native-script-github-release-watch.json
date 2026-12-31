@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "id": "native-script-github-release-watch",
+  "name": "New GitHub Release Watch (Cronsole)",
+  "description": "Check the latest release of a public GitHub repository once a day and fail the run one time when a new tag appears, so an update to a tool you depend on shows up in Cronsole. No token is needed and nothing is downloaded.",
+  "runtime": "node",
+  "os": "cross-platform",
+  "category": "monitoring",
+  "tags": [
+    "cronsole-native",
+    "script",
+    "monitoring",
+    "github",
+    "releases"
+  ],
+  "icon": "Bell",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 9 * * *"
+  },
+  "action": {
+    "kind": "script",
+    "interpreter": "node",
+    "body": "// Runs on the machine hosting the Cronsole backend (Node 18+ for fetch).\nconst fs = require(\"fs\");\nconst repo = \"{{repo}}\";\nconst stateFile = \"{{stateFile}}\";\n\n(async () => {\n  const res = await fetch(\"https://api.github.com/repos/\" + repo + \"/releases/latest\", {\n    headers: { accept: \"application/vnd.github+json\", \"user-agent\": \"Cronsole release watch\" },\n    signal: AbortSignal.timeout(20000)\n  });\n  if (!res.ok) {\n    console.error(\"GitHub returned \" + res.status + \" for \" + repo + \" (404 means no published release or no such repository).\");\n    process.exitCode = 1;\n    return;\n  }\n  const release = await res.json();\n  const last = fs.existsSync(stateFile) ? fs.readFileSync(stateFile, \"utf8\").trim() : \"\";\n  fs.writeFileSync(stateFile, release.tag_name);\n  if (last && last !== release.tag_name) {\n    console.error(\"New release of \" + repo + \": \" + release.tag_name + \" (was \" + last + \") \" + release.html_url);\n    process.exitCode = 1;\n  } else {\n    console.log(\"Latest release of \" + repo + \" is \" + release.tag_name + \".\");\n  }\n})().catch((err) => {\n  console.error(\"Release check for \" + repo + \" failed: \" + err.message);\n  process.exitCode = 1;\n});\n"
+  },
+  "parameters": [
+    {
+      "key": "repo",
+      "label": "Repository",
+      "type": "string",
+      "required": true,
+      "help": "Written as owner/name, for example nodejs/node. Pre-releases are not counted."
+    },
+    {
+      "key": "stateFile",
+      "label": "State file",
+      "type": "string",
+      "required": true,
+      "help": "Where to remember the last tag seen, for example D:/logs/node-release.txt. Its folder must exist, and each watched repository needs its own file."
+    }
+  ],
+  "compatibleTargets": [
+    "cronsole-native"
+  ]
+}

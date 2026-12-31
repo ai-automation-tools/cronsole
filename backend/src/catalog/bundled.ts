@@ -2299,6 +2299,24 @@ const extendedPack: RegistryTemplate[] = [
       { key: 'fileName', label: 'File name', type: 'text', default: 'data.csv', required: true, help: 'The name to save as, with its extension. A date and time are put in front of it on every run.' }
     ],
     compatibleTargets: ['windows']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'bkp-hyperv-vm-export',
+    name: 'Export a Hyper-V Virtual Machine',
+    description: 'Once a week, export one Hyper-V virtual machine with its disks and configuration into a new dated folder, so it can be imported again after a bad update or a lost drive. It needs Hyper-V and the elevated Windows agent.',
+    runtime: 'powershell',
+    os: 'windows',
+    category: 'backup',
+    tags: ['backup', 'windows', 'hyper-v', 'virtual-machine'],
+    icon: 'Archive',
+    trigger: sched('0 2 * * 0'),
+    commandTemplate: 'powershell.exe -NoProfile -Command "$ErrorActionPreference = \'Stop\'; $out = Join-Path \'{{backupFolder}}\' (Get-Date -Format yyyyMMdd-HHmmss); Export-VM -Name \'{{vmName}}\' -Path $out; Write-Output (\'Exported to \' + $out)"',
+    parameters: [
+      { key: 'vmName', label: 'Virtual machine name', type: 'text', default: '', required: true, help: 'The name exactly as Hyper-V Manager shows it.' },
+      { key: 'backupFolder', label: 'Backup folder', type: 'path', default: 'D:\\backups\\hyperv', required: true, help: 'Where each export is written. Every run is a full copy of the machine and old copies are never removed, so choose a drive with room.' }
+    ],
+    compatibleTargets: ['windows']
   }
 ];
 
@@ -3440,6 +3458,232 @@ const nativeScriptCheckPack: RegistryTemplate[] = [
         type: 'string',
         required: true,
         help: 'The top folder, written with forward slashes, for example D:/Downloads. Every empty folder below it is removed, including ones an application expects to exist, so point it at a tree you know.'
+      }
+    ],
+    compatibleTargets: ['cronsole-native']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'native-script-git-unpushed-work',
+    name: 'Find Uncommitted and Unpushed Git Work (Cronsole)',
+    description:
+      'Check every Git repository directly inside a folder and fail the run when any has uncommitted changes or commits that are on no remote, so work that exists on only one disk is noticed. It reads only and never commits, fetches or pushes.',
+    runtime: 'node',
+    os: 'cross-platform',
+    category: 'dev-workflow',
+    tags: ['cronsole-native', 'script', 'git', 'dev'],
+    icon: 'GitBranch',
+    trigger: sched('0 17 * * 5'),
+    action: {
+      kind: 'script',
+      interpreter: 'node',
+      body: [
+        '// Runs on the machine hosting the Cronsole backend. Needs git on PATH.',
+        'const fs = require("fs");',
+        'const path = require("path");',
+        'const { execFileSync } = require("child_process");',
+        '',
+        'const root = "{{root}}";',
+        '',
+        'try {',
+        '  const dirs = [root].concat(fs.readdirSync(root, { withFileTypes: true })',
+        '    .filter((e) => e.isDirectory()).map((e) => path.join(root, e.name)));',
+        '  const repos = dirs.filter((d) => fs.existsSync(path.join(d, ".git")));',
+        '  let dirty = 0;',
+        '  for (const repo of repos) {',
+        '    // fsmonitor off: a repository config must not get to start a program here.',
+        '    const git = (...args) => execFileSync("git", ["-c", "core.fsmonitor=false", "-C", repo, ...args], { encoding: "utf8" }).trim();',
+        '    try {',
+        '      const changed = git("status", "--porcelain").split("\\n").filter(Boolean).length;',
+        '      const unpushed = Number(git("rev-list", "--count", "--branches", "--not", "--remotes"));',
+        '      if (changed || unpushed) {',
+        '        console.log(repo + ": " + changed + " uncommitted path(s), " + unpushed + " unpushed commit(s)");',
+        '        dirty++;',
+        '      }',
+        '    } catch (err) {',
+        '      console.error("Could not read " + repo + ": " + err.message);',
+        '      dirty++;',
+        '    }',
+        '  }',
+        '  console.log("Checked " + repos.length + " repositories, " + dirty + " need attention.");',
+        '  if (dirty || !repos.length) process.exitCode = 1;',
+        '} catch (err) {',
+        '  console.error("Could not scan " + root + ": " + err.message);',
+        '  process.exitCode = 1;',
+        '}',
+        ''
+      ].join('\n')
+    },
+    parameters: [
+      {
+        key: 'root',
+        label: 'Projects folder',
+        type: 'string',
+        required: true,
+        help: 'The folder holding your repositories, written with forward slashes, for example D:/Projects. Only that folder and its direct subfolders are checked, and finding no repository fails the run.'
+      }
+    ],
+    compatibleTargets: ['cronsole-native']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'native-script-file-integrity',
+    name: 'Detect Silent File Corruption (Cronsole)',
+    description:
+      'Hash every file under a folder and fail the run when a file has different content while its size and modified time are unchanged, which points to disk corruption or tampering. Meant for photo libraries and archives that should not change.',
+    runtime: 'node',
+    os: 'cross-platform',
+    category: 'backup',
+    tags: ['cronsole-native', 'script', 'backup', 'integrity', 'checksum'],
+    icon: 'ShieldCheck',
+    trigger: sched('0 2 1 * *'),
+    action: {
+      kind: 'script',
+      interpreter: 'node',
+      body: [
+        '// Runs on the machine hosting the Cronsole backend.',
+        '// A suspect file keeps its old hash in the manifest, so it keeps failing',
+        '// until you restore it or delete its entry.',
+        'const fs = require("fs");',
+        'const path = require("path");',
+        'const crypto = require("crypto");',
+        '',
+        'const root = "{{root}}";',
+        'const manifestPath = path.resolve("{{manifestPath}}");',
+        '',
+        'function hash(file) {',
+        '  const h = crypto.createHash("sha256");',
+        '  const buf = Buffer.alloc(1048576);',
+        '  const fd = fs.openSync(file, "r");',
+        '  try {',
+        '    let n;',
+        '    while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) h.update(buf.subarray(0, n));',
+        '  } finally {',
+        '    fs.closeSync(fd);',
+        '  }',
+        '  return h.digest("hex");',
+        '}',
+        '',
+        'try {',
+        '  const old = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};',
+        '  const next = {};',
+        '  let checked = 0;',
+        '  let bad = 0;',
+        '  const walk = (dir) => {',
+        '    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {',
+        '      const full = path.join(dir, entry.name);',
+        '      if (entry.isDirectory()) { walk(full); continue; }',
+        '      if (!entry.isFile() || path.resolve(full) === manifestPath) continue;',
+        '      const key = path.relative(root, full);',
+        '      const prev = Object.prototype.hasOwnProperty.call(old, key) ? old[key] : null;',
+        '      try {',
+        '        const stat = fs.statSync(full);',
+        '        const now = { size: stat.size, mtime: stat.mtimeMs, sha256: hash(full) };',
+        '        checked++;',
+        '        if (prev && prev.size === now.size && prev.mtime === now.mtime && prev.sha256 !== now.sha256) {',
+        '          console.error("Content changed without a new modified time: " + full);',
+        '          bad++;',
+        '          next[key] = prev;',
+        '        } else {',
+        '          next[key] = now;',
+        '        }',
+        '      } catch (err) {',
+        '        console.error("Could not read " + full + ": " + err.message);',
+        '        bad++;',
+        '        if (prev) next[key] = prev;',
+        '      }',
+        '    }',
+        '  };',
+        '  walk(root);',
+        '  fs.writeFileSync(manifestPath, JSON.stringify(next));',
+        '  console.log("Checked " + checked + " file(s), " + bad + " problem(s).");',
+        '  if (bad) process.exitCode = 1;',
+        '} catch (err) {',
+        '  console.error("Integrity check failed: " + err.message);',
+        '  process.exitCode = 1;',
+        '}',
+        ''
+      ].join('\n')
+    },
+    parameters: [
+      {
+        key: 'root',
+        label: 'Folder to verify',
+        type: 'string',
+        required: true,
+        help: 'The folder to hash, written with forward slashes, for example D:/Photos. Every file below it is read on every run, so large trees take a while.'
+      },
+      {
+        key: 'manifestPath',
+        label: 'Manifest file',
+        type: 'string',
+        required: true,
+        help: 'Where to keep the recorded hashes, for example D:/logs/photos-hashes.json. Its folder must exist. The first run only records a baseline.'
+      }
+    ],
+    compatibleTargets: ['cronsole-native']
+  },
+  {
+    schemaVersion: '1.0',
+    id: 'native-script-github-release-watch',
+    name: 'New GitHub Release Watch (Cronsole)',
+    description:
+      'Check the latest release of a public GitHub repository once a day and fail the run one time when a new tag appears, so an update to a tool you depend on shows up in Cronsole. No token is needed and nothing is downloaded.',
+    runtime: 'node',
+    os: 'cross-platform',
+    category: 'monitoring',
+    tags: ['cronsole-native', 'script', 'monitoring', 'github', 'releases'],
+    icon: 'Bell',
+    trigger: sched('0 9 * * *'),
+    action: {
+      kind: 'script',
+      interpreter: 'node',
+      body: [
+        '// Runs on the machine hosting the Cronsole backend (Node 18+ for fetch).',
+        'const fs = require("fs");',
+        'const repo = "{{repo}}";',
+        'const stateFile = "{{stateFile}}";',
+        '',
+        '(async () => {',
+        '  const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest", {',
+        '    headers: { accept: "application/vnd.github+json", "user-agent": "Cronsole release watch" },',
+        '    signal: AbortSignal.timeout(20000)',
+        '  });',
+        '  if (!res.ok) {',
+        '    console.error("GitHub returned " + res.status + " for " + repo + " (404 means no published release or no such repository).");',
+        '    process.exitCode = 1;',
+        '    return;',
+        '  }',
+        '  const release = await res.json();',
+        '  const last = fs.existsSync(stateFile) ? fs.readFileSync(stateFile, "utf8").trim() : "";',
+        '  fs.writeFileSync(stateFile, release.tag_name);',
+        '  if (last && last !== release.tag_name) {',
+        '    console.error("New release of " + repo + ": " + release.tag_name + " (was " + last + ") " + release.html_url);',
+        '    process.exitCode = 1;',
+        '  } else {',
+        '    console.log("Latest release of " + repo + " is " + release.tag_name + ".");',
+        '  }',
+        '})().catch((err) => {',
+        '  console.error("Release check for " + repo + " failed: " + err.message);',
+        '  process.exitCode = 1;',
+        '});',
+        ''
+      ].join('\n')
+    },
+    parameters: [
+      {
+        key: 'repo',
+        label: 'Repository',
+        type: 'string',
+        required: true,
+        help: 'Written as owner/name, for example nodejs/node. Pre-releases are not counted.'
+      },
+      {
+        key: 'stateFile',
+        label: 'State file',
+        type: 'string',
+        required: true,
+        help: 'Where to remember the last tag seen, for example D:/logs/node-release.txt. Its folder must exist, and each watched repository needs its own file.'
       }
     ],
     compatibleTargets: ['cronsole-native']

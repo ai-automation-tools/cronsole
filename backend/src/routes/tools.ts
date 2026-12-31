@@ -2977,7 +2977,7 @@ router.delete('/platforms/vercel/connection', async (req: Request, res: Response
  *
  * That setting — `agent` — is the only field here that is not a credential, and
  * it is stored rather than compiled in for a specific reason:
- * `antigravity-preview-05-2026` is a **preview** id with a date inside it. A
+ * `antigravity-preview-09-2026` is a **preview** id with a date inside it. A
  * constant in the source would mean creates that begin failing months after
  * this was written, with nothing in the product to change. Stored, it is a text
  * field; the panel shows it, and the default is shown as the placeholder so

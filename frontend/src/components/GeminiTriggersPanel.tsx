@@ -29,7 +29,7 @@ import { ToolPresetsManager } from './ToolPresetsManager';
  * because a working key over a project with no triggers otherwise reads as a
  * failure.
  *
- * **The agent.** `antigravity-preview-05-2026` is a preview id with a date
+ * **The agent.** `antigravity-preview-09-2026` is a preview id with a date
  * inside it, which is the platform announcing it will be replaced. Compiled into
  * Cronsole it would mean creates that begin failing months after this shipped,
  * with nothing in the product to change; stored and shown here, the fix is a text

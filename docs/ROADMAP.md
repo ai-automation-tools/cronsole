@@ -2208,7 +2208,10 @@ see [Part II](#completed--p1-correctness--honesty).
       Schedules "replace Cron Jobs" and add timezones, private function targets, one-time runs, execution
       history and a way to enable, disable or run a schedule without redeploying. Existing Cron Jobs keep
       working and a migration guide exists (sources: vercel.com/changelog/vercel-schedules-is-now-in-public-beta,
-      vercel.com/docs/schedules). `VercelCronConnector` reads only `crons.definitions[]` from a project, so a
+      vercel.com/docs/schedules). **Date added 2026-12-31:** Vercel says existing Cron Jobs migrate to
+      Schedules automatically after 2027-06-30, once Schedules is generally available; the `crons` key in
+      `vercel.json` keeps working (source: vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules).
+      Whether a migrated project still reports `crons.definitions[]` is not stated. `VercelCronConnector` reads only `crons.definitions[]` from a project, so a
       project that migrates to `vercel.json` `schedules` (or creates schedules at runtime) shows no tasks, and
       the sync reports success over nothing. It also invalidates three claims in §9 and the Vercel descriptor:
       "no run history", "no per-cron switch" and `run` refused. **What**: first read the Schedules REST API
@@ -2223,6 +2226,13 @@ see [Part II](#completed--p1-correctness--honesty).
       of the documented response shape is pinned by a test, and the capability matrix states which verbs are
       real, each backed by a read of the API reference rather than inferred. Do not call the API to find out;
       fixtures from the documented shapes only.
+
+- [ ] **Move the backend from Prisma 7 to Prisma 8** *(logged 2026-12-31 by the upstream check)*. Prisma 8 is
+      stable (8.0.1, 2026-12-22; source: github.com/prisma/prisma/releases/tag/v8.0.1) and npm `latest`; 7.10.1
+      is tagged `prev`. No deadline or advisory. **What**: follow the official Prisma 7 migration guide linked
+      from that release. **Where**: `backend/package.json`, `backend/prisma/`, `backend/prisma.config.ts`, every
+      Prisma client call; migrations are a hold path. **Done when**: backend unit and integration suites pass
+      on 8 and an existing install's database migrates without data loss.
 
 - [x] **Move the Dockerfiles off Node 20, which reached end of life 2026-04-30** *(logged 2026-10-08
       by the upstream check)*. `backend/Dockerfile` and `frontend/Dockerfile` both start

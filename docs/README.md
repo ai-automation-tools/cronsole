@@ -64,6 +64,7 @@ New to Cronsole? Follow this path in order:
 | [**🛡️ TRUST.md**](TRUST.md) | What the elevated agent can and cannot do, stated as the complete verb list rather than a summary — plus a removal sequence, including the part `docker compose down -v` does not do. |
 | [**🔒 PRIVACY.md**](PRIVACY.md) | Which outbound connections exist, when, and to where. A default install initiates none; this is how to check that. |
 | [**🗺️ ROADMAP.md**](ROADMAP.md) | The living plan — what's shipped and what's next (P0 → P3), plus open decisions. |
+| [**❓ OPEN-QUESTIONS.md**](OPEN-QUESTIONS.md) | Decisions waiting on the owner. |
 | [**🔗 UPSTREAMS.md**](UPSTREAMS.md) | Every external platform, library and host Cronsole depends on, what the code assumes about each, and when that was last checked. |
 | [**🛡️ INVARIANTS.md**](INVARIANTS.md) | Every rule the code must keep, by area, with its edge cases and incident links. `AGENTS.md` §9 is the one-line-per-area index. |
 | [**🧠 DESIGN_NOTES.md**](DESIGN_NOTES.md) | The reasoning archive — the long-form arguments, failures and wrong turns behind every invariant in [`INVARIANTS.md`](INVARIANTS.md). Read it before arguing with a rule, or removing one. |

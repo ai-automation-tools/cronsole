@@ -1086,6 +1086,10 @@ Get-Content &quot;$env:TEMP\cronsole-republish.log&quot; -Tail 20   # it logs; r
 <p><code>\Cronsole-Stack\CronsoleRepublish</code> is a <strong>no-trigger</strong> task at RunLevel Highest that runs
 <a href="https://github.com/ai-automation-tools/cronsole/blob/main/scripts/Republish-Agent.ps1"><code>scripts/Republish-Agent.ps1</code></a> (stop → publish →
 relaunch), hidden via <code>run-hidden.vbs</code>. It only ever runs when explicitly started.</p>
+<p>If the log ends in <code>ABORT: publish failed</code> with <code>MSB3027</code> (could not copy
+<code>Cronsole.Agent.dll</code>), the 5-minute <code>CronsoleAgentKeeper</code> restarted the agent during the
+publish and locked the file. Fixed 2027-01-01: the keeper waits while a republish is running. On an
+older checkout, pull and run the task again.</p>
 <div class="callout callout-note" role="note"><p><strong>Note.</strong> This is a <strong>dev tool</strong> and is deliberately not registered by <code>Register-CronsoleStack.ps1</code>
 or any installer. It is, by construction, a way to run code elevated without a UAC
 prompt — but it runs one fixed script from this repo, and <code>\Cronsole-Stack\CronsoleStack</code>

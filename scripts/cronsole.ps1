@@ -563,8 +563,24 @@ function Start-HostService([string]$Name, [string]$WorkDir) {
     Write-Host "  started $Name (logs: $LogDir\$Name.*.log)"
 }
 
+# True while Republish-Agent.ps1 is replacing the agent's files. It holds this file open
+# exclusively, so being refused IS the answer, and Windows drops the hold if it dies.
+function Test-AgentRepublishing {
+    $lock = Join-Path $LogDir 'agent-republish.lock'
+    if (-not (Test-Path $lock)) { return $false }
+    try { [IO.File]::Open($lock, 'Open', 'Read', 'ReadWrite').Dispose(); return $false }
+    catch [IO.IOException] { return $true }
+    catch { return $false }
+}
+
 # The agent (host .exe - needs Task Scheduler access, and elevation to see all of it).
 function Start-Agent {
+    # The keeper runs this every 5 minutes. Starting the agent mid-publish locks the dll
+    # being replaced and fails the publish; the republish starts the agent itself.
+    if (Test-AgentRepublishing) {
+        Write-Host '  agent: being rebuilt (Republish-Agent.ps1), which starts it when done'
+        return
+    }
     # Ask for the PROCESS, not the probe state: a legacy-named agent probes WARN, and
     # branching on 'UP' would start a second agent alongside it. Two agents on one
     # machine both answer task:run.

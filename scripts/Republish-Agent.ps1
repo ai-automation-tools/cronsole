@@ -66,6 +66,23 @@ $Dll = Join-Path $RepoRoot 'agent\publish\Cronsole.Agent.dll'
 $before = if (Test-Path $Dll) { (Get-Item $Dll).LastWriteTime } else { $null }
 Write-Log ("current published dll: {0}" -f $(if ($before) { $before } else { '(none)' }))
 
+# --- 1b. Keep the self-heal from restarting the agent mid-publish -------------
+# CronsoleAgentKeeper starts a stopped agent every 5 minutes, which locks the dll being
+# replaced. cronsole.ps1 (Test-AgentRepublishing) waits while this file is held open.
+# A held handle rather than a marker: it cannot outlive this process. Retried because
+# the keeper's own check opens the file for an instant.
+$LockPath = Join-Path $RepoRoot 'logs\agent-republish.lock'
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $LockPath) | Out-Null
+$Lock = $null
+for ($i = 0; $i -lt 10 -and -not $Lock; $i++) {
+    try { $Lock = [IO.File]::Open($LockPath, 'OpenOrCreate', 'ReadWrite', 'None') }
+    catch { Start-Sleep -Milliseconds 300 }
+}
+if (-not $Lock) {
+    Write-Log "ABORT: could not lock $LockPath. Another republish is probably running."
+    exit 4
+}
+
 # --- 2. Stop the running agent so its exe can be replaced --------------------
 # Both names. An agent that started before the 2026-07-31 exe rename is still called
 # TaskHub.Agent and still locks files in agent\publish - stopping only the new name
@@ -126,13 +143,26 @@ foreach ($f in $stale) {
 }
 
 # --- 4. Relaunch the stack ---------------------------------------------------
+$Lock.Dispose()   # before `up`, which would otherwise decline to start the agent
 if ($NoStart) {
     Write-Log 'NoStart set; skipping stack relaunch.'
 } else {
     Write-Log 'relaunching stack (cronsole.ps1 up) ...'
-    $up = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $RepoRoot 'scripts\cronsole.ps1') up 2>&1
-    $up | ForEach-Object { Add-Content -Path $Log -Value ("    " + $_) -ErrorAction SilentlyContinue }
-    Write-Log "cronsole.ps1 up exit: $LASTEXITCODE"
+    # Not `$up = & powershell ...`: the agent that `up` starts inherits that pipe, so the
+    # capture ends only when the agent does, and this task stays Running (and refuses the
+    # next republish) until its time limit. Start-Process without redirection passes no
+    # handles on; the child writes its own output to a file, and only the child is waited on.
+    $UpLog = Join-Path $env:TEMP 'cronsole-republish-up.log'
+    Remove-Item $UpLog -Force -ErrorAction SilentlyContinue
+    $script = (Join-Path $RepoRoot 'scripts\cronsole.ps1') -replace "'", "''"
+    $target = $UpLog -replace "'", "''"
+    $up = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList `
+        "-NoProfile -ExecutionPolicy Bypass -Command `"& '$script' up *> '$target'`""
+    $null = $up.Handle   # without this, PowerShell 5.1 reports no ExitCode
+    if ($up.WaitForExit(300000)) { Write-Log "cronsole.ps1 up exit: $($up.ExitCode)" }
+    else { Write-Log 'WARN: cronsole.ps1 up is still running after 5 minutes; not waiting for it.' }
+    Get-Content $UpLog -ErrorAction SilentlyContinue |
+        ForEach-Object { Add-Content -Path $Log -Value ("    " + $_) -ErrorAction SilentlyContinue }
 
     Start-Sleep -Seconds 3
     $new = Get-Process -Name 'Cronsole.Agent' -ErrorAction SilentlyContinue | Select-Object -First 1

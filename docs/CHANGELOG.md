@@ -12,6 +12,14 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Fixed (2027-01-01)
+
+- **A run Windows never started is no longer reported as failed.** Result `0x800710E0` means Windows refused
+  the start, usually because the PC was off at the scheduled time. Task health now says so and rates it
+  *attention*, not *critical*.
+- **MCP `list_run_history` accepts `PENDING`.** It offered `RUNNING`, which the API rejects with a 400, and
+  had no way to ask for pending runs.
+
 ### Fixed (2026-12-31, upstream check)
 
 - **Gemini triggers are created with a live agent again.** Google shut down `antigravity-preview-05-2026`
@@ -21,6 +29,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   advisories published 2026-12-30 and 31.
 
 ### Added
+
+- **Four more catalog templates** (2026-12-31): `bkp-hyperv-vm-export`, `native-script-git-unpushed-work`,
+  `native-script-file-integrity` and `native-script-github-release-watch`.
 
 - **Example prompts use neutral paths** (2026-12-29). The prompt library's sample tasks pointed at folders
   on the maintainer's machine; they now say `C:\Projects\my-app` and `C:\Scripts\update-repos.ps1`.

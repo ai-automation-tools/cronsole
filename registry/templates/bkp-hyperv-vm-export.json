@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bkp-hyperv-vm-export",
+  "name": "Export a Hyper-V Virtual Machine",
+  "description": "Once a week, export one Hyper-V virtual machine with its disks and configuration into a new dated folder, so it can be imported again after a bad update or a lost drive. It needs Hyper-V and the elevated Windows agent.",
+  "runtime": "powershell",
+  "os": "windows",
+  "category": "backup",
+  "tags": [
+    "backup",
+    "windows",
+    "hyper-v",
+    "virtual-machine"
+  ],
+  "icon": "Archive",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 2 * * 0"
+  },
+  "commandTemplate": "powershell.exe -NoProfile -Command \"$ErrorActionPreference = 'Stop'; $out = Join-Path '{{backupFolder}}' (Get-Date -Format yyyyMMdd-HHmmss); Export-VM -Name '{{vmName}}' -Path $out; Write-Output ('Exported to ' + $out)\"",
+  "parameters": [
+    {
+      "key": "vmName",
+      "label": "Virtual machine name",
+      "type": "text",
+      "default": "",
+      "required": true,
+      "help": "The name exactly as Hyper-V Manager shows it."
+    },
+    {
+      "key": "backupFolder",
+      "label": "Backup folder",
+      "type": "path",
+      "default": "D:\\backups\\hyperv",
+      "required": true,
+      "help": "Where each export is written. Every run is a full copy of the machine and old copies are never removed, so choose a drive with room."
+    }
+  ],
+  "compatibleTargets": [
+    "windows"
+  ]
+}

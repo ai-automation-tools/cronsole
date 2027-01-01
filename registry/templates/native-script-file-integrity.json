@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "id": "native-script-file-integrity",
+  "name": "Detect Silent File Corruption (Cronsole)",
+  "description": "Hash every file under a folder and fail the run when a file has different content while its size and modified time are unchanged, which points to disk corruption or tampering. Meant for photo libraries and archives that should not change.",
+  "runtime": "node",
+  "os": "cross-platform",
+  "category": "backup",
+  "tags": [
+    "cronsole-native",
+    "script",
+    "backup",
+    "integrity",
+    "checksum"
+  ],
+  "icon": "ShieldCheck",
+  "trigger": {
+    "kind": "schedule",
+    "cron": "0 2 1 * *"
+  },
+  "action": {
+    "kind": "script",
+    "interpreter": "node",
+    "body": "// Runs on the machine hosting the Cronsole backend.\n// A suspect file keeps its old hash in the manifest, so it keeps failing\n// until you restore it or delete its entry.\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst crypto = require(\"crypto\");\n\nconst root = \"{{root}}\";\nconst manifestPath = path.resolve(\"{{manifestPath}}\");\n\nfunction hash(file) {\n  const h = crypto.createHash(\"sha256\");\n  const buf = Buffer.alloc(1048576);\n  const fd = fs.openSync(file, \"r\");\n  try {\n    let n;\n    while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) h.update(buf.subarray(0, n));\n  } finally {\n    fs.closeSync(fd);\n  }\n  return h.digest(\"hex\");\n}\n\ntry {\n  const old = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, \"utf8\")) : {};\n  const next = {};\n  let checked = 0;\n  let bad = 0;\n  const walk = (dir) => {\n    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n      const full = path.join(dir, entry.name);\n      if (entry.isDirectory()) { walk(full); continue; }\n      if (!entry.isFile() || path.resolve(full) === manifestPath) continue;\n      const key = path.relative(root, full);\n      const prev = Object.prototype.hasOwnProperty.call(old, key) ? old[key] : null;\n      try {\n        const stat = fs.statSync(full);\n        const now = { size: stat.size, mtime: stat.mtimeMs, sha256: hash(full) };\n        checked++;\n        if (prev && prev.size === now.size && prev.mtime === now.mtime && prev.sha256 !== now.sha256) {\n          console.error(\"Content changed without a new modified time: \" + full);\n          bad++;\n          next[key] = prev;\n        } else {\n          next[key] = now;\n        }\n      } catch (err) {\n        console.error(\"Could not read \" + full + \": \" + err.message);\n        bad++;\n        if (prev) next[key] = prev;\n      }\n    }\n  };\n  walk(root);\n  fs.writeFileSync(manifestPath, JSON.stringify(next));\n  console.log(\"Checked \" + checked + \" file(s), \" + bad + \" problem(s).\");\n  if (bad) process.exitCode = 1;\n} catch (err) {\n  console.error(\"Integrity check failed: \" + err.message);\n  process.exitCode = 1;\n}\n"
+  },
+  "parameters": [
+    {
+      "key": "root",
+      "label": "Folder to verify",
+      "type": "string",
+      "required": true,
+      "help": "The folder to hash, written with forward slashes, for example D:/Photos. Every file below it is read on every run, so large trees take a while."
+    },
+    {
+      "key": "manifestPath",
+      "label": "Manifest file",
+      "type": "string",
+      "required": true,
+      "help": "Where to keep the recorded hashes, for example D:/logs/photos-hashes.json. Its folder must exist. The first run only records a baseline."
+    }
+  ],
+  "compatibleTargets": [
+    "cronsole-native"
+  ]
+}

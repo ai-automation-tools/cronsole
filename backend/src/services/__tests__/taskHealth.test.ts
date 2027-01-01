@@ -166,6 +166,16 @@ describe('scoreTask — Windows', () => {
     expect(codes(health)).not.toContain('last-run-failed');
   });
 
+  // 0x800710E0: the PC was off, so Windows skipped the start. A weekend off put a
+  // dozen weekly tasks at the top of the worst-first list as "the last run failed".
+  it('reports a start Windows refused as not started, not failed', () => {
+    const health = scoreTask(windowsTask({ lastTaskResult: -2147020576 }), NOW);
+    expect(health.tier).toBe('attention');
+    expect(codes(health)).toContain('run-not-started');
+    expect(codes(health)).not.toContain('last-run-failed');
+    expect(codes(health)).not.toContain('run-terminated');
+  });
+
   // Also found live: 4 of the 5 worst tasks were \Microsoft\ system tasks the
   // user will never act on — re-creating the exact burial the dashboard's
   // personal/system lens exists to prevent.

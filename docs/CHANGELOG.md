@@ -19,6 +19,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
   *attention*, not *critical*.
 - **MCP `list_run_history` accepts `PENDING`.** It offered `RUNNING`, which the API rejects with a 400, and
   had no way to ask for pending runs.
+- **Rebuilding the agent no longer races the self-heal.** `CronsoleAgentKeeper` could restart the agent while
+  its files were being replaced, which failed `cronsole update` on a locked `Cronsole.Agent.dll` and left the
+  old agent running. The keeper now waits for the rebuild.
+- **`CronsoleRepublish` finishes when its work does.** It waited on the agent it had just started, so its log
+  never reached `DONE` and the task refused another rebuild until its 10-minute limit.
 
 ### Fixed (2026-12-31, upstream check)
 

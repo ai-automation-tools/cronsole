@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-12-24T22:02:31.080Z",
+  "updatedAt": "2026-12-31T22:01:58.179Z",
   "templates": [
     {
       "id": "tpl_daily_database_backup",
@@ -2355,6 +2355,25 @@
       "sha256": "9c39ecddb9c37bf4584fbeb98c157d21082909f39ea3b097a892dd755f5af8f3"
     },
     {
+      "id": "bkp-hyperv-vm-export",
+      "name": "Export a Hyper-V Virtual Machine",
+      "description": "Once a week, export one Hyper-V virtual machine with its disks and configuration into a new dated folder, so it can be imported again after a bad update or a lost drive. It needs Hyper-V and the elevated Windows agent.",
+      "category": "backup",
+      "tags": [
+        "backup",
+        "windows",
+        "hyper-v",
+        "virtual-machine"
+      ],
+      "runtime": "powershell",
+      "os": "windows",
+      "compatibleTargets": [
+        "windows"
+      ],
+      "path": "templates/bkp-hyperv-vm-export.json",
+      "sha256": "d4a46c22d80505549df664505c81732eed6b5cee13a7a0f24eabed5f70d04125"
+    },
+    {
       "id": "native-run-program",
       "name": "Run a Program (Cronsole)",
       "description": "Run any executable with arguments on the machine hosting Cronsole — no agent, no Task Scheduler entry. Cronsole schedules and runs it itself.",
@@ -2823,6 +2842,65 @@
       "sha256": "fca76ca8a3bf402b300694d832d62652c1357c4a08dd323205be62c52a4b8967"
     },
     {
+      "id": "native-script-git-unpushed-work",
+      "name": "Find Uncommitted and Unpushed Git Work (Cronsole)",
+      "description": "Check every Git repository directly inside a folder and fail the run when any has uncommitted changes or commits that are on no remote, so work that exists on only one disk is noticed. It reads only and never commits, fetches or pushes.",
+      "category": "dev-workflow",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "git",
+        "dev"
+      ],
+      "runtime": "node",
+      "os": "cross-platform",
+      "compatibleTargets": [
+        "cronsole-native"
+      ],
+      "path": "templates/native-script-git-unpushed-work.json",
+      "sha256": "fd5675d07dc7a5f5a80fa2677cf51d3455a02c25e09307c89024687ee46b7116"
+    },
+    {
+      "id": "native-script-file-integrity",
+      "name": "Detect Silent File Corruption (Cronsole)",
+      "description": "Hash every file under a folder and fail the run when a file has different content while its size and modified time are unchanged, which points to disk corruption or tampering. Meant for photo libraries and archives that should not change.",
+      "category": "backup",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "backup",
+        "integrity",
+        "checksum"
+      ],
+      "runtime": "node",
+      "os": "cross-platform",
+      "compatibleTargets": [
+        "cronsole-native"
+      ],
+      "path": "templates/native-script-file-integrity.json",
+      "sha256": "841ff6bfcdecf94df6a6b47e1a6f10a9ee408589f69d3f2b51e5698ecd5869e4"
+    },
+    {
+      "id": "native-script-github-release-watch",
+      "name": "New GitHub Release Watch (Cronsole)",
+      "description": "Check the latest release of a public GitHub repository once a day and fail the run one time when a new tag appears, so an update to a tool you depend on shows up in Cronsole. No token is needed and nothing is downloaded.",
+      "category": "monitoring",
+      "tags": [
+        "cronsole-native",
+        "script",
+        "monitoring",
+        "github",
+        "releases"
+      ],
+      "runtime": "node",
+      "os": "cross-platform",
+      "compatibleTargets": [
+        "cronsole-native"
+      ],
+      "path": "templates/native-script-github-release-watch.json",
+      "sha256": "8368de6f8bb154e76ffa1f22070663bff8ce13538515a9d84ac589685c7d7f71"
+    },
+    {
       "id": "claude-routine-issue-triage",
       "name": "Claude Scheduled Task: Issue Triage",
       "description": "A Claude Code scheduled task that reads new issues each morning, labels them by area and severity, and flags anything that looks like a regression.",
@@ -3152,11 +3230,12 @@
         "dev-pytest-run",
         "dev-cargo-audit-check",
         "dev-go-test-run",
+        "native-script-git-unpushed-work",
         "tpl_github_pr_triage",
         "tpl_starter_git_sync"
       ],
       "path": "packs/developer.json",
-      "sha256": "516a524836ce04bbcdad6e25bb1acdc1fd71a4560ee0881b6afbaa6b104c1ec3"
+      "sha256": "f2907398b100c8c6d48f3b13eb84803234d90b109e99b40f878decef5b5a708c"
     },
     {
       "id": "ai-agents",
@@ -3197,6 +3276,8 @@
         "bkp-wsl-export",
         "bkp-scheduled-tasks-export",
         "bkp-driver-export",
+        "bkp-hyperv-vm-export",
+        "native-script-file-integrity",
         "bkp-zip-integrity-test",
         "cln-pip-cache-purge",
         "bkp-system-restore-point",
@@ -3209,7 +3290,7 @@
         "sys-postgres-vacuum"
       ],
       "path": "packs/backup-cleanup.json",
-      "sha256": "7e0807a91a0c8c6bb7f3ea2250c4b5349dca89ecbc02d587b7263acc36b36c15"
+      "sha256": "add50e82b03a47381b9749a33e11b97d3f62f04c54a96f91a5a3b95b3aa8af43"
     },
     {
       "id": "monitoring",
@@ -3282,10 +3363,13 @@
         "native-check-healthchecks-badge",
         "native-script-content-freshness",
         "native-script-domain-expiry",
-        "native-script-empty-folder-sweep"
+        "native-script-empty-folder-sweep",
+        "native-script-git-unpushed-work",
+        "native-script-file-integrity",
+        "native-script-github-release-watch"
       ],
       "path": "packs/cronsole-native.json",
-      "sha256": "09adce5bd286f669192a414a489b8728d4f29003ff58e087525e862bfa312522"
+      "sha256": "e71278b0984a37959594d10f9029a82ea2b85deb692a1c7948520d6f9027a9d5"
     },
     {
       "id": "claude-routines",

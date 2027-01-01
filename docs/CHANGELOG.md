@@ -20,6 +20,14 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - **MCP `list_run_history` accepts `PENDING`.** It offered `RUNNING`, which the API rejects with a 400, and
   had no way to ask for pending runs.
 
+### Fixed (2026-12-31, upstream check)
+
+- **Gemini triggers are created with a live agent again.** Google shut down `antigravity-preview-05-2026`
+  on 2026-10-05. The default is now `antigravity-preview-09-2026`, and a connection that has the old id
+  saved uses the new one. Triggers already created with the old id need to be created again.
+- **`ws` moved to 8.23.4** in the backend and frontend lockfiles, clearing four denial-of-service
+  advisories published 2026-12-30 and 31.
+
 ### Added
 
 - **Example prompts use neutral paths** (2026-12-29). The prompt library's sample tasks pointed at folders

@@ -12,6 +12,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Docs (2027-01-01)
+
+- The docs hub links `OPEN-QUESTIONS.md`, and `registry-site/README.md` links back to the repository root.
+
 ### Fixed (2027-01-01)
 
 - **A run Windows never started is no longer reported as failed.** Result `0x800710E0` means Windows refused

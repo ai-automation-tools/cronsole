@@ -138,3 +138,9 @@ cd /tmp/gallery && python -m http.server 8791
 
 > Do **not** hand-edit the published copy in the public repo — the next publish overwrites it.
 > The registry JSON (`index.json`, `templates/*.json`) is generated; see `registry/README.md`.
+
+---
+
+<p align="center">
+  <a href="../README.md">← Repository home</a>
+</p>

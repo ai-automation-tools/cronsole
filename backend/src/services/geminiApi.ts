@@ -174,7 +174,7 @@ export interface GeminiTrigger {
   consecutiveFailureCount: number;
   /** The ceiling that triggers the auto-pause, when the resource states it. */
   maxConsecutiveFailures: number | null;
-  /** The managed agent this trigger runs, e.g. `antigravity-preview-05-2026`. */
+  /** The managed agent this trigger runs, e.g. `antigravity-preview-09-2026`. */
   agent: string | null;
   /** The prompt the agent is given. Read for display; never edited by Cronsole yet. */
   input: string | null;

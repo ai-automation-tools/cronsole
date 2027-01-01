@@ -50,6 +50,11 @@ describe('reading the stored preset list', () => {
     expect(config.toolPresets?.map(p => p.name)).toEqual(['good']);
   });
 
+  it('replaces a stored agent id Google has shut down, and keeps any other', () => {
+    expect(readConfig({ agent: 'antigravity-preview-05-2026' }).agent).toBe(DEFAULT_GEMINI_AGENT);
+    expect(readConfig({ agent: 'my-agent' }).agent).toBe('my-agent');
+  });
+
   it('still returns the agent default when the preset list is garbage', () => {
     expect(readConfig({ toolPresets: 'nonsense' }).agent).toBe(DEFAULT_GEMINI_AGENT);
   });

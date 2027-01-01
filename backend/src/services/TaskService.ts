@@ -472,7 +472,7 @@ export class TaskService {
     // no project, no folder. An API key is scoped to one Google Cloud project and
     // sees a flat list, so this is a constant for the same reason Claude's is:
     // the platform has no hierarchy to reflect, and grouping by the agent id
-    // instead would put a dated preview string (`antigravity-preview-05-2026`)
+    // instead would put a dated preview string (`antigravity-preview-09-2026`)
     // into the rail and into every saved view keyed on it.
     //
     // `Uncategorized` is the tempting fallback and is actively worse: Import is

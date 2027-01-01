@@ -14,7 +14,7 @@ import type { ToolPreset } from '../utils/agentReach';
  *
  * What is left is a key and one setting, and the setting is the interesting half:
  * `agent` is the managed-agent id a Cronsole-created trigger runs, and it is
- * stored rather than compiled in because `antigravity-preview-05-2026` is a
+ * stored rather than compiled in because `antigravity-preview-09-2026` is a
  * preview string with a date in it. Compiled in, it would mean creates that start
  * failing months later with nothing in the product to change.
  *

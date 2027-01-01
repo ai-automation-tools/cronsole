@@ -101,7 +101,10 @@ export interface HealthInputTask {
  * treating them as failures is how "your task is broken" gets shown for a task
  * that is running perfectly well right now.
  */
-const SCHED_CODES: Record<number, { severity: HealthSignal['severity']; summary: string } | null> = {
+const SCHED_CODES: Record<
+  number,
+  { severity: HealthSignal['severity']; summary: string; code?: string } | null
+> = {
   0: null, // success
   267009: { severity: 'info', summary: 'The task is currently running.' },
   267010: { severity: 'info', summary: 'Windows reports the task as disabled.' },
@@ -111,7 +114,15 @@ const SCHED_CODES: Record<number, { severity: HealthSignal['severity']; summary:
   // shutdown or by the task's own "stop if it runs longer than" setting. Seen on
   // a real machine reported as a plain exit code, which read as "the last run
   // failed" for a task that was simply cut short. Different fact, different fix.
-  1073807364: { severity: 'warn', summary: 'The last run was stopped before it finished.' }
+  1073807364: { severity: 'warn', summary: 'The last run was stopped before it finished.' },
+  // 0x800710E0 (signed, as the agent reports it) — Windows refused the start, so
+  // nothing ran and there is no exit code. Typically a schedule missed while the
+  // PC was off (event 153). Windows still stamps lastRunTime with the refusal.
+  [-2147020576]: {
+    severity: 'warn',
+    code: 'run-not-started',
+    summary: 'Windows did not start the last scheduled run, often because the PC was off at the time.'
+  }
 };
 
 /** A task idle this long past its own next-run time is worth surfacing. */
@@ -745,10 +756,10 @@ function scoreWindowsSnapshot(
       );
     } else if (known !== null) {
       add(
-        known.severity === 'warn' ? 'run-terminated' : `sched-${snapshot.lastTaskResult}`,
+        known.code ?? (known.severity === 'warn' ? 'run-terminated' : `sched-${snapshot.lastTaskResult}`),
         known.severity,
         known.summary,
-        `Windows result code ${snapshot.lastTaskResult} for the run at ${snapshot.lastRunTime.toISOString()}`,
+        `Windows result code ${snapshot.lastTaskResult} recorded at ${snapshot.lastRunTime.toISOString()}`,
         WEIGHTS.terminated
       );
     }

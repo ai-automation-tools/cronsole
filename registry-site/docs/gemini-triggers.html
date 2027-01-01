@@ -296,10 +296,14 @@ rotating it means pasting a new one.</p>
 <p>Everything arrives under a single <strong>Gemini</strong> category. There is nothing to break it down by — a
 trigger has no repository, project or folder, and grouping by agent id instead would put a dated
 preview string into your sidebar and into any saved view keyed on it.</p>
-<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>The agent id is a setting with a date in it.</strong> <code>antigravity-preview-05-2026</code> is what Google&#39;s docs
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>The agent id is a setting with a date in it.</strong> <code>antigravity-preview-09-2026</code> is what Google&#39;s docs
 name today, and a preview string with a date is one that will be replaced. It lives in the
 connection panel rather than in Cronsole&#39;s source, so the day creates start failing the fix is a
 text field. Clear it to go back to the shipped default.</p>
+<p>Google shut down <code>antigravity-preview-05-2026</code> on 2026-10-05
+(<a href="https://ai.google.dev/gemini-api/docs/deprecations">deprecations</a>). Cronsole now uses the
+default wherever that id is saved. A trigger already created with it keeps it, because a trigger cannot be
+edited: create it again.</p>
 </div>
 <hr>
 <h2 id="saving-an-mcp-server-do-this-first" tabindex="-1">Saving an MCP server — do this first</h2>

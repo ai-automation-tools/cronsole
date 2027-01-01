@@ -30,7 +30,7 @@ import { z } from 'zod';
  * characters rather than the value. There is no reveal endpoint: Google shows an
  * API key in its own console, which is the right place to go and look.
  *
- * **The agent id is configuration, not a constant.** `antigravity-preview-05-2026`
+ * **The agent id is configuration, not a constant.** `antigravity-preview-09-2026`
  * is what the docs name today and it is a *preview* string — it has a date in it.
  * Compiling it in would mean a create that starts 400ing on a Tuesday, months
  * after the code was written, with nothing in Cronsole to change. It is stored,
@@ -153,12 +153,21 @@ export interface RedactedGeminiConfig {
  * The managed agent Cronsole creates triggers with when the connection names none.
  *
  * A **default, never a constant the code depends on**: it is the agent Google's
- * own trigger documentation uses as of 2026-08-24, and the date inside the string
+ * own agent documentation uses as of 2026-12-31, and the date inside the string
  * is the platform telling you it will be replaced. `readConfig` falls back to it
  * so a fresh connection works without a decision; the panel shows it so the day
  * it stops working the fix is visible, editable, and does not need a release.
  */
-export const DEFAULT_GEMINI_AGENT = 'antigravity-preview-05-2026';
+export const DEFAULT_GEMINI_AGENT = 'antigravity-preview-09-2026';
+
+/**
+ * Agent ids Google has shut down, read as "none configured".
+ *
+ * Needed because the save routes spread `readConfig`'s result back into storage,
+ * so a connection holds the old default although nobody chose it.
+ * https://ai.google.dev/gemini-api/docs/deprecations
+ */
+const RETIRED_GEMINI_AGENTS = ['antigravity-preview-05-2026'];
 
 /**
  * The one category every Gemini trigger lands in.
@@ -188,7 +197,10 @@ export function readConfig(raw: unknown): Required<Pick<GeminiConfig, 'agent'>> 
   const presets = readPresets(c.toolPresets);
   return {
     ...(typeof c.apiKey === 'string' && c.apiKey ? { apiKey: c.apiKey } : {}),
-    agent: typeof c.agent === 'string' && c.agent ? c.agent : DEFAULT_GEMINI_AGENT,
+    agent:
+      typeof c.agent === 'string' && c.agent && !RETIRED_GEMINI_AGENTS.includes(c.agent)
+        ? c.agent
+        : DEFAULT_GEMINI_AGENT,
     // Absent rather than `[]` on a connection that has none, so the stored blob
     // of an install that never used presets is byte-identical to what it was.
     ...(presets.length ? { toolPresets: presets } : {})

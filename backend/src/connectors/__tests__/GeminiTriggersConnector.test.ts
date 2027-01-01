@@ -66,7 +66,7 @@ const trigger = (over: Record<string, unknown> = {}) => ({
   nextRunTime: new Date('2026-08-25T09:00:00Z'),
   consecutiveFailureCount: 0,
   maxConsecutiveFailures: 5,
-  agent: 'antigravity-preview-05-2026',
+  agent: 'antigravity-preview-09-2026',
   input: 'Review open PRs',
   environmentType: 'remote',
   executionTimeoutSeconds: 600,
@@ -375,7 +375,7 @@ describe('createTask writes a trigger, and never guesses its reach', () => {
       displayName: 'nightly',
       // The default, because the config named none. It is a preview id with a
       // date in it, so it is configuration rather than a constant.
-      agent: 'antigravity-preview-05-2026',
+      agent: 'antigravity-preview-09-2026',
       input: 'Summarise yesterday',
       // Empty when the caller granted nothing, which is still the default. The
       // API layer drops both from the request body rather than sending `[]` —

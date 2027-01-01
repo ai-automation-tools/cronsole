@@ -93,6 +93,7 @@ export const bundledPacks: BundledPack[] = [
       'dev-pytest-run',
       'dev-cargo-audit-check',
       'dev-go-test-run',
+      'native-script-git-unpushed-work',
       'tpl_github_pr_triage',
       'tpl_starter_git_sync'
     ]
@@ -136,6 +137,8 @@ export const bundledPacks: BundledPack[] = [
       'bkp-wsl-export',
       'bkp-scheduled-tasks-export',
       'bkp-driver-export',
+      'bkp-hyperv-vm-export',
+      'native-script-file-integrity',
       'bkp-zip-integrity-test',
       'cln-pip-cache-purge',
       'bkp-system-restore-point',
@@ -229,7 +232,10 @@ export const bundledPacks: BundledPack[] = [
       'native-check-healthchecks-badge',
       'native-script-content-freshness',
       'native-script-domain-expiry',
-      'native-script-empty-folder-sweep'
+      'native-script-empty-folder-sweep',
+      'native-script-git-unpushed-work',
+      'native-script-file-integrity',
+      'native-script-github-release-watch'
     ]
   },
   {

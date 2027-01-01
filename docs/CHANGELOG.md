@@ -30,6 +30,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Added
 
+- **Four more catalog templates** (2026-12-31): `bkp-hyperv-vm-export`, `native-script-git-unpushed-work`,
+  `native-script-file-integrity` and `native-script-github-release-watch`.
+
 - **Example prompts use neutral paths** (2026-12-29). The prompt library's sample tasks pointed at folders
   on the maintainer's machine; they now say `C:\Projects\my-app` and `C:\Scripts\update-repos.ps1`.
 

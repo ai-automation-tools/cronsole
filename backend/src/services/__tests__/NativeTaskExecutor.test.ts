@@ -264,9 +264,10 @@ describe('executeJob — EXEC', () => {
 
     const pid = Number(/pid=(\d+)/.exec(result.log)?.[1]);
     expect(pid).toBeGreaterThan(0);
-    await new Promise(r => setTimeout(r, 500));
-    // Signal 0 only asks whether the process exists.
-    expect(() => process.kill(pid, 0)).toThrow();
+    // Signal 0 only asks whether the process exists. Polled, because Windows can take
+    // longer than a fixed wait to reap it on a busy machine; the child lives 30s
+    // unaided, so this cannot pass without the kill.
+    await vi.waitFor(() => expect(() => process.kill(pid, 0)).toThrow(), { timeout: 5000, interval: 100 });
   }, 40000);
 
   it('never runs through a shell', async () => {

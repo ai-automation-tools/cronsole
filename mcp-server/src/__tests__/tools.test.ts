@@ -2762,6 +2762,18 @@ describe('list_run_history', () => {
     });
   });
 
+  // It once offered RUNNING, which the API answers with a 400. The stubbed client
+  // accepts anything, so compare against the schema the backend validates with.
+  it('offers exactly the statuses the backend accepts', async () => {
+    const schema = readFileSync(new URL('../../../backend/prisma/schema.prisma', import.meta.url), 'utf8');
+    const statuses = /enum ExecutionStatus \{([^}]*)\}/.exec(schema)![1].trim().split(/\s+/);
+    const { client } = stubClient({});
+    const mcp = await connect(client);
+    const tool = (await mcp.listTools()).tools.find(t => t.name === 'list_run_history')!;
+    const { status } = tool.inputSchema.properties as Record<string, { items: { enum: string[] } }>;
+    expect([...status.items.enum].sort()).toEqual([...statuses].sort());
+  });
+
   it('shows runKind, so a Windows SUCCESS is not read as a real outcome', async () => {
     // manual-trigger means "the agent accepted the start", not that the task
     // succeeded. Without runKind these two rows look identical.

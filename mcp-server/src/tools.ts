@@ -3299,7 +3299,7 @@ Next run: ${task.nextRunTime}` : '')
         'For "is this task actually healthy?", prefer get_task_health, which reads the platform\'s own verdict.',
       inputSchema: {
         status: z
-          .array(z.enum(['SUCCESS', 'FAILURE', 'RUNNING', 'TIMEOUT']))
+          .array(z.enum(['SUCCESS', 'FAILURE', 'TIMEOUT', 'PENDING']))
           .optional()
           .describe('Only these outcomes, e.g. ["FAILURE"].'),
         platform: z.enum(ALL_PLATFORMS).optional().describe('Only runs of tasks on this platform.'),

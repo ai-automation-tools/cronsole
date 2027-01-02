@@ -68,10 +68,16 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     restart: unless-stopped
-    command: npm run dev
+    # The built app, as a non-root user, with no source mounted. To work on the code,
+    # add docker-compose.dev.yml.
     volumes:
-      - ./backend:/app
-      - /app/node_modules
+      # Holds the generated secrets. It goes with the database: `down -v` drops both.
+      - backend_data:/app/data
+    # Settings and secrets you keep in backend/.env are read from there. Anything
+    # under `environment:` below wins over it.
+    env_file:
+      - path: ./backend/.env
+        required: false
     ports:
       - "127.0.0.1:3000:3000"
     environment:
@@ -83,15 +89,16 @@ services:
       # Inside the container loopback is the container itself; the published port
       # is what stays pinned to 127.0.0.1 on the host.
       BIND_HOST: 0.0.0.0
-      # No defaults, on purpose. These used to carry published DEV values, which
+      # No values, on purpose: a name alone passes through the host env or a root .env
+      # when set, and otherwise leaves backend/.env in charge. `NAME: ${NAME:-}` would
+      # override that file with an empty string.
+      # No defaults either. These used to carry published DEV values, which
       # meant every install that had not set its own shared one signing key. Left
-      # empty, the backend generates each on first boot and writes it to
-      # backend/.env (this folder is mounted at /app), where the agent setup script
-      # finds the pairing secret. A value in the host env or a root .env still wins.
-      # `:-` and never `:?` - compose interpolates the whole file for every command.
-      JWT_SECRET: ${JWT_SECRET:-}
-      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
-      AGENT_PAIRING_SECRET: ${AGENT_PAIRING_SECRET:-}
+      # unset everywhere, the backend generates each on first boot and keeps it in the
+      # backend_data volume, where the agent setup script finds the pairing secret.
+      JWT_SECRET:
+      ENCRYPTION_KEY:
+      AGENT_PAIRING_SECRET:
       # Frontend origin(s) allowed to open the browser live-update socket.
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:7373}
     depends_on:
@@ -103,14 +110,15 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      additional_contexts:
+        scripts: ./scripts
+      # Baked into the bundle: rebuild (`up --build`) after changing either.
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+        VITE_FRAME_ANCESTORS: ${VITE_FRAME_ANCESTORS:-}
     restart: unless-stopped
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
     ports:
       - "127.0.0.1:7373:7373"
-    environment:
-      VITE_API_URL: http://localhost:3000
     depends_on:
       - backend
 
@@ -189,3 +197,4 @@ services:
 
 volumes:
   postgres_data:
+  backend_data:

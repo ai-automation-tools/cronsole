@@ -34,7 +34,7 @@ cd backend; npm run registry:build   # after a catalog edit (commit registry/); 
 Most "impossible" behaviour is a stale process, not your code:
 
 - **The backend**: a host Node process under `cronsole.ps1` (`CronsoleRestart` restarts it; a
-  container only under `--profile docker`). Under `cronsole mode built` (marker `.cronsole-built`)
+  container only under `--profile docker`, where it is a built image that needs `up --build`). Under `cronsole mode built` (marker `.cronsole-built`)
   it runs `dist/` and does not hot-reload; `cronsole status` says when source is newer.
 - **The published agent** (`agent/publish/`) and **`mcp-server/dist/`**.
 - **`frontend/dist/`** while the proxy runs; `cronsole up` never rebuilds it

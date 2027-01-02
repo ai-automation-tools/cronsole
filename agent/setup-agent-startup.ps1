@@ -49,6 +49,12 @@ if (-not (Test-Path $AppSettings)) {
             break
         }
     }
+    # A Docker install generates the secret into a volume, not into the clone.
+    if (-not $Secret -and (Get-Command docker -ErrorAction SilentlyContinue)) {
+        $Lines = docker compose -f (Join-Path $RepoRoot "docker-compose.yml") --profile docker exec -T backend cat /app/data/.env 2>$null
+        $Line = $Lines | Where-Object { $_ -match '^\s*AGENT_PAIRING_SECRET\s*=' } | Select-Object -First 1
+        if ($Line) { $Secret = ($Line -replace '^\s*AGENT_PAIRING_SECRET\s*=\s*', '').Trim().Trim('"').Trim("'") }
+    }
     if ($Secret) {
         $Json = '{' + [Environment]::NewLine +
             '  "serverUrl": "http://localhost:3000",' + [Environment]::NewLine +

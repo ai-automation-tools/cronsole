@@ -52,3 +52,12 @@ describe('upsertEnvLines', () => {
     expect(upsertEnvLines('', { JWT_SECRET: 'x' })).toBe('JWT_SECRET="x"\n');
   });
 });
+
+// The unit suite skips ensureSecrets, so the ordering itself can only be pinned here.
+describe('modules that read a secret while loading', () => {
+  it.each(['auth.ts', 'encryption.ts'])('auth/%s imports secrets.js, so it waits for it', async file => {
+    const { readFileSync } = await import('node:fs');
+    const source = readFileSync(new URL(`../../auth/${file}`, import.meta.url), 'utf8');
+    expect(source).toMatch(/^import '\.\.\/config\/secrets\.js';/m);
+  });
+});

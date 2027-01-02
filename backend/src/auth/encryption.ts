@@ -1,4 +1,8 @@
 import crypto from 'crypto';
+// Reads a secret while loading, so it has to wait for secrets.ts to settle it. Being
+// imported earlier by index.ts is not enough: a sibling import does not wait on a
+// top-level await, and a first boot with no key died here.
+import '../config/secrets.js';
 
 const ALGORITHM = 'aes-256-gcm';
 const IV_LENGTH = 16;

@@ -1,4 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
+// Reads a secret while loading, so it has to wait for secrets.ts to settle it. Being
+// imported earlier by index.ts is not enough: a sibling import does not wait on a
+// top-level await, and a first boot with no key died here.
+import '../config/secrets.js';
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../db.js';

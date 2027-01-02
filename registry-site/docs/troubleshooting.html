@@ -239,6 +239,11 @@ what is down — that is the case the entries below are for.</p>
 <td align="left"><a href="#110">→</a></td>
 </tr>
 <tr>
+<td align="left"><strong>A new install exits with <code>ENCRYPTION_KEY must be at least 32 characters long</code></strong> although the key was left empty to be generated</td>
+<td align="left">A module read the key before <code>config/secrets.ts</code> had generated it. Update, or set the three keys in <code>backend/.env</code></td>
+<td align="left"><a href="#111">→</a></td>
+</tr>
+<tr>
 <td align="left">93</td>
 <td align="left"><strong>A restored backup succeeds and every platform connection is unreadable</strong> — <code>pg_restore</code> exits 0, every row count matches, your tasks are all there, and every source is broken</td>
 <td align="left"><strong>The credentials in the dump are ciphertext and the key is not in the dump.</strong> <code>PlatformConnection.config</code> and <code>TaskSecret</code> are AES-256-GCM encrypted with <code>ENCRYPTION_KEY</code>, which lives in <code>.env</code>. A restore onto a stack with a different key genuinely succeeds and leaves every value permanently unreadable, discovered one failing sync at a time</td>
@@ -6046,6 +6051,18 @@ own and so reaches 304s too. Check with
 <code>curl -s -D - -o /dev/null -H &quot;If-None-Match: &lt;etag&gt;&quot; http://localhost:7373/</code>: the 304 must carry
 <code>Content-Security-Policy</code>. On an older checkout, hard-reload or clear the site&#39;s cache.</p>
 <p><em>First hit: 2026-11-17 (adding the Suite shell at <code>:9005</code>).</em></p>
+<h2 id="111" tabindex="-1">111. A first boot with no keys set dies on ENCRYPTION_KEY</h2>
+<p><strong>Symptom.</strong> On a new install, with <code>ENCRYPTION_KEY</code> left empty to be generated, the
+backend exits with <code>ENCRYPTION_KEY must be at least 32 characters long</code>. No
+<code>[secrets] Generated …</code> line appears before it.</p>
+<p><strong>Cause.</strong> <code>config/secrets.ts</code> generates the keys behind a top-level <code>await</code>.
+Importing it early in <code>index.ts</code> was not enough: ES modules do not make a sibling import wait
+for that, so <code>auth/encryption.ts</code> read the key before it existed. Installs that already had a
+key never saw it, and the unit tests skip key generation.</p>
+<p><strong>Fix.</strong> Update to 2027-01-01 or later: each module that reads a key while loading now imports
+<code>config/secrets.js</code> itself. On an older checkout, set all three keys in
+<code>backend/.env</code> by hand.</p>
+<p><em>First hit: 2027-01-01 (booting the new Docker image with an empty environment).</em></p>
     </div>
     <nav class="pager" aria-label="Previous and next page"><a class="prev" href="phone-shortcuts.html"><span>Previous</span>Phone shortcuts</a></nav>
     <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/cronsole/issues">Open an issue</a>.</p>
@@ -6174,6 +6191,7 @@ own and so reaches 304s too. Check with
           <li><a href="#108">108. Every Windows write is refused with a sentence about the wire protocol</a></li>
           <li><a href="#109">109. The dashboard 500s right after a migration that applied cleanly</a></li>
           <li><a href="#110">110. A framing page is refused with an old frame-ancestors list</a></li>
+          <li><a href="#111">111. A first boot with no keys set dies on ENCRYPTION_KEY</a></li>
     </ul>
     <a class="to-top" href="#main">Back to top</a>
   </aside>

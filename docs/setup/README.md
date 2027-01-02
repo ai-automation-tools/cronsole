@@ -63,12 +63,31 @@ authenticate the dashboard, and connect the agent. If you haven't installed yet,
 
 > [!IMPORTANT]
 > **The three secrets generate themselves.** Leave `JWT_SECRET`, `ENCRYPTION_KEY` and
-> `AGENT_PAIRING_SECRET` empty and the backend creates each on first boot, writes it to
-> `backend/.env` and says so in its log. That holds for the Docker stack too:
-> `docker-compose.yml` carries no default values, and `./backend` is mounted into the
-> container, so the file lands in your checkout. A value in the host environment or a
-> root `.env` still wins over the file. Until 2026-11-11 Compose shipped published
+> `AGENT_PAIRING_SECRET` empty and the backend creates each on first boot, saves it and says
+> so in its log. Run on the host, it saves them to `backend/.env`. In Docker it saves them to
+> `/app/data/.env` in the `backend_data` volume; read them with
+> `docker compose --profile docker exec backend cat /app/data/.env`. The Docker stack also reads
+> `backend/.env` when it exists, and a value in the host environment or a root `.env` wins over
+> both. **Moving a Docker install to the manual path? Copy those three lines into `backend/.env`
+> first**, or stored credentials cannot be read. Until 2026-11-11 Compose shipped published
 > default values instead; the backend now replaces those wherever it finds them.
+
+### What the Docker containers run
+
+The built app, as the unprivileged `node` user, with none of your source mounted. Native jobs run
+inside the backend container as that user. Settings in `backend/.env` are read when the container
+is created, so run `up -d` again after editing it. `VITE_API_URL` and `VITE_FRAME_ANCESTORS` are
+baked into the dashboard: put them in the root `.env` and add `--build`.
+
+To rotate `ENCRYPTION_KEY` on an install whose key is in the volume, stop the backend, then run
+`docker compose --profile docker run --rm backend npm run rotate-key`. If the key is in
+`backend/.env`, [rotate on the host](https://cronsole.ai-automation-tools.dev/docs/troubleshooting.html#93).
+
+**Working on the code in containers** (dev servers over your mounted source, running as root):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile docker up --build
+```
 
 ### Run it manually (no Docker)
 
@@ -120,7 +139,7 @@ cd agent/Cronsole.Agent
 dotnet run                  # connects out to the backend
 ```
 
-- `npm run dev` is what both `cronsole.ps1` and the Compose backend run. **`npm start` is the
+- `npm run dev` is what `cronsole.ps1` and `docker-compose.dev.yml` run. **`npm start` is the
   compiled build** (`node dist/index.js`, with `prestart` migrating) and needs `npm run build`
   first — on a fresh clone there is no `dist/` and it fails.
 - `npx prisma migrate dev` is only for **authoring** a new migration from a `schema.prisma`

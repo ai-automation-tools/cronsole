@@ -32,7 +32,8 @@ This is the single most expensive class of confusion in this repo.
 - The **backend** runs in one of two modes — check `cronsole status`, which prints `host` or
   `docker` per service. **Host mode is the default** (`cronsole.ps1`): a `npm run dev` process
   that keeps running old code until restarted → `Start-ScheduledTask -TaskPath '\Cronsole-Stack\' -TaskName 'CronsoleRestart'`. **Docker mode**
-  (`--profile docker`) bind-mounts the source, and Windows→Linux bind mounts **don't propagate
+  (`--profile docker`) runs a built image: rebuild with `up -d --build`. Only with
+  `docker-compose.dev.yml` added is the source mounted, and Windows→Linux bind mounts **don't propagate
   file-change events**, so `tsx watch` never fires: the container can be "up 2 hours" and still
   be running pre-edit code → `docker restart taskhub-backend-1`. In host mode that command
   fails with `No such container: taskhub-backend-1`: the wrong mode, not a renamed container.

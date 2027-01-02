@@ -12,6 +12,18 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Changed (2027-01-01, Docker images)
+
+- **The Docker stack runs the built app as a non-root user, with no source mounted.** If you use
+  `--profile docker`, update with `up --build -d`. Your `backend/.env` is still read; secrets generated
+  from now on are kept in a `backend_data` volume. Native jobs now run as `node`, not root. For the old
+  live-reload containers add `-f docker-compose.yml -f docker-compose.dev.yml`.
+
+### Fixed (2027-01-01, first boot)
+
+- **A new install with no keys set now starts.** The backend exited with
+  `ENCRYPTION_KEY must be at least 32 characters long` before it had generated one.
+
 ### Fixed (2027-01-01)
 
 - **A run Windows never started is no longer reported as failed.** Result `0x800710E0` means Windows refused

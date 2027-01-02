@@ -1,0 +1,26 @@
+# For working on Cronsole in containers: the dev servers over your mounted source.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile docker up --build
+#
+# These containers run as root with your checkout mounted read-write. To only use
+# Cronsole, leave this file out.
+services:
+  backend:
+    build:
+      target: dev
+    # Replaces the secrets volume, which would otherwise mount inside your checkout.
+    volumes: !override
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      # Generated secrets go to backend/.env, as on the host.
+      CRONSOLE_ENV_FILE: /app/.env
+
+  frontend:
+    build:
+      target: dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}

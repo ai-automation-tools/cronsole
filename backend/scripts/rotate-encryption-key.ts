@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 // The override exists for the end-to-end check of this script against a scratch database.
-const ENV_FILE = process.env.CRONSOLE_ROTATE_ENV_FILE ||
+const ENV_FILE = process.env.CRONSOLE_ROTATE_ENV_FILE || process.env.CRONSOLE_ENV_FILE ||
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.env');
 const dryRun = process.argv.includes('--dry-run');
 const fail = (message: string): never => {

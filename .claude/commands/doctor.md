@@ -16,7 +16,7 @@ proxy is running:
 
 | Stale thing | Presents as | Because |
 |:---|:---|:---|
-| **The backend** | New route 404s; live request disagrees with source; offline tests pass | **Host mode (the default):** a long-running `npm run dev` started by `cronsole up` that hasn't restarted since the change. **Docker mode** (`--profile docker`, opt-in): Windows→Linux bind mounts do not propagate inotify, so `tsx watch` never fires |
+| **The backend** | New route 404s; live request disagrees with source; offline tests pass | **Host mode (the default):** a long-running `npm run dev` started by `cronsole up` that hasn't restarted since the change. **Docker mode** (`--profile docker`, opt-in): a built image, so a code change needs `up --build` (with `docker-compose.dev.yml`, Windows→Linux bind mounts do not propagate inotify, so `tsx watch` never fires) |
 | **Published .NET agent** | New agent command 502s "Agent … timeout" after ~15s; DB-only paths work | It is a host process running a published exe; it never hot-reloads |
 | **`mcp-server/dist/`** | Tool behaves like the old code | The host runs `dist/`, not `src/` — an unbuilt change is invisible |
 | **The database schema** | A whole feature 500s with a bare *"Internal server error"* — every route, including reads | A committed migration was never applied. `schema.prisma`, the client and the tests all agree; only the database disagrees, so nothing else can see it |

@@ -1532,8 +1532,10 @@ components over 1,000 lines.
 - [x] **Docs site: the troubleshooting guide** (Mike, 2026-12-08) — done 2026-12-11: `registry-site/docs/troubleshooting.html`, one page, every entry an `h2` (or `h3` for `20a`-style) whose `id` is its number (`#23`, `#20a`), an outline entry each, linked from every page's sidebar and the docs index. The repo copy is deleted; the pages, `help.ts`, `diagnostics.ts`, code comments and every doc now link the page.
 - [ ] **Replace the fixed owner id `cli_user_placeholder`** [S1, C8]. Give a new install a generated
       id and neutral placeholder name and email; migrate an existing install's rows in one step.
-- [ ] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,
-      `npm start`, source not mounted read-write. The dev image stays for contributors.
+- [x] **Docker images that run the built app as a non-root user** [C5, S17]. `npm ci`, `USER node`,
+      `npm start`, source not mounted read-write. The dev image stays for contributors. — done 2027-01-01:
+      both Dockerfiles build the app and run it as `node`; `docker-compose.dev.yml` keeps the live-reload
+      containers; generated secrets go to the `backend_data` volume and `backend/.env` is still read.
 - [ ] **Install the agent and its launcher outside the clone** [A3]. A program running as the owner
       can still edit what the elevated tasks run. `Protect-RepoFolder.ps1` does not cover that.
 

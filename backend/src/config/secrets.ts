@@ -90,8 +90,10 @@ export function upsertEnvLines(text: string, values: Partial<Record<SecretName, 
   return lines.join(eol) + eol;
 }
 
-// backend/.env, from src/config or dist/config alike.
-const ENV_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.env');
+// backend/.env, from src/config or dist/config alike. The Docker image points
+// CRONSOLE_ENV_FILE at a volume, because its code folder is not writable.
+const ENV_FILE = process.env.CRONSOLE_ENV_FILE ||
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.env');
 
 async function ensureSecrets(): Promise<void> {
   const file = existsSync(ENV_FILE) ? dotenv.parse(readFileSync(ENV_FILE, 'utf8')) : {};

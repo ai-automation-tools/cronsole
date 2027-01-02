@@ -200,8 +200,9 @@ connect (for example a missing or mismatched pairing secret).</p>
 <h3 id="4-the-pairing-secret" tabindex="-1">4. The pairing secret</h3>
 <p>The agent and the backend share one secret, <code>AGENT_PAIRING_SECRET</code>. The setup script copies it
 from <code>backend\.env</code> (or the repo-root <code>.env</code>) into <code>agent\Cronsole.Agent\appsettings.json</code> the
-first time it runs, and never overwrites that file afterwards. If neither file has the secret,
-the script stops and says so. After changing the secret in the backend, update
+first time it runs, and never overwrites that file afterwards. A Docker install that generated its
+own secret keeps it inside a volume, so the script then reads it from the running backend container
+(start the stack first). If it finds the secret in none of those, the script stops and says so. After changing the secret in the backend, update
 <code>appsettings.json</code> (and <code>agent\publish\appsettings.json</code>) to match, then restart the stack.</p>
 <hr>
 <h2 id="manual-build-run-for-development" tabindex="-1">Manual Build &amp; Run (For Development)</h2>

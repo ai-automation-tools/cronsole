@@ -176,7 +176,8 @@ describes is gone; nothing else anywhere has it.</p>
 </code></pre></div>
 <p>That is <code>v2:iv:tag:ciphertext</code> (older releases wrote it without the <code>v2:</code>, and those still read).
 It is decrypted with <strong><code>ENCRYPTION_KEY</code></strong> from your backend
-environment. Restore this dump onto a machine with a different key and the restore <em>succeeds</em> —
+environment. That is <code>backend/.env</code>, unless a Docker install generated it: then read it with
+<code>docker compose --profile docker exec backend cat /app/data/.env</code>. Restore this dump onto a machine with a different key and the restore <em>succeeds</em> —
 every row is there, every count matches — and every platform connection is permanently unreadable.
 You would find out one source at a time.</p>
 <p><strong>So the key is part of the backup, and it is not in the dump.</strong></p>
